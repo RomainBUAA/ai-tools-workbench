@@ -1,6 +1,6 @@
 {
   "_note": "Single source of truth for every outbound affiliate link. Fill in 'affiliateUrl' once and the whole site picks it up automatically. Leave affiliateUrl empty ('') to fall back to the official URL. Reload the page after editing.",
-  "_updated": "2026-11-28",
+  "_updated": "2026-11-29",
   "disclosure": {
     "short": "Affiliate links disclosure",
     "full": "Some links on this page are affiliate links. If you sign up through them we may earn a commission at no extra cost to you. We only list tools we have reviewed against public pricing and feature pages. Commissions never change the ranking order of comparisons.",
@@ -41,15 +41,15 @@
           "affiliateUrl": "",
           "pricing": "From $37/mo",
           "bestFor": "High-volume cold email with built-in inbox warmup",
-          "commission": "40% recurring - verified on official affiliate page"
+          "commission": "20-40% recurring - verified on official affiliate page (PartnerStack)"
         },
         {
           "name": "Salesforge",
           "officialUrl": "https://salesforge.ai/",
-          "affiliateUrl": "",
+          "affiliateUrl": "https://salesforge.ai/?via=weijian",
           "pricing": "From $48/mo",
           "bestFor": "AI-written sequences across email and LinkedIn",
-          "commission": "30% recurring - verified on official affiliate page"
+          "commission": "15% recurring up to 12 months - active on Tolt partner dashboard"
         },
         {
           "name": "Apollo.io",
@@ -77,10 +77,10 @@
         {
           "name": "Fireflies.ai",
           "officialUrl": "https://fireflies.ai/",
-          "affiliateUrl": "",
+          "affiliateUrl": "https://fireflies.ai/?fpr=weijian-f9cc2b",
           "pricing": "Free tier; Pro $10/seat/mo",
           "bestFor": "Meeting transcription plus searchable notes across the org",
-          "commission": "30% recurring - verified on official affiliate page"
+          "commission": "10% recurring - active on FirstPromoter partner dashboard"
         }
       ]
     },
@@ -92,10 +92,10 @@
         {
           "name": "ElevenLabs",
           "officialUrl": "https://elevenlabs.io/",
-          "affiliateUrl": "",
+          "affiliateUrl": "https://try.elevenlabs.io/tdaad84qyeww",
           "pricing": "Free tier; Starter $5/mo",
           "bestFor": "Voiceover and dubbing with the widest language coverage",
-          "commission": "22% for first 12 months - verified on official affiliate page"
+          "commission": "22% for first 12 months - active via ElevenLabs / PartnerStack"
         },
         {
           "name": "Jasper",
