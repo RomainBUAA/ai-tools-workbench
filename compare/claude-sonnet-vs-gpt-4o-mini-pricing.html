@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Sonnet vs GPT-4o mini: Token Pricing Compared (2026)</title>
+<meta name="description" content="Claude Sonnet and GPT-4o mini list prices per million tokens in November 2026, with the volume break-even explained and a pointer to the cost calculator.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tools.romain-ai.com/compare/claude-sonnet-vs-gpt-4o-mini-pricing.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude Sonnet vs GPT-4o mini: Token Pricing Compared (2026)">
+<meta property="og:description" content="Claude Sonnet and GPT-4o mini list prices per million tokens in November 2026, with the volume break-even explained and a pointer to the cost calculator.">
+<meta property="og:url" content="https://tools.romain-ai.com/compare/claude-sonnet-vs-gpt-4o-mini-pricing.html">
+<meta property="og:site_name" content="AI Tools Workbench">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Claude Sonnet vs GPT-4o mini: Token Pricing Compared (2026)">
+<meta name="twitter:description" content="Claude Sonnet and GPT-4o mini list prices per million tokens in November 2026, with the volume break-even explained and a pointer to the cost calculator.">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Claude Sonnet vs GPT-4o mini: Token Pricing Compared (2026)",
+      "description": "Claude Sonnet and GPT-4o mini list prices per million tokens in November 2026, with the volume break-even explained and a pointer to the cost calculator.",
+      "url": "https://tools.romain-ai.com/compare/claude-sonnet-vs-gpt-4o-mini-pricing.html",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "AI Tools Workbench"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AI Tools Workbench"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much cheaper is GPT-4o mini than Claude Sonnet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On standard list prices in November 2026, GPT-4o mini costs $0.15 per million input tokens and $0.60 per million output tokens, against $2.00 and $10.00 for Claude Sonnet 5.5. That is about 13 times cheaper on input and 17 times cheaper on output. Cached input narrows to $0.075 versus $0.10 per million tokens."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the cheaper model always the better choice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The number that matters is cost per completed task, which is the per-token price multiplied by how many attempts the task needs. A cheap model that requires several retries, or that fails on long-context work, can cost more in total or in human review time than an expensive model that succeeds first time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which model is better for long prompts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Claude Sonnet 5.5 publishes a cached input rate of $0.10 per million tokens, which makes long, stable prefixes cheap on repeated calls. GPT-4o mini is cheaper per uncached token, so with little prompt reuse it stays cheaper overall."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I compute the exact monthly cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the LLM API cost calculator on this site: it takes requests per month, input and output token counts and a cache-hit rate, and returns monthly totals for ten models including both of these."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">{ }</span><span>AI Tools Workbench</span></a>
+    <nav class="top-nav" id="top-nav" aria-label="Main">
+      <a href="../index.html#cost">Cost Calculator</a>
+      <a href="../index.html#workbench">JSON / CSV</a>
+      <a href="../index.html#compare">Comparisons</a>
+    </nav>
+    <button class="menu-btn" data-menu-toggle aria-expanded="false" aria-controls="top-nav" aria-label="Toggle menu">☰</button>
+    <button class="theme-btn" data-theme-toggle aria-label="Toggle theme">☾</button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero" style="padding:40px 0 26px">
+    <div class="wrap">
+      <span class="eyebrow">Comparison · LLM API Pricing</span>
+      <h1 style="max-width:none;font-size:clamp(26px,4vw,38px)">Claude Sonnet vs GPT-4o mini: Token Pricing Compared</h1>
+      <p class="lede">A thirteen-fold price gap per token that collapses once retries enter the maths. The right unit of comparison is cost per completed task.</p>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="notice">
+        <strong>Affiliate disclosure (FTC 16 CFR Part 255):</strong> some links on this page are affiliate links. If you sign up through them we may earn a commission at no extra cost to you. It never changes which tool we recommend or how we rank them.
+        <br><span id="aff-status" style="font-size:12.5px;color:var(--fg-faint)"></span>
+      </div>
+
+      <div class="sec-head" style="margin-top:38px">
+        <span class="sec-num">AT A GLANCE</span>
+        <h2>Published rates</h2>
+      </div>
+
+      <div class="tbl-scroll">
+        <table>
+          <caption>Standard list prices per million tokens, November 2026.</caption>
+          <thead>
+            <tr><th>Model</th><th>Input / 1M</th><th>Output / 1M</th><th>Cached input / 1M</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Claude Sonnet 5.5</td><td class="num">$2.00</td><td class="num">$10.00</td><td class="num">$0.10</td></tr>
+            <tr><td>Claude Sonnet 4.5 (legacy)</td><td class="num">$3.00</td><td class="num">$15.00</td><td class="num">$0.30</td></tr>
+            <tr><td>GPT-4o mini</td><td class="num">$0.15</td><td class="num">$0.60</td><td class="num">$0.075</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tie-note">Prices are standard published list prices, checked on the vendors' own pricing pages in November 2026. Tier limits, promotions and volume terms change often — the official vendor pricing page always prevails over this table.</p>
+
+      <p style="color:var(--fg-soft);max-width:74ch">GPT-4o mini is roughly <strong>thirteen times cheaper</strong> than Claude Sonnet 5.5 on input and about <strong>seventeen times</strong> cheaper on output. Cached input is the one rate where the gap is close: $0.075 versus $0.10 per million tokens.</p>
+
+
+      <div class="sec-head" style="margin-top:38px">
+        <span class="sec-num">HOW TO THINK ABOUT IT</span>
+        <h2>The break-even nobody quotes</h2>
+      </div>
+
+      <p style="color:var(--fg-soft);max-width:74ch">A cheap model that needs three attempts costs more than an expensive model that needs one. The honest way to compare is <em>cost per completed task</em>, not cost per token: (tokens in × input price + tokens out × output price) × attempts. If GPT-4o mini needs three attempts and Sonnet needs one, mini is still cheaper — but less than four times, not thirteen. If mini fails outright on the task, no arithmetic helps.</p>
+
+      <p style="color:var(--fg-soft);max-width:74ch">This site publishes no benchmark comparing the two models, because we have not run one. Any attempt-count ratio is specific to your task, your prompt and your validation logic. Measure it on a sample of your own requests.</p>
+
+
+      <div class="sec-head" style="margin-top:38px">
+        <span class="sec-num">RULES OF THUMB</span>
+        <h2>Where each one usually wins</h2>
+      </div>
+
+      <p style="color:var(--fg-soft);max-width:74ch"><strong>GPT-4o mini</strong> for classification, extraction, tagging, and short answers where a schema or a validator catches mistakes cheaply. At $0.15/$0.60 per million, retries are nearly free in dollar terms.</p>
+
+      <p style="color:var(--fg-soft);max-width:74ch"><strong>Claude Sonnet</strong> for long-context reasoning, code work and anything where a human reads the output directly and rewriting it costs more than the tokens. Cache reads at $0.10 per million make long, stable system prompts cheap on repeated calls.</p>
+
+
+      <div class="sec-head" style="margin-top:38px">
+        <span class="sec-num">NEXT STEP</span>
+        <h2>Run your own numbers</h2>
+      </div>
+
+      <p style="color:var(--fg-soft);max-width:74ch">The <a href="../index.html#cost">LLM API cost calculator</a> prices both models from your requests per month, input and output token counts, and a caching hit-rate slider. Change the retry count yourself, since only you know your validation logic.</p>
+
+      <div class="grid2">
+        <div class="card">
+          <h4>Open the calculator</h4>
+          <p class="for">Ten models, one workload, monthly totals side by side.</p>
+          <a class="btn sm" href="../index.html#cost">Open the calculator →</a>
+        </div>
+        <div class="card">
+          <h4>GPT-4o vs Claude Sonnet</h4>
+          <p class="for">The full-rate comparison including cache-write costs.</p>
+          <a class="btn sm" href="gpt-4o-vs-claude-api-cost.html">Read the comparison →</a>
+        </div>
+      </div>
+
+      <div class="sec-head" style="margin-top:38px">
+        <h2>Related comparisons</h2>
+      </div>
+      <p style="max-width:74ch"><a href="instantly-vs-salesforge.html">Instantly.ai vs Salesforge</a> ·
+        <a href="fireflies-vs-reclaim-ai.html">Fireflies.ai vs Reclaim.ai</a> ·
+        <a href="elevenlabs-pricing-alternatives.html">ElevenLabs pricing guide</a> ·
+        <a href="apollo-alternatives-cold-email.html">Apollo.io + cold email stack</a> ·
+        <a href="llm-api-pricing-2026.html">LLM API pricing 2026</a></p>
+
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h5>Tools</h5>
+        <a href="../index.html#cost">LLM Cost Calculator</a>
+        <a href="../index.html#prompt">Prompt Diff Tester</a>
+        <a href="../index.html#workbench">JSON / CSV / Regex</a>
+      </div>
+      <div>
+        <h5>Comparisons</h5>
+        <a href="instantly-vs-salesforge.html">Instantly vs Salesforge</a>
+        <a href="fireflies-vs-reclaim-ai.html">Fireflies vs Reclaim</a>
+        <a href="elevenlabs-pricing-alternatives.html">ElevenLabs pricing</a>
+        <a href="apollo-alternatives-cold-email.html">Apollo stack</a>
+        <a href="llm-api-pricing-2026.html">LLM API pricing</a>
+      </div>
+    </div>
+    <p class="fine">
+      <strong>Affiliate disclosure.</strong> This site contains affiliate links; we may earn a commission on sign-ups made through them, at no extra cost to you. Rankings reflect published pricing and features, not commission size. Not affiliated with any vendor listed. All product names are trademarks of their respective owners and are shown for comparison only. Prices verified November 2026 and subject to change.
+      &copy; 2026 AI Tools Workbench.
+    </p>
+  </div>
+</footer>
+<script src="compare.js" defer></script>
+</body>
+</html>

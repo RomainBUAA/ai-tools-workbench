@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-4o vs Claude API Cost: Per-Million-Token Comparison (2026)</title>
+<meta name="description" content="Compare GPT-4o and Claude API list prices per million tokens in November 2026, including cached input rates, and see which one is cheaper for your request mix.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tools.romain-ai.com/compare/gpt-4o-vs-claude-api-cost.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GPT-4o vs Claude API Cost: Per-Million-Token Comparison (2026)">
+<meta property="og:description" content="Compare GPT-4o and Claude API list prices per million tokens in November 2026, including cached input rates, and see which one is cheaper for your request mix.">
+<meta property="og:url" content="https://tools.romain-ai.com/compare/gpt-4o-vs-claude-api-cost.html">
+<meta property="og:site_name" content="AI Tools Workbench">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GPT-4o vs Claude API Cost: Per-Million-Token Comparison (2026)">
+<meta name="twitter:description" content="Compare GPT-4o and Claude API list prices per million tokens in November 2026, including cached input rates, and see which one is cheaper for your request mix.">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "GPT-4o vs Claude API Cost: Per-Million-Token Comparison (2026)",
+      "description": "Compare GPT-4o and Claude API list prices per million tokens in November 2026, including cached input rates, and see which one is cheaper for your request mix.",
+      "url": "https://tools.romain-ai.com/compare/gpt-4o-vs-claude-api-cost.html",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "AI Tools Workbench"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AI Tools Workbench"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is GPT-4o cheaper than Claude for API use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on caching. On standard list prices in November 2026, GPT-4o costs $2.50 per million input and $10.00 per million output tokens, while Claude Sonnet 5.5 costs $2.00 input and $10.00 output. Output is identical, input is slightly cheaper on Claude, and cached input is much cheaper on Claude ($0.10 vs $1.25 per million). A workload with heavy prompt reuse on Claude is usually cheaper; a short-prompt workload is roughly a wash."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do these prices include caching?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The headline rates are standard non-cached list prices. Cache reads and cache writes are billed separately and published on the same pricing pages: Claude Sonnet 5.5 charges $0.10 per million cached input tokens and $2.50 per million cache-write tokens; GPT-4o charges $1.25 per million cached input tokens."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the cheapest option for high-volume short prompts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Among the models on this page, GPT-4o mini at $0.15 per million input and $0.60 per million output tokens is the cheapest. DeepSeek is cheaper still on published rates; see the DeepSeek pricing page linked from our pricing tables."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">{ }</span><span>AI Tools Workbench</span></a>
+    <nav class="top-nav" id="top-nav" aria-label="Main">
+      <a href="../index.html#cost">Cost Calculator</a>
+      <a href="../index.html#workbench">JSON / CSV</a>
+      <a href="../index.html#compare">Comparisons</a>
+    </nav>
+    <button class="menu-btn" data-menu-toggle aria-expanded="false" aria-controls="top-nav" aria-label="Toggle menu">☰</button>
+    <button class="theme-btn" data-theme-toggle aria-label="Toggle theme">☾</button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero" style="padding:40px 0 26px">
+    <div class="wrap">
+      <span class="eyebrow">Comparison · LLM API Cost</span>
+      <h1 style="max-width:none;font-size:clamp(26px,4vw,38px)">GPT-4o vs Claude API Cost in 2026</h1>
+      <p class="lede">Two models with almost the same sticker price and very different bills. The gap is in cached input and in how much of your prompt repeats on every call.</p>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="notice">
+        <strong>Affiliate disclosure (FTC 16 CFR Part 255):</strong> some links on this page are affiliate links. If you sign up through them we may earn a commission at no extra cost to you. It never changes which tool we recommend or how we rank them.
+        <br><span id="aff-status" style="font-size:12.5px;color:var(--fg-faint)"></span>
+      </div>
+
+      <div class="sec-head" style="margin-top:38px">
+        <span class="sec-num">AT A GLANCE</span>
+        <h2>The published rates</h2>
+      </div>
+
+      <div class="tbl-scroll">
+        <table>
+          <caption>List price per million tokens, November 2026. Cached input is the cache-read rate.</caption>
+          <thead>
+            <tr><th>Model</th><th>Input / 1M</th><th>Output / 1M</th><th>Cached input / 1M</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>GPT-4o (OpenAI)</td><td class="num">$2.50</td><td class="num">$10.00</td><td class="num">$1.25</td></tr>
+            <tr><td>GPT-4o mini (OpenAI)</td><td class="num">$0.15</td><td class="num">$0.60</td><td class="num">$0.075</td></tr>
+            <tr><td>Claude Sonnet 5.5 (Anthropic)</td><td class="num">$2.00</td><td class="num">$10.00</td><td class="num">$0.10</td></tr>
+            <tr><td>Claude Sonnet 4.5 (Anthropic, legacy)</td><td class="num">$3.00</td><td class="num">$15.00</td><td class="num">$0.30</td></tr>
+            <tr><td>Claude Haiku 4.5 (Anthropic, legacy)</td><td class="num">$1.00</td><td class="num">$5.00</td><td class="num">$0.10</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tie-note">Prices are standard published list prices, checked on the vendors' own pricing pages in November 2026. Tier limits, promotions and volume terms change often — the official vendor pricing page always prevails over this table.</p>
+
+      <p style="color:var(--fg-soft);max-width:74ch">On <strong>standard, non-cached</strong> rates, GPT-4o and Claude Sonnet 5.5 cost the same for output ($10.00 per million tokens). GPT-4o is $0.50 more per million input tokens. That is the whole arithmetic difference at list price — everything else is about workload shape.</p>
+
+
+      <div class="sec-head" style="margin-top:38px">
+        <span class="sec-num">THE DECIDING FACTOR</span>
+        <h2>When Claude is cheaper</h2>
+      </div>
+
+      <p style="color:var(--fg-soft);max-width:74ch">Cache reads are the one place where the gap is large: $0.10 per million tokens on Sonnet 5.5 versus $1.25 on GPT-4o, more than twelve times cheaper. If you send a long, stable system prompt with every request, the input side is mostly cache reads and Anthropic wins the bill outright, even though the sticker input price is only slightly lower.</p>
+
+      <p style="color:var(--fg-soft);max-width:74ch">Cache <em>writes</em> cost more than ordinary input ($2.50 per million on Sonnet 5.5), so a low hit rate can end up more expensive than no caching at all. Treat caching as a property of your traffic, not a switch that always saves money.</p>
+
+
+      <div class="sec-head" style="margin-top:38px">
+        <h2>When GPT-4o is cheaper</h2>
+      </div>
+
+      <p style="color:var(--fg-soft);max-width:74ch">Short prompts with little reuse finish on the non-cached rates, where GPT-4o costs less on input ($2.50 vs $2.00 for Sonnet) and the output price is identical. If you also need audio or real-time endpoints, OpenAI publishes those rates on the same pricing page, which simplifies the invoice even if the token arithmetic is a wash.</p>
+
+      <p style="color:var(--fg-soft);max-width:74ch">For very high volume with short answers, GPT-4o mini at $0.15 / $0.60 per million tokens is an order of magnitude cheaper than either. Cheapest per token is not automatically cheapest per task, but at that ratio it usually is.</p>
+
+
+      <div class="sec-head" style="margin-top:38px">
+        <span class="sec-num">NEXT STEP</span>
+        <h2>Model the bill, do not eyeball it</h2>
+      </div>
+
+      <p style="color:var(--fg-soft);max-width:74ch">The two numbers that decide this are your cached-input share and your output length. Our <a href="../index.html#cost">LLM API cost calculator</a> takes requests per month, input and output token counts and a caching hit-rate slider, and prices them across ten models at once.</p>
+
+      <div class="grid2">
+        <div class="card">
+          <h4>Try the calculator</h4>
+          <p class="for">Enter your own request volume and see the monthly bill side by side, with a cache-hit slider.</p>
+          <a class="btn sm" href="../index.html#cost">Open the calculator →</a>
+        </div>
+        <div class="card">
+          <h4>Full model table</h4>
+          <p class="for">Ten models priced per million tokens, including DeepSeek, Gemini and Qwen.</p>
+          <a class="btn sm" href="llm-api-pricing-2026.html">See all model prices →</a>
+        </div>
+      </div>
+
+      <div class="sec-head" style="margin-top:38px">
+        <h2>Related comparisons</h2>
+      </div>
+      <p style="max-width:74ch"><a href="instantly-vs-salesforge.html">Instantly.ai vs Salesforge</a> ·
+        <a href="fireflies-vs-reclaim-ai.html">Fireflies.ai vs Reclaim.ai</a> ·
+        <a href="elevenlabs-pricing-alternatives.html">ElevenLabs pricing guide</a> ·
+        <a href="apollo-alternatives-cold-email.html">Apollo.io + cold email stack</a> ·
+        <a href="llm-api-pricing-2026.html">LLM API pricing 2026</a></p>
+
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h5>Tools</h5>
+        <a href="../index.html#cost">LLM Cost Calculator</a>
+        <a href="../index.html#prompt">Prompt Diff Tester</a>
+        <a href="../index.html#workbench">JSON / CSV / Regex</a>
+      </div>
+      <div>
+        <h5>Comparisons</h5>
+        <a href="instantly-vs-salesforge.html">Instantly vs Salesforge</a>
+        <a href="fireflies-vs-reclaim-ai.html">Fireflies vs Reclaim</a>
+        <a href="elevenlabs-pricing-alternatives.html">ElevenLabs pricing</a>
+        <a href="apollo-alternatives-cold-email.html">Apollo stack</a>
+        <a href="llm-api-pricing-2026.html">LLM API pricing</a>
+      </div>
+    </div>
+    <p class="fine">
+      <strong>Affiliate disclosure.</strong> This site contains affiliate links; we may earn a commission on sign-ups made through them, at no extra cost to you. Rankings reflect published pricing and features, not commission size. Not affiliated with any vendor listed. All product names are trademarks of their respective owners and are shown for comparison only. Prices verified November 2026 and subject to change.
+      &copy; 2026 AI Tools Workbench.
+    </p>
+  </div>
+</footer>
+<script src="compare.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek API Pricing Calculator: Cost per Million Tokens (2026)</title>
+<meta name="description" content="DeepSeek API list prices with peak and off-peak rates, plus a browser-only calculator that estimates your monthly cost from request volume, token counts and cache-hit share.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tools.romain-ai.com/compare/deepseek-api-pricing-calculator.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DeepSeek API Pricing Calculator: Cost per Million Tokens (2026)">
+<meta property="og:description" content="DeepSeek API list prices with peak and off-peak rates, plus a browser-only calculator that estimates your monthly cost from request volume, token counts and cache-hit share.">
+<meta property="og:url" content="https://tools.romain-ai.com/compare/deepseek-api-pricing-calculator.html">
+<meta property="og:site_name" content="AI Tools Workbench">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DeepSeek API Pricing Calculator: Cost per Million Tokens (2026)">
+<meta name="twitter:description" content="DeepSeek API list prices with peak and off-peak rates, plus a browser-only calculator that estimates your monthly cost from request volume, token counts and cache-hit share.">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "DeepSeek API Pricing Calculator: Cost per Million Tokens (2026)",
+      "description": "DeepSeek API list prices with peak and off-peak rates, plus a browser-only calculator that estimates your monthly cost from request volume, token counts and cache-hit share.",
+      "url": "https://tools.romain-ai.com/compare/deepseek-api-pricing-calculator.html",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "AI Tools Workbench"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AI Tools Workbench"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does the DeepSeek API cost per million tokens?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In November 2026, DeepSeek lists deepseek-flash at $0.15 per million input tokens on a cache miss, $0.003 on a cache hit, and $0.60 per million output tokens, all at off-peak rates. deepseek-v4-pro lists at $0.66 input on a miss, $0.022 on a hit and $1.98 output. Peak-hour rates are double the off-peak rates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When are DeepSeek off-peak hours?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Off-peak applies outside 01:00–04:00 and 06:00–10:00 UTC on Monday to Friday, excluding Chinese public holidays. Weekends and Chinese public holidays are off-peak all day. Off-peak rates are exactly half of peak rates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a cache hit on DeepSeek?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A cache hit means the prefix of your prompt matched a cached prefix from a recent request, so those tokens are billed at the much lower cache-hit rate ($0.003 versus $0.15 per million on deepseek-flash). The saving applies only to the matched prefix, so it depends on how much of your prompt is stable across calls."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator send my data anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The estimator runs in your browser with plain JavaScript. Nothing is uploaded and no account is needed."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">{ }</span><span>AI Tools Workbench</span></a>
+    <nav class="top-nav" id="top-nav" aria-label="Main">
+      <a href="../index.html#cost">Cost Calculator</a>
+      <a href="../index.html#workbench">JSON / CSV</a>
+      <a href="../index.html#compare">Comparisons</a>
+    </nav>
+    <button class="menu-btn" data-menu-toggle aria-expanded="false" aria-controls="top-nav" aria-label="Toggle menu">☰</button>
+    <button class="theme-btn" data-theme-toggle aria-label="Toggle theme">☾</button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero" style="padding:40px 0 26px">
+    <div class="wrap">
+      <span class="eyebrow">Guide · LLM API Pricing</span>
+      <h1 style="max-width:none;font-size:clamp(26px,4vw,38px)">DeepSeek API Pricing and Cost Calculator</h1>
+      <p class="lede">DeepSeek is the cheapest of the providers we track on standard list prices — and the only one with a published off-peak discount. Here are the rates, and a calculator for your own volume.</p>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="notice">
+        <strong>Affiliate disclosure (FTC 16 CFR Part 255):</strong> some links on this page are affiliate links. If you sign up through them we may earn a commission at no extra cost to you. It never changes which tool we recommend or how we rank them.
+        <br><span id="aff-status" style="font-size:12.5px;color:var(--fg-faint)"></span>
+      </div>
+
+      <div class="sec-head" style="margin-top:38px">
+        <span class="sec-num">AT A GLANCE</span>
+        <h2>Published DeepSeek rates</h2>
+      </div>
+
+      <div class="tbl-scroll">
+        <table>
+          <caption>USD per million tokens, November 2026. Peak rates are exactly double; peak hours are 01:00–04:00 and 06:00–10:00 UTC, Monday to Friday, excluding Chinese public holidays.</caption>
+          <thead>
+            <tr><th>Model</th><th>Input cache hit (off-peak)</th><th>Input cache miss (off-peak)</th><th>Output (off-peak)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>deepseek-flash</td><td class="num">$0.003</td><td class="num">$0.15</td><td class="num">$0.60</td></tr>
+            <tr><td>deepseek-v4-pro</td><td class="num">$0.022</td><td class="num">$0.66</td><td class="num">$1.98</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tie-note">Prices are standard published list prices, checked on the vendors' own pricing pages in November 2026. Tier limits, promotions and volume terms change often — the official vendor pricing page always prevails over this table.</p>
+
+      <p style="color:var(--fg-soft);max-width:74ch">DeepSeek publishes an off-peak discount of 50% during defined windows. That is unusual among providers and it makes the timing of a batch job part of the cost model, not an afterthought: the same tokens can cost half as much if the run happens outside peak UTC hours.</p>
+
+      <p style="color:var(--fg-soft);max-width:74ch">DeepSeek also publishes separate rates for its server-side tools: search and fetch at $0.75 per 1,000 successful requests, file parsing and OCR at $0.225 per 1,000 pages, and speech pricing per 10,000 characters or per audio hour. These are billed on top of tokens.</p>
+
+
+      <div class="sec-head" style="margin-top:38px">
+        <span class="sec-num">CALCULATOR</span>
+        <h2>Estimate your bill</h2>
+      </div>
+
+      <p style="color:var(--fg-soft);max-width:74ch">The estimator below runs entirely in your browser and uses only the list prices in the table above. It is arithmetic on your inputs, not a quote, and it ignores rounding and any free balance you have with the vendor.</p>
+
+
+      <div class="card" style="max-width:none">
+        <h4>Monthly cost estimator</h4>
+        <p class="for" style="margin-bottom:14px">Runs in your browser. Uses the list prices above; nothing is uploaded.</p>
+        <div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));max-width:820px">
+          <label style="font-size:13px;color:var(--fg-soft)">Model<br>
+            <select id="ds-model" style="width:100%;padding:8px;margin-top:4px">
+              <option value="flash">deepseek-flash</option>
+              <option value="pro">deepseek-v4-pro</option>
+            </select>
+          </label>
+          <label style="font-size:13px;color:var(--fg-soft)">Requests / month<br>
+            <input id="ds-req" type="number" min="0" value="100000" style="width:100%;padding:8px;margin-top:4px">
+          </label>
+          <label style="font-size:13px;color:var(--fg-soft)">Input tokens / request<br>
+            <input id="ds-in" type="number" min="0" value="1200" style="width:100%;padding:8px;margin-top:4px">
+          </label>
+          <label style="font-size:13px;color:var(--fg-soft)">Output tokens / request<br>
+            <input id="ds-out" type="number" min="0" value="300" style="width:100%;padding:8px;margin-top:4px">
+          </label>
+          <label style="font-size:13px;color:var(--fg-soft)">Cache-hit share of input (%)<br>
+            <input id="ds-cache" type="number" min="0" max="100" value="0" style="width:100%;padding:8px;margin-top:4px">
+          </label>
+          <label style="font-size:13px;color:var(--fg-soft)">Rate window<br>
+            <select id="ds-peak" style="width:100%;padding:8px;margin-top:4px">
+              <option value="1">Off-peak (standard)</option>
+              <option value="2">Peak (2x)</option>
+            </select>
+          </label>
+        </div>
+        <p style="margin-top:16px;font-size:15px">
+          Estimated monthly cost: <strong id="ds-total">$0.00</strong>
+          <span id="ds-break" style="font-size:13px;color:var(--fg-faint)"></span>
+        </p>
+        <p class="tie-note" style="margin-top:8px">Arithmetic on your inputs using published list prices. It is not a quote: it ignores retries, rounding and any granted balance, and it does not include search, OCR or speech charges.</p>
+      </div>
+
+
+      <div class="sec-head" style="margin-top:38px">
+        <span class="sec-num">LIMITS</span>
+        <h2>What the estimate does not include</h2>
+      </div>
+
+      <p style="color:var(--fg-soft);max-width:74ch">— Retries and failures. A failed call that consumed input tokens is still billed. Add 5–15% headroom if your client retries automatically.<br>— Reasoning tokens. Thinking-mode output is billed at the output rate but is not visible in the response, so measure with the usage field, not by counting characters.<br>— Peak-hour scheduling. The calculator has a peak/off-peak switch; a real batch often spans both.</p>
+
+      <p style="color:var(--fg-soft);max-width:74ch">DeepSeek's own pricing page is the authority on all of the above, and the vendor reserves the right to change prices. Check it before you commit a budget.</p>
+
+      <div class="grid2">
+        <div class="card">
+          <h4>Compare against other providers</h4>
+          <p class="for">The same workload priced on ten models at once, using the site-wide calculator.</p>
+          <a class="btn sm" href="../index.html#cost">Open the full calculator →</a>
+        </div>
+        <div class="card">
+          <h4>Note on model names</h4>
+          <p class="for">DeepSeek renamed its models; legacy names still resolve but are billed at the current model rate. Confirm the exact model string in the vendor documentation.</p>
+          <a class="btn sm" href="llm-api-pricing-2026.html">See the model table →</a>
+        </div>
+      </div>
+
+      <div class="sec-head" style="margin-top:38px">
+        <h2>Related comparisons</h2>
+      </div>
+      <p style="max-width:74ch"><a href="instantly-vs-salesforge.html">Instantly.ai vs Salesforge</a> ·
+        <a href="fireflies-vs-reclaim-ai.html">Fireflies.ai vs Reclaim.ai</a> ·
+        <a href="elevenlabs-pricing-alternatives.html">ElevenLabs pricing guide</a> ·
+        <a href="apollo-alternatives-cold-email.html">Apollo.io + cold email stack</a> ·
+        <a href="llm-api-pricing-2026.html">LLM API pricing 2026</a></p>
+
+<script>
+(function () {
+  var P = {
+    flash: { hit: 0.003, miss: 0.15, out: 0.60 },
+    pro:   { hit: 0.022, miss: 0.66, out: 1.98 }
+  };
+  var ids = ['ds-model','ds-req','ds-in','ds-out','ds-cache','ds-peak'];
+  function num(id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) && v > 0 ? v : 0; }
+  function money(v) { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function calc() {
+    var p = P[document.getElementById('ds-model').value] || P.flash;
+    var mult = num('ds-peak') || 1;
+    var req = num('ds-req'), tin = num('ds-in'), tout = num('ds-out');
+    var hit = Math.min(100, Math.max(0, num('ds-cache'))) / 100;
+    var inTok = req * tin, outTok = req * tout;
+    var cIn = (inTok * (1 - hit) * p.miss + inTok * hit * p.hit) / 1e6 * mult;
+    var cOut = outTok * p.out / 1e6 * mult;
+    document.getElementById('ds-total').textContent = money(cIn + cOut);
+    document.getElementById('ds-break').textContent =
+      ' (input ' + money(cIn) + ' + output ' + money(cOut) + '; ' +
+      (inTok / 1e6).toFixed(2) + 'M in, ' + (outTok / 1e6).toFixed(2) + 'M out tokens)';
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    ids.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) { el.addEventListener('input', calc); el.addEventListener('change', calc); }
+    });
+    calc();
+  });
+})();
+</script>
+
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h5>Tools</h5>
+        <a href="../index.html#cost">LLM Cost Calculator</a>
+        <a href="../index.html#prompt">Prompt Diff Tester</a>
+        <a href="../index.html#workbench">JSON / CSV / Regex</a>
+      </div>
+      <div>
+        <h5>Comparisons</h5>
+        <a href="instantly-vs-salesforge.html">Instantly vs Salesforge</a>
+        <a href="fireflies-vs-reclaim-ai.html">Fireflies vs Reclaim</a>
+        <a href="elevenlabs-pricing-alternatives.html">ElevenLabs pricing</a>
+        <a href="apollo-alternatives-cold-email.html">Apollo stack</a>
+        <a href="llm-api-pricing-2026.html">LLM API pricing</a>
+      </div>
+    </div>
+    <p class="fine">
+      <strong>Affiliate disclosure.</strong> This site contains affiliate links; we may earn a commission on sign-ups made through them, at no extra cost to you. Rankings reflect published pricing and features, not commission size. Not affiliated with any vendor listed. All product names are trademarks of their respective owners and are shown for comparison only. Prices verified November 2026 and subject to change.
+      &copy; 2026 AI Tools Workbench.
+    </p>
+  </div>
+</footer>
+<script src="compare.js" defer></script>
+</body>
+</html>
