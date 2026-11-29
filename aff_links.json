@@ -106,6 +106,29 @@
           "commission": "30% recurring - verified on official affiliate page"
         }
       ]
+    },
+    {
+      "id": "ai-chatbots-funnels",
+      "title": "AI Chatbots & Funnel Automation",
+      "blurb": "Customer-facing AI agents and all-in-one marketing funnels. Sticky subscription tools with high recurring partner payouts.",
+      "tools": [
+        {
+          "name": "Systeme.io",
+          "officialUrl": "https://systeme.io/",
+          "affiliateUrl": "https://systeme.io/?sa=sa02876308926637d5c0870f3109f25326c0efef17",
+          "pricing": "Free tier; paid plans from $17/mo (verify on vendor pricing page)",
+          "bestFor": "All-in-one funnels, email marketing and digital product delivery without stitching tools",
+          "commission": "60% lifetime recurring - active on Systeme.io affiliate dashboard"
+        },
+        {
+          "name": "Chatbase",
+          "officialUrl": "https://www.chatbase.co/",
+          "affiliateUrl": "https://www.chatbase.co/?ref=2uyr8d5",
+          "pricing": "Free tier; paid plans from $40/mo (verify on vendor pricing page)",
+          "bestFor": "Deploying custom AI support agents trained on docs and websites",
+          "commission": "15% recurring - active on Tolt partner dashboard"
+        }
+      ]
     }
   ]
 }

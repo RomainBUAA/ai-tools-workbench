@@ -13,8 +13,8 @@
     { id: 'claude-haiku', name: 'Claude 3.5 Haiku',  vendor: 'Anthropic', in: 0.80,  out: 4.00,  cachedIn: 0.08,  caching: true,  src: 'https://www.anthropic.com/news/3-5-models-and-computer-use' },
     { id: 'gemini-2.5-pro',  name: 'Gemini 2.5 Pro',   vendor: 'Google',  in: 1.25,  out: 10.00, cachedIn: 0.31,  caching: true,  src: 'https://ai.google.dev/gemini-api/docs/pricing' },
     { id: 'gemini-2.5-flash',name: 'Gemini 2.5 Flash', vendor: 'Google',  in: 0.30,  out: 2.50,  cachedIn: 0.075, caching: true,  src: 'https://ai.google.dev/gemini-api/docs/pricing' },
-    { id: 'deepseek-v3',  name: 'DeepSeek V3',       vendor: 'DeepSeek',  in: 0.27,  out: 1.10,  cachedIn: 0.07,  caching: true,  src: 'https://api-docs.deepseek.com/quick_start/pricing' },
-    { id: 'deepseek-r1',  name: 'DeepSeek R1',       vendor: 'DeepSeek',  in: 0.55,  out: 2.19,  cachedIn: 0.14,  caching: true,  src: 'https://api-docs.deepseek.com/quick_start/pricing' },
+    { id: 'deepseek-flash',  name: 'deepseek-flash',  vendor: 'DeepSeek',  in: 0.15,  out: 0.60,  cachedIn: 0.003, caching: true,  src: 'https://api-docs.deepseek.com/quick_start/pricing' },
+    { id: 'deepseek-v4-pro', name: 'deepseek-v4-pro', vendor: 'DeepSeek',  in: 0.66,  out: 1.98,  cachedIn: 0.022, caching: true,  src: 'https://api-docs.deepseek.com/quick_start/pricing' },
     { id: 'qwen-plus',    name: 'Qwen-Plus',         vendor: 'Alibaba',   in: 0.40,  out: 1.20,  cachedIn: 0,     caching: false, src: 'https://www.alibabacloud.com/help/en/model-studio/billing-for-model-studio' }
   ];
 

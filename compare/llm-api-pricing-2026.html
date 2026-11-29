@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLM API Pricing 2026: GPT-4o vs Claude vs Gemini vs DeepSeek</title>
-<meta name="description" content="Side-by-side 2026 per-million-token pricing for GPT-4.1, GPT-4o, o3-mini, Claude Sonnet and Haiku, Gemini 2.5 Pro and Flash, DeepSeek V3 and R1, and Qwen-Plus — plus a free calculator for your own workload.">
+<meta name="description" content="Side-by-side 2026 per-million-token pricing for GPT-4.1, GPT-4o, o3-mini, Claude Sonnet and Haiku, Gemini 2.5 Pro and Flash, DeepSeek deepseek-flash and deepseek-v4-pro, and Qwen-Plus — plus a free calculator for your own workload.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tools.romain-ai.com/compare/llm-api-pricing-2026.html">
 <meta property="og:type" content="article">
@@ -37,12 +37,17 @@
         {
           "@type": "Question",
           "name": "Which LLM API is cheapest in 2026?",
-          "acceptedAnswer": { "@type": "Answer", "text": "On published list prices per million tokens, DeepSeek V3 is the cheapest of the ten models we track, at $0.27 per million input tokens and $1.10 per million output tokens, with a lower cache-hit input rate. Cheapest per token does not automatically mean cheapest per task, because a cheaper model may need more retries or longer prompts." }
+          "acceptedAnswer": { "@type": "Answer", "text": "On published list prices per million tokens, DeepSeek deepseek-flash is the cheapest of the ten models we track, at $0.15 per million input tokens and $0.60 per million output tokens at off-peak rates, with cache-hit input at $0.003. Peak-hour DeepSeek rates are double the off-peak rates. Cheapest per token does not automatically mean cheapest per task, because a cheaper model may need more retries or longer prompts." }
         },
         {
           "@type": "Question",
           "name": "How much does prompt caching save?",
-          "acceptedAnswer": { "@type": "Answer", "text": "It depends on the hit rate. Claude Sonnet 4.5 drops cached input from $3.00 to $0.30 per million tokens, and DeepSeek V3 from $0.27 to $0.07. The saving only applies to the cached portion, so a 50% hit rate roughly halves the input side of the bill, not the whole bill. Cache writes can also cost more than normal input, so a low hit rate can cost more than no caching." }
+          "acceptedAnswer": { "@type": "Answer", "text": "It depends on the hit rate. Claude Sonnet 4.5 drops cached input from $3.00 to $0.30 per million tokens, and DeepSeek deepseek-flash from $0.15 to $0.003. The saving only applies to the cached portion, so a 50% hit rate roughly halves the input side of the bill, not the whole bill. Cache writes can also cost more than normal input, so a low hit rate can cost more than no caching." }
+        },
+        {
+          "@type": "Question",
+          "name": "What happened to the DeepSeek V3 and R1 prices?",
+          "acceptedAnswer": { "@type": "Answer", "text": "DeepSeek V3 at $0.27 input and $1.10 output, and DeepSeek R1 at $0.55 and $2.19, are historical rates from the previous generation. As of our November 2026 check, DeepSeek's current online models are deepseek-flash (model version DeepSeek-V4.1-Flash-1017) and deepseek-v4-pro (DeepSeek-V4-Pro-0813), billed with separate off-peak and peak rates. Legacy model names may still be accepted for compatibility, but requests are served by and billed at the current model rates." }
         },
         {
           "@type": "Question",
@@ -101,7 +106,7 @@
       </div>
       <div class="tbl-scroll">
         <table>
-          <caption>Standard on-demand list prices, November 2026. Batch, provisioned and fine-tuned rates are separate and usually cheaper.</caption>
+          <caption>Standard on-demand list prices, November 2026. Batch, provisioned and fine-tuned rates are separate and usually cheaper. DeepSeek figures are off-peak; DeepSeek peak-hour rates are double.</caption>
           <thead>
             <tr><th>Model</th><th>Vendor</th><th>Input</th><th>Output</th><th>Cached input</th></tr>
           </thead>
@@ -113,13 +118,17 @@
             <tr><td>Claude 3.5 Haiku</td><td>Anthropic</td><td class="num">$0.80</td><td class="num">$4.00</td><td class="num">$0.08</td></tr>
             <tr><td>Gemini 2.5 Pro</td><td>Google</td><td class="num">$1.25</td><td class="num">$10.00</td><td class="num">—</td></tr>
             <tr><td>Gemini 2.5 Flash</td><td>Google</td><td class="num">$0.30</td><td class="num">$2.50</td><td class="num">—</td></tr>
-            <tr><td>DeepSeek V3</td><td>DeepSeek</td><td class="num">$0.27</td><td class="num">$1.10</td><td class="num">$0.07</td></tr>
-            <tr><td>DeepSeek R1</td><td>DeepSeek</td><td class="num">$0.55</td><td class="num">$2.19</td><td class="num">$0.14</td></tr>
+            <tr><td>deepseek-flash</td><td>DeepSeek</td><td class="num">$0.15</td><td class="num">$0.60</td><td class="num">$0.003</td></tr>
+            <tr><td>deepseek-v4-pro</td><td>DeepSeek</td><td class="num">$0.66</td><td class="num">$1.98</td><td class="num">$0.022</td></tr>
             <tr><td>Qwen-Plus</td><td>Alibaba</td><td class="num">$0.40</td><td class="num">$1.20</td><td class="num">none</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="tie-note">A dash means the vendor publishes a caching product whose rate we did not verify for this model at the time of writing. "none" means the model has no prompt caching in our calculator. Verify on the vendor page before signing a budget — every one of these has changed at least twice in two years.</p>
+      <p class="tie-note">A dash means the vendor publishes a caching product whose rate we did not verify for this model at the time of writing. "none" means the model has no prompt caching in our calculator. DeepSeek's rows use its off-peak rates: DeepSeek bills peak hours (01:00–04:00 and 06:00–10:00 UTC on weekdays) at exactly double, so deepseek-flash is $0.30 input / $1.20 output / $0.006 cached and deepseek-v4-pro is $1.32 / $3.96 / $0.044 then. Verify on the vendor page before signing a budget — every one of these has changed at least twice in two years.</p>
+
+      <div class="notice" style="margin-top:14px">
+        <strong>Note on the previous DeepSeek prices.</strong> Earlier versions of this page listed DeepSeek V3 at $0.27 input / $1.10 output (cached $0.07) and DeepSeek R1 at $0.55 / $2.19 (cached $0.14). Those are <em>historical</em> rates from the prior model generation. On the vendor's pricing page in November 2026 the current online models are <code>deepseek-flash</code> (model version DeepSeek-V4.1-Flash-1017) and <code>deepseek-v4-pro</code> (DeepSeek-V4-Pro-0813), billed on the off-peak/peak schedule above. Legacy model names may still be accepted for compatibility, but the vendor states those requests are served by the current model and billed at the current rate. If you are reconciling an old budget, use the historical figures; for a new budget, use the table above.
+      </div>
 
       <div class="sec-head" style="margin-top:38px">
         <span class="sec-num">THE TRAP</span>
@@ -143,13 +152,13 @@
       </p>
       <div class="tbl-scroll">
         <table>
-          <caption>Input price with cache hit versus without, per 1M tokens.</caption>
+          <caption>Input price with cache hit versus without, per 1M tokens. DeepSeek rows are off-peak; peak-hour rates are double, and the cache-hit discount percentage is the same at peak.</caption>
           <thead><tr><th>Model</th><th>Normal input</th><th>Cached input</th><th>Discount</th></tr></thead>
           <tbody>
             <tr><td>Claude Sonnet 4.5</td><td class="num">$3.00</td><td class="num">$0.30</td><td class="num">90%</td></tr>
             <tr><td>Claude 3.5 Haiku</td><td class="num">$0.80</td><td class="num">$0.08</td><td class="num">90%</td></tr>
-            <tr><td>DeepSeek V3</td><td class="num">$0.27</td><td class="num">$0.07</td><td class="num">74%</td></tr>
-            <tr><td>DeepSeek R1</td><td class="num">$0.55</td><td class="num">$0.14</td><td class="num">75%</td></tr>
+            <tr><td>deepseek-flash</td><td class="num">$0.15</td><td class="num">$0.003</td><td class="num">98%</td></tr>
+            <tr><td>deepseek-v4-pro</td><td class="num">$0.66</td><td class="num">$0.022</td><td class="num">97%</td></tr>
           </tbody>
         </table>
       </div>
