@@ -1,0 +1,29 @@
+# AI Tools Workbench
+
+> Free, browser-only developer tools plus independent comparisons of AI SaaS pricing. Everything runs client-side: no sign-up, no uploads, no backend. Prices are published vendor list prices, verified November 2026, and comparisons state no benchmarks we did not measure.
+
+Site: https://tools.romain-ai.com/
+Language: English
+Pricing currency: USD
+Last verified: 2026-11-28
+
+## Tools
+
+- [LLM API Cost & Token Calculator](https://tools.romain-ai.com/#cost): Compare monthly API cost across ten production models (GPT-4.1, GPT-4o, o3-mini, Claude Sonnet 4.5, Claude 3.5 Haiku, Gemini 2.5 Pro, Gemini 2.5 Flash, DeepSeek V3, DeepSeek R1, Qwen-Plus) from requests, input and output tokens, with a prompt-caching discount slider. Runs entirely in the browser.
+- [Prompt Template & Diff Tester](https://tools.romain-ai.com/#prompt): Extract `{{variables}}` from a prompt template, fill a preview, and diff two prompt versions line by line with an estimated token delta.
+- [JSON / CSV / Regex Workbench](https://tools.romain-ai.com/#workbench): Validate, format and minify JSON; convert JSON to CSV and back with downloadable output; test regular expressions with live match highlighting. Input is parsed locally and never transmitted.
+
+## Comparisons
+
+- [Instantly.ai vs Salesforge](https://tools.romain-ai.com/compare/instantly-vs-salesforge.html): Cold email platforms compared on published pricing (Instantly from $37/mo, Salesforge from $48/mo), mailbox warmup and multichannel sequencing. Guidance on choosing by deliverability risk versus channel coverage.
+- [Fireflies.ai vs Reclaim.ai](https://tools.romain-ai.com/compare/fireflies-vs-reclaim-ai.html): Explains that these solve different problems — meeting transcription versus calendar defence — with published pricing (Fireflies Pro $10/seat/mo, Reclaim Starter $8/seat/mo) and guidance on which to adopt first.
+- [ElevenLabs Pricing & AI Voice Guide](https://tools.romain-ai.com/compare/elevenlabs-pricing-alternatives.html): How credit-based AI voice pricing works, why entry pricing starts at $5/mo but the real bill depends on characters and retries, and honest conditions for choosing a different vendor.
+- [Apollo.io and the Cold Email Stack](https://tools.romain-ai.com/compare/apollo-alternatives-cold-email.html): Separates contact sourcing (Apollo, free tier and from $49/seat/mo) from sequence sending, and explains how teams pay twice for overlapping features.
+- [LLM API Pricing 2026](https://tools.romain-ai.com/compare/llm-api-pricing-2026.html): Per-million-token list prices for ten models, cached-input discounts (Claude Sonnet 4.5 $3.00 to $0.30, DeepSeek V3 $0.27 to $0.07), and a link into the cost calculator for workload-specific estimates.
+
+## Notes
+
+- Prices are standard on-demand list prices as published by each vendor in November 2026. Batch, provisioned-throughput and fine-tuned rates differ and are not listed here.
+- Token estimates use a character-class heuristic, not a vendor tokenizer; expect roughly 5-15% deviation from billed counts.
+- Some outbound links on comparison pages may be affiliate links, disclosed on each page and in the site footer. Commission never determines ranking or the price table.
+- The site collects no user data and has no analytics.

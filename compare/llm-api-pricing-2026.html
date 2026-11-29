@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM API Pricing 2026: GPT-4o vs Claude vs Gemini vs DeepSeek</title>
+<meta name="description" content="Side-by-side 2026 per-million-token pricing for GPT-4.1, GPT-4o, o3-mini, Claude Sonnet and Haiku, Gemini 2.5 Pro and Flash, DeepSeek V3 and R1, and Qwen-Plus — plus a free calculator for your own workload.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tools.romain-ai.com/compare/llm-api-pricing-2026.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LLM API Pricing 2026: GPT-4o vs Claude vs Gemini vs DeepSeek">
+<meta property="og:description" content="Per-million-token prices for ten production models, with caching discounts and a free monthly cost calculator.">
+<meta property="og:url" content="https://tools.romain-ai.com/compare/llm-api-pricing-2026.html">
+<meta property="og:site_name" content="AI Tools Workbench">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LLM API Pricing 2026">
+<meta name="twitter:description" content="Ten production models priced per million tokens, with a free calculator.">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "LLM API Pricing Comparison 2026: GPT-4o, Claude, Gemini and DeepSeek",
+      "description": "Published per-million-token list prices for ten production LLM models in November 2026, including prompt caching discounts, plus a browser-based monthly cost calculator.",
+      "url": "https://tools.romain-ai.com/compare/llm-api-pricing-2026.html",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "author": { "@type": "Organization", "name": "AI Tools Workbench" },
+      "publisher": { "@type": "Organization", "name": "AI Tools Workbench" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which LLM API is cheapest in 2026?",
+          "acceptedAnswer": { "@type": "Answer", "text": "On published list prices per million tokens, DeepSeek V3 is the cheapest of the ten models we track, at $0.27 per million input tokens and $1.10 per million output tokens, with a lower cache-hit input rate. Cheapest per token does not automatically mean cheapest per task, because a cheaper model may need more retries or longer prompts." }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does prompt caching save?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It depends on the hit rate. Claude Sonnet 4.5 drops cached input from $3.00 to $0.30 per million tokens, and DeepSeek V3 from $0.27 to $0.07. The saving only applies to the cached portion, so a 50% hit rate roughly halves the input side of the bill, not the whole bill. Cache writes can also cost more than normal input, so a low hit rate can cost more than no caching." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my bill not match a per-token estimate?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Token counts from a character-based estimate typically deviate by 5 to 15 percent from the vendor tokenizer, and you are billed on the vendor's count. Use the usage figures your API returns, not an estimate, for reconciliation." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do these prices include batch discounts?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The figures here are standard on-demand list prices. Several vendors offer separate batch or provisioned-throughput rates that are lower; check each vendor pricing page if your workload can tolerate asynchronous batch processing." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">{ }</span><span>AI Tools Workbench</span></a>
+    <nav class="top-nav" id="top-nav" aria-label="Main">
+      <a href="../index.html#cost">Cost Calculator</a>
+      <a href="../index.html#workbench">JSON / CSV</a>
+      <a href="../index.html#compare">Comparisons</a>
+    </nav>
+    <button class="menu-btn" data-menu-toggle aria-expanded="false" aria-controls="top-nav" aria-label="Toggle menu">☰</button>
+    <button class="theme-btn" data-theme-toggle aria-label="Toggle theme">☾</button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero" style="padding:40px 0 26px">
+    <div class="wrap">
+      <span class="eyebrow">Comparison · LLM APIs</span>
+      <h1 style="max-width:none;font-size:clamp(26px,4vw,38px)">LLM API Pricing 2026: GPT-4o, Claude, Gemini &amp; DeepSeek</h1>
+      <p class="lede">List prices per million tokens for ten production models, as published by each vendor in November 2026. The table answers "what does a token cost"; the calculator answers the question that actually matters — what your workload costs per month.</p>
+      <div class="hero-cta">
+        <a class="btn" href="../index.html#cost">Open the free cost calculator →</a>
+        <a class="btn ghost" href="#table">Jump to the price table</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="notice">
+        <strong>Affiliate disclosure (FTC 16 CFR Part 255):</strong> some links on this page are affiliate links. If you sign up through them we may earn a commission at no extra cost to you. It never changes which model we rank as cheapest — the table is sorted by published price.
+        <br><span id="aff-status" style="font-size:12.5px;color:var(--fg-faint)"></span>
+      </div>
+
+      <div class="sec-head" id="table">
+        <span class="sec-num">THE TABLE</span>
+        <h2>Published list prices, USD per 1M tokens</h2>
+      </div>
+      <div class="tbl-scroll">
+        <table>
+          <caption>Standard on-demand list prices, November 2026. Batch, provisioned and fine-tuned rates are separate and usually cheaper.</caption>
+          <thead>
+            <tr><th>Model</th><th>Vendor</th><th>Input</th><th>Output</th><th>Cached input</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>GPT-4.1</td><td>OpenAI</td><td class="num">$2.00</td><td class="num">$8.00</td><td class="num">—</td></tr>
+            <tr><td>GPT-4o</td><td>OpenAI</td><td class="num">$2.50</td><td class="num">$10.00</td><td class="num">—</td></tr>
+            <tr><td>o3-mini</td><td>OpenAI</td><td class="num">$1.10</td><td class="num">$4.40</td><td class="num">—</td></tr>
+            <tr><td>Claude Sonnet 4.5</td><td>Anthropic</td><td class="num">$3.00</td><td class="num">$15.00</td><td class="num">$0.30</td></tr>
+            <tr><td>Claude 3.5 Haiku</td><td>Anthropic</td><td class="num">$0.80</td><td class="num">$4.00</td><td class="num">$0.08</td></tr>
+            <tr><td>Gemini 2.5 Pro</td><td>Google</td><td class="num">$1.25</td><td class="num">$10.00</td><td class="num">—</td></tr>
+            <tr><td>Gemini 2.5 Flash</td><td>Google</td><td class="num">$0.30</td><td class="num">$2.50</td><td class="num">—</td></tr>
+            <tr><td>DeepSeek V3</td><td>DeepSeek</td><td class="num">$0.27</td><td class="num">$1.10</td><td class="num">$0.07</td></tr>
+            <tr><td>DeepSeek R1</td><td>DeepSeek</td><td class="num">$0.55</td><td class="num">$2.19</td><td class="num">$0.14</td></tr>
+            <tr><td>Qwen-Plus</td><td>Alibaba</td><td class="num">$0.40</td><td class="num">$1.20</td><td class="num">none</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tie-note">A dash means the vendor publishes a caching product whose rate we did not verify for this model at the time of writing. "none" means the model has no prompt caching in our calculator. Verify on the vendor page before signing a budget — every one of these has changed at least twice in two years.</p>
+
+      <div class="sec-head" style="margin-top:38px">
+        <span class="sec-num">THE TRAP</span>
+        <h2>Cheapest per token is not cheapest per task</h2>
+      </div>
+      <p style="color:var(--fg-soft);max-width:74ch">
+        A model at a fifth of the price can still cost more if it needs two attempts, a longer system prompt, or a stronger model in the loop to fix its output. The table ranks <em>tokens</em>. To rank <em>your</em> workload you need three numbers: requests per month, input tokens per request, and output tokens per request. That is exactly what the calculator takes.
+      </p>
+      <div class="card" style="margin-top:18px;max-width:640px">
+        <h4>Put your own traffic shape in</h4>
+        <p class="for">Enter requests, input and output tokens, and a cache hit rate. The table re-sorts by real monthly cost, cheapest first, and copies out as text.</p>
+        <a class="btn" href="../index.html#cost">Open the LLM API cost calculator →</a>
+      </div>
+
+      <div class="sec-head" style="margin-top:38px">
+        <span class="sec-num">CACHING</span>
+        <h2>When the discount is real</h2>
+      </div>
+      <p style="color:var(--fg-soft);max-width:74ch">
+        Prompt caching only pays when the same prefix is reused inside the provider's cache window. Writes are usually priced higher than normal input and reads cheaper. If your prompts share a large, stable system message, the saving is large; if every request starts with a different document, it is near zero or negative.
+      </p>
+      <div class="tbl-scroll">
+        <table>
+          <caption>Input price with cache hit versus without, per 1M tokens.</caption>
+          <thead><tr><th>Model</th><th>Normal input</th><th>Cached input</th><th>Discount</th></tr></thead>
+          <tbody>
+            <tr><td>Claude Sonnet 4.5</td><td class="num">$3.00</td><td class="num">$0.30</td><td class="num">90%</td></tr>
+            <tr><td>Claude 3.5 Haiku</td><td class="num">$0.80</td><td class="num">$0.08</td><td class="num">90%</td></tr>
+            <tr><td>DeepSeek V3</td><td class="num">$0.27</td><td class="num">$0.07</td><td class="num">74%</td></tr>
+            <tr><td>DeepSeek R1</td><td class="num">$0.55</td><td class="num">$0.14</td><td class="num">75%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sec-head" style="margin-top:38px">
+        <h2>Related comparisons</h2>
+      </div>
+      <p style="max-width:74ch">
+        <a href="elevenlabs-pricing-alternatives.html">ElevenLabs pricing guide</a> ·
+        <a href="instantly-vs-salesforge.html">Instantly.ai vs Salesforge</a> ·
+        <a href="fireflies-vs-reclaim-ai.html">Fireflies.ai vs Reclaim.ai</a> ·
+        <a href="apollo-alternatives-cold-email.html">Apollo.io + Cold Email Stack</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h5>Tools</h5>
+        <a href="../index.html#cost">LLM Cost Calculator</a>
+        <a href="../index.html#prompt">Prompt Diff Tester</a>
+        <a href="../index.html#workbench">JSON / CSV / Regex</a>
+      </div>
+      <div>
+        <h5>Comparisons</h5>
+        <a href="instantly-vs-salesforge.html">Instantly vs Salesforge</a>
+        <a href="fireflies-vs-reclaim-ai.html">Fireflies vs Reclaim</a>
+        <a href="elevenlabs-pricing-alternatives.html">ElevenLabs pricing</a>
+        <a href="apollo-alternatives-cold-email.html">Apollo stack</a>
+        <a href="llm-api-pricing-2026.html">LLM API pricing</a>
+      </div>
+    </div>
+    <p class="fine">
+      <strong>Affiliate disclosure.</strong> This site contains affiliate links; we may earn a commission on sign-ups made through them, at no extra cost to you. Rankings reflect published pricing and features, not commission size. Not affiliated with any vendor listed. All product names are trademarks of their respective owners and are shown for comparison only. Prices verified November 2026 and subject to change.
+      &copy; 2026 AI Tools Workbench.
+    </p>
+  </div>
+</footer>
+<script src="compare.js" defer></script>
+</body>
+</html>
