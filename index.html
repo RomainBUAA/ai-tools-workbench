@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tools Workbench — LLM Cost Calculator, Prompt Diff &amp; JSON/CSV/Regex Tools (2026)</title>
+<meta name="description" content="Free browser-only workbench for AI builders: compare 2026 LLM API costs across OpenAI, Anthropic, Google, DeepSeek and Qwen, diff prompt versions, and clean JSON/CSV/regex — all locally, nothing uploaded.">
+<meta name="keywords" content="LLM API cost calculator, token cost comparison, prompt diff, JSON formatter, JSON to CSV, regex tester, free AI tools">
+<meta name="author" content="AI Tools Workbench">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tools.romain-ai.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Tools Workbench — LLM Cost Calculator &amp; Dev Utilities (2026)">
+<meta property="og:description" content="Compare 2026 LLM API pricing, diff prompt versions, and clean JSON/CSV/regex. Runs entirely in your browser — no uploads, no accounts.">
+<meta property="og:url" content="https://tools.romain-ai.com/">
+<meta property="og:site_name" content="AI Tools Workbench">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Tools Workbench — LLM Cost Calculator &amp; Dev Utilities">
+<meta name="twitter:description" content="Compare 2026 LLM API pricing and clean JSON/CSV/regex locally in the browser.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "AI Tools Workbench",
+      "url": "https://tools.romain-ai.com/",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any (browser)",
+      "description": "Browser-only workbench: 2026 LLM API cost comparison, prompt template diffing, and JSON/CSV/regex utilities. All computation happens locally.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "LLM API monthly cost comparison across 10 models",
+        "Prompt template variable extraction and version diff",
+        "JSON validate, format, minify and convert to CSV",
+        "Regex testing with live highlighting"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is my data uploaded anywhere?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Every tool runs as JavaScript in your own browser. The text and JSON you paste never leave your device and there is no backend to receive it." }
+        },
+        {
+          "@type": "Question",
+          "name": "How accurate is the token estimate?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It is a character-class heuristic, not the vendor tokenizer. Expect roughly 5-15% deviation. For billing-exact figures, use the  token counts your API returns in the usage field." }
+        },
+        {
+          "@type": "Question",
+          "name": "How current are the model prices?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Prices were taken from each vendor's published pricing page in November 2026 and each card links to its source. Vendors change prices often, so re-check before committing to a budget." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">{ }</span>
+      <span>AI Tools Workbench</span>
+    </a>
+    <nav class="top-nav" id="top-nav" aria-label="Main">
+      <a href="#cost">Cost Calculator</a>
+      <a href="#prompt">Prompt Diff</a>
+      <a href="#workbench">JSON / CSV</a>
+      <a href="#picks">Picks</a>
+    </nav>
+    <button class="menu-btn" data-menu-toggle aria-expanded="false" aria-controls="top-nav" aria-label="Toggle menu">☰</button>
+    <button class="theme-btn" data-theme-toggle aria-label="Toggle theme">☾</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Runs 100% in your browser</span>
+      <h1>Price your AI stack before you ship it.</h1>
+      <p class="lede">
+        Three tools that answer the questions every AI build hits in week one:
+        <strong>what will this cost per month</strong>, <strong>did my prompt change actually help</strong>,
+        and <strong>why is this JSON broken</strong>. No sign-up, no uploads, no backend &mdash;
+        paste, calculate, copy.
+      </p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#cost">Compare API costs →</a>
+        <a class="btn" href="#workbench">Open the workbench</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOOL 1: COST ============ -->
+  <section class="block" id="cost">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">TOOL 01</span>
+        <h2>LLM API Cost &amp; Token Calculator</h2>
+        <p>Estimate monthly spend across ten production models. Set your traffic shape once; the table re-ranks by real cost, cheapest first.</p>
+      </div>
+
+      <div class="tool">
+        <div class="tool-head">
+          <h3>Your workload</h3>
+          <span class="hint">Prices: USD per 1M tokens, vendor list prices, Nov 2026</span>
+        </div>
+        <div class="tool-body">
+
+          <div class="grid3">
+            <label class="fld">
+              <span>Requests per month</span>
+              <input type="number" id="c-req" value="100000" min="0" step="1000" inputmode="numeric">
+            </label>
+            <label class="fld">
+              <span>Input tokens per request</span>
+              <input type="number" id="c-in" value="1200" min="0" step="100" inputmode="numeric">
+            </label>
+            <label class="fld">
+              <span>Output tokens per request</span>
+              <input type="number" id="c-out" value="400" min="0" step="50" inputmode="numeric">
+            </label>
+          </div>
+
+          <div class="grid2">
+            <label class="fld">
+              <span>Prompt caching — share of input that hits cache</span>
+              <div class="row">
+                <input type="range" id="c-cache" min="0" max="100" value="0" step="5" style="flex:1">
+                <strong id="c-cache-val" style="font-family:var(--mono);font-size:13px;min-width:44px;text-align:right">0%</strong>
+              </div>
+            </label>
+            <label class="fld">
+              <span>Or paste a sample prompt to estimate input tokens</span>
+              <textarea id="c-sample" placeholder="Paste a representative prompt here and press Estimate…" style="min-height:44px;height:44px"></textarea>
+            </label>
+          </div>
+
+          <div class="row">
+            <button class="btn sm" id="c-estimate">Estimate tokens from sample</button>
+            <span class="spacer"></span>
+            <button class="btn sm" id="c-copy">Copy cost table</button>
+          </div>
+          <div id="c-estimate-msg" class="okmsg" hidden></div>
+
+          <div class="stat-row" style="margin-top:18px">
+            <div class="stat"><div class="v" id="c-stat-cheap">—</div><div class="k">Cheapest</div></div>
+            <div class="stat"><div class="v" id="c-stat-delta">—</div><div class="k">Spread (max−min)</div></div>
+            <div class="stat"><div class="v" id="c-stat-tokens">—</div><div class="k">Tokens / month</div></div>
+          </div>
+
+          <div class="tbl-scroll">
+            <table id="c-table">
+              <caption>Monthly API cost by model, sorted cheapest first</caption>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Vendor</th>
+                  <th class="num">Per request</th>
+                  <th class="num">Monthly</th>
+                  <th class="num">Yearly</th>
+                  <th class="num">Input share</th>
+                  <th>Caching</th>
+                </tr>
+              </thead>
+              <tbody id="c-body"></tbody>
+            </table>
+          </div>
+          <p class="tie-note">
+            Cheapest row is highlighted. Models without prompt caching ignore the cache slider.
+            Rows are sorted by monthly cost, so the winner changes with your workload &mdash; that is the point.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOOL 2: PROMPT ============ -->
+  <section class="block" id="prompt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">TOOL 02</span>
+        <h2>Prompt Template &amp; Diff Tester</h2>
+        <p>Write <code>{{variables}}</code>, fill them once, and preview the exact string you will send. Then diff two versions line by line with a token delta.</p>
+      </div>
+
+      <div class="tool">
+        <div class="tool-head">
+          <h3>Template &amp; variables</h3>
+          <span class="hint">Variables are detected from <code>{{double_braces}}</code></span>
+        </div>
+        <div class="tool-body">
+          <div class="grid2">
+            <label class="fld">
+              <span>Prompt template</span>
+              <textarea id="p-tpl" style="min-height:180px" placeholder="You are a {{role}}. Answer {{audience}} in {{tone}} tone.&#10;Question: {{question}}"></textarea>
+            </label>
+            <div>
+              <span style="display:block;font-size:12.5px;font-weight:600;color:var(--fg-soft);margin-bottom:6px">Variables</span>
+              <div id="p-vars" style="display:flex;flex-direction:column;gap:9px;margin-bottom:12px"></div>
+              <span style="display:block;font-size:12.5px;font-weight:600;color:var(--fg-soft);margin-bottom:6px">Rendered preview</span>
+              <pre class="out" id="p-preview" style="min-height:96px" aria-live="polite"></pre>
+              <div class="row" style="margin-top:10px">
+                <span class="badge neutral" id="p-tok">0 tokens</span>
+                <span class="badge neutral" id="p-chars">0 chars</span>
+                <span class="spacer"></span>
+                <button class="btn sm" id="p-copy">Copy rendered</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool" style="margin-top:16px">
+        <div class="tool-head">
+          <h3>Version A vs Version B</h3>
+          <span class="hint">Line diff + token delta</span>
+        </div>
+        <div class="tool-body">
+          <div class="grid2">
+            <label class="fld">
+              <span>Version A (before)</span>
+              <textarea id="d-a" style="min-height:110px" placeholder="Old prompt…"></textarea>
+            </label>
+            <label class="fld">
+              <span>Version B (after)</span>
+              <textarea id="d-b" style="min-height:110px" placeholder="New prompt…"></textarea>
+            </label>
+          </div>
+          <div class="row" style="margin-bottom:14px">
+            <label class="switch"><input type="checkbox" id="d-only"> Show only changed lines</label>
+            <span class="spacer"></span>
+            <span class="badge ok" id="d-added">+0</span>
+            <span class="badge bad" id="d-removed">−0</span>
+            <span class="badge neutral" id="d-tok">Δ 0 tokens</span>
+          </div>
+          <div class="diff-box" id="d-out" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOOL 3: WORKBENCH ============ -->
+  <section class="block" id="workbench">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">TOOL 03</span>
+        <h2>JSON / CSV / Regex Workbench</h2>
+        <p>Everything you keep opening a scratch tab for. Input is parsed locally, so a pasted API response stays on your machine.</p>
+      </div>
+
+      <div class="tool">
+        <div class="tool-head">
+          <h3>Workbench</h3>
+          <span class="hint">JSON · CSV · Regex</span>
+        </div>
+        <div class="tool-body">
+          <div class="tabs" role="tablist" aria-label="Workbench modes">
+            <button role="tab" id="tab-json" aria-controls="panel-json" aria-selected="true">JSON</button>
+            <button role="tab" id="tab-csv" aria-controls="panel-csv" aria-selected="false">JSON ↔ CSV</button>
+            <button role="tab" id="tab-regex" aria-controls="panel-regex" aria-selected="false">Regex</button>
+          </div>
+
+          <!-- JSON -->
+          <div class="tab-panel" id="panel-json" role="tabpanel" aria-labelledby="tab-json">
+            <div class="grid2">
+              <label class="fld">
+                <span>JSON input</span>
+                <textarea id="j-in" style="min-height:200px" placeholder='{"hello":"world"}'></textarea>
+              </label>
+              <div>
+                <span style="display:block;font-size:12.5px;font-weight:600;color:var(--fg-soft);margin-bottom:6px">Result</span>
+                <pre class="out" id="j-out" style="min-height:200px" aria-live="polite"></pre>
+              </div>
+            </div>
+            <div class="row">
+              <button class="btn sm" id="j-pretty">Format (2 spaces)</button>
+              <button class="btn sm" id="j-min">Minify</button>
+              <button class="btn sm" id="j-validate">Validate</button>
+              <button class="btn sm" id="j-copy">Copy</button>
+              <button class="btn sm" id="j-dl">Download .json</button>
+              <span class="spacer"></span>
+              <span id="j-msg" class="badge neutral">—</span>
+            </div>
+          </div>
+
+          <!-- CSV -->
+          <div class="tab-panel" id="panel-csv" role="tabpanel" aria-labelledby="tab-csv" hidden>
+            <div class="grid2">
+              <label class="fld">
+                <span>Source (JSON array of objects, or CSV with header)</span>
+                <textarea id="csv-in" style="min-height:200px" placeholder='[{"name":"a","v":1},{"name":"b","v":2}]'></textarea>
+              </label>
+              <label class="fld">
+                <span>Output</span>
+                <textarea id="csv-out" style="min-height:200px" placeholder="Converted result appears here" readonly></textarea>
+              </label>
+            </div>
+            <div class="row">
+              <button class="btn sm" id="csv-to">JSON → CSV</button>
+              <button class="btn sm" id="csv-from">CSV → JSON</button>
+              <button class="btn sm" id="csv-copy">Copy</button>
+              <button class="btn sm" id="csv-dl">Download</button>
+              <span class="spacer"></span>
+              <span id="csv-msg" class="badge neutral">—</span>
+            </div>
+          </div>
+
+          <!-- Regex -->
+          <div class="tab-panel" id="panel-regex" role="tabpanel" aria-labelledby="tab-regex" hidden>
+            <div class="grid2">
+              <label class="fld">
+                <span>Pattern (without slashes)</span>
+                <input type="text" id="re-pat" placeholder="\b\w+@\w+(\.\w+)+\b" value="\b\w+@\w+(\.\w+)+\b">
+              </label>
+              <label class="fld">
+                <span>Flags</span>
+                <div class="row" style="padding-top:6px">
+                  <label class="switch"><input type="checkbox" id="f-g" checked>g</label>
+                  <label class="switch"><input type="checkbox" id="f-i">i</label>
+                  <label class="switch"><input type="checkbox" id="f-m">m</label>
+                  <label class="switch"><input type="checkbox" id="f-s">s</label>
+                </div>
+              </label>
+            </div>
+            <label class="fld">
+              <span>Test string</span>
+              <textarea id="re-in" style="min-height:130px" placeholder="a@b.com and c@d.org"></textarea>
+            </label>
+            <div class="row" style="margin-bottom:10px">
+              <span id="re-msg" class="badge neutral">—</span>
+              <span class="spacer"></span>
+              <button class="btn sm" id="re-copy">Copy matches</button>
+            </div>
+            <span style="display:block;font-size:12.5px;font-weight:600;color:var(--fg-soft);margin-bottom:6px">Highlighted</span>
+            <pre class="out" id="re-out" style="min-height:90px" aria-live="polite"></pre>
+            <details style="margin-top:12px">
+              <summary style="cursor:pointer;font-size:13px;color:var(--fg-soft)">Match details</summary>
+              <pre class="out" id="re-detail" style="margin-top:10px"></pre>
+            </details>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PICKS ============ -->
+  <section class="block" id="picks">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">2026 PICKS</span>
+        <h2>AI Stack Picks &amp; Head-to-Head</h2>
+        <p>Four categories where teams actually pay recurring money, and the tools we would shortlist first. Links come from <code>aff_links.json</code>.</p>
+      </div>
+      <div class="notice" id="disclosure-short">
+        <strong>Affiliate disclosure:</strong> some links below are affiliate links. If you sign up through them we may earn a commission at no extra cost to you. It never changes which tool we recommend.
+      </div>
+      <div id="picks-root"></div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">FAQ</span>
+        <h2>Questions people actually ask</h2>
+      </div>
+      <div class="grid2">
+        <div>
+          <h3 style="font-size:15px;margin:0 0 6px">Is my data uploaded anywhere?</h3>
+          <p style="color:var(--fg-soft);font-size:14px;margin:0 0 20px">
+            No. Every tool is plain JavaScript running in your browser. The prompts, JSON and CSV you paste never leave the page, and there is no server to receive them. You can even save this page and use it offline.
+          </p>
+          <h3 style="font-size:15px;margin:0 0 6px">How accurate is the token estimate?</h3>
+          <p style="color:var(--fg-soft);font-size:14px;margin:0 0 20px">
+            It is a character-class heuristic, not a vendor tokenizer: expect roughly 5–15% deviation. For billing-exact numbers use the <code>usage</code> counts your API returns, and divide by a known token count to calibrate.
+          </p>
+        </div>
+        <div>
+          <h3 style="font-size:15px;margin:0 0 6px">How current are the prices?</h3>
+          <p style="color:var(--fg-soft);font-size:14px;margin:0 0 20px">
+            Taken from each vendor's published pricing page in November 2026; every row links to its source. Vendors change list prices often, so re-check before you commit a budget — the calculator shows relative shape better than it promises an invoice.
+          </p>
+          <h3 style="font-size:15px;margin:0 0 6px">Does caching always save money?</h3>
+          <p style="color:var(--fg-soft);font-size:14px;margin:0 0 20px">
+            Only when the same prefix is reused inside the cache window. Cache <em>writes</em> usually cost more than normal input, so a low hit rate can make caching slower and pricier than not using it.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h5>Tools</h5>
+        <a href="#cost">LLM Cost Calculator</a>
+        <a href="#prompt">Prompt Diff Tester</a>
+        <a href="#workbench">JSON / CSV / Regex</a>
+      </div>
+      <div>
+        <h5>Reference</h5>
+        <a href="#picks">2026 Stack Picks</a>
+        <a href="#faq">FAQ</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+      <div>
+        <h5>Vendors we price</h5>
+        <a href="https://developers.openai.com/api/docs/pricing" rel="noopener nofollow" target="_blank">OpenAI pricing</a>
+        <a href="https://www.anthropic.com/pricing" rel="noopener nofollow" target="_blank">Anthropic pricing</a>
+        <a href="https://ai.google.dev/gemini-api/docs/pricing" rel="noopener nofollow" target="_blank">Google Gemini pricing</a>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <a href="#disclosure-short">Affiliate disclosure</a>
+        <a href="#faq">Privacy (no data collected)</a>
+      </div>
+    </div>
+    <p class="fine">
+      <strong>Affiliate disclosure.</strong> This site contains affiliate links; we may earn a commission on sign-ups made through them, at no extra cost to you. Rankings reflect published pricing and features, not commission size. Not affiliated with any vendor listed. Prices and product names are trademarks of their respective owners and are shown for comparison only.
+      All calculations run locally in your browser and nothing you paste is transmitted.
+      &copy; <span data-year>2026</span> AI Tools Workbench.
+    </p>
+  </div>
+</footer>
+
+<script src="tools.js" defer></script>
+<script src="site.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

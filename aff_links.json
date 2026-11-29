@@ -1,0 +1,111 @@
+{
+  "_note": "Single source of truth for every outbound affiliate link. Fill in 'affiliateUrl' once and the whole site picks it up automatically. Leave affiliateUrl empty ('') to fall back to the official URL. Reload the page after editing.",
+  "_updated": "2026-11-28",
+  "disclosure": {
+    "short": "Affiliate links disclosure",
+    "full": "Some links on this page are affiliate links. If you sign up through them we may earn a commission at no extra cost to you. We only list tools we have reviewed against public pricing and feature pages. Commissions never change the ranking order of comparisons.",
+    "ftc": "In accordance with the U.S. FTC 16 CFR Part 255 (Endorsement Guides), this page discloses that material connections exist between this site and the vendors listed below."
+  },
+  "categories": [
+    {
+      "id": "llm-observability",
+      "title": "LLM Observability & Evaluation",
+      "blurb": "Trace, evaluate and regression-test prompts in production. High seats, long retention - the stickiest recurring revenue in the AI stack.",
+      "tools": [
+        {
+          "name": "LangSmith",
+          "officialUrl": "https://www.langchain.com/langsmith",
+          "affiliateUrl": "",
+          "pricing": "Free tier; Plus from $39/seat/mo",
+          "bestFor": "Teams already on LangChain who need tracing plus eval in one place",
+          "commission": "No public self-serve affiliate program confirmed"
+        },
+        {
+          "name": "Braintrust",
+          "officialUrl": "https://www.braintrust.dev/",
+          "affiliateUrl": "",
+          "pricing": "Free tier; Pro from $249/mo",
+          "bestFor": "Eval-first teams that want to run scoring offline and in CI",
+          "commission": "No public self-serve affiliate program confirmed"
+        }
+      ]
+    },
+    {
+      "id": "ai-outbound",
+      "title": "AI Outbound & Lead Generation",
+      "blurb": "Cold email and multichannel sequencers. Highest published recurring rates we found (up to 40%), because churn is high and referrals convert.",
+      "tools": [
+        {
+          "name": "Instantly.ai",
+          "officialUrl": "https://instantly.ai/",
+          "affiliateUrl": "",
+          "pricing": "From $37/mo",
+          "bestFor": "High-volume cold email with built-in inbox warmup",
+          "commission": "40% recurring - verified on official affiliate page"
+        },
+        {
+          "name": "Salesforge",
+          "officialUrl": "https://salesforge.ai/",
+          "affiliateUrl": "",
+          "pricing": "From $48/mo",
+          "bestFor": "AI-written sequences across email and LinkedIn",
+          "commission": "30% recurring - verified on official affiliate page"
+        },
+        {
+          "name": "Apollo.io",
+          "officialUrl": "https://www.apollo.io/",
+          "affiliateUrl": "",
+          "pricing": "Free tier; from $49/seat/mo",
+          "bestFor": "Sourcing verified contact data before sequencing",
+          "commission": "20% recurring - verified on official affiliate page (recurrence length not published)"
+        }
+      ]
+    },
+    {
+      "id": "ai-scheduling",
+      "title": "AI Scheduling & Calendar",
+      "blurb": "Defensive-then-offensive scheduling and meeting capture. Low churn once a team's calendar flows through it.",
+      "tools": [
+        {
+          "name": "Reclaim.ai",
+          "officialUrl": "https://reclaim.ai/",
+          "affiliateUrl": "",
+          "pricing": "Free tier; Starter $8/seat/mo",
+          "bestFor": "Defending focus time and auto-scheduling tasks around meetings",
+          "commission": "20% recurring for first 12 months - verified via PartnerStack marketplace"
+        },
+        {
+          "name": "Fireflies.ai",
+          "officialUrl": "https://fireflies.ai/",
+          "affiliateUrl": "",
+          "pricing": "Free tier; Pro $10/seat/mo",
+          "bestFor": "Meeting transcription plus searchable notes across the org",
+          "commission": "30% recurring - verified on official affiliate page"
+        }
+      ]
+    },
+    {
+      "id": "ai-media",
+      "title": "AI Audio & Video",
+      "blurb": "Voice and avatar production. Usage-metered, so commissions grow with the customer instead of staying flat.",
+      "tools": [
+        {
+          "name": "ElevenLabs",
+          "officialUrl": "https://elevenlabs.io/",
+          "affiliateUrl": "",
+          "pricing": "Free tier; Starter $5/mo",
+          "bestFor": "Voiceover and dubbing with the widest language coverage",
+          "commission": "22% for first 12 months - verified on official affiliate page"
+        },
+        {
+          "name": "Jasper",
+          "officialUrl": "https://www.jasper.ai/",
+          "affiliateUrl": "",
+          "pricing": "Creator $39/seat/mo",
+          "bestFor": "Brand-voice copy at team scale with campaign templates",
+          "commission": "30% recurring - verified on official affiliate page"
+        }
+      ]
+    }
+  ]
+}
