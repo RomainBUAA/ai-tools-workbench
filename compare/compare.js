@@ -95,9 +95,46 @@
       });
   }
 
+  function trackLink(a) {
+    if (typeof window.gtag !== 'function') return;
+    var rawHref = a.getAttribute('href') || '';
+    if (!/^https?:\/\//i.test(rawHref)) return;
+    var parsed;
+    try { parsed = new URL(rawHref); } catch (err) { return; }
+    if (parsed.hostname === window.location.hostname) return;
+    var rel = (a.getAttribute('rel') || '').toLowerCase();
+    var isAff = rel.indexOf('sponsored') !== -1 ||
+      /[?&](?:via|fpr|sa|ref)=/i.test(rawHref) ||
+      parsed.hostname === 'try.elevenlabs.io';
+    var toolName = a.getAttribute('data-aff') || parsed.hostname;
+    try {
+      window.gtag('event', isAff ? 'affiliate_click' : 'outbound_click', {
+        tool_name: toolName,
+        is_affiliate: isAff ? 'yes' : 'no',
+        link_url: rawHref,
+        link_domain: parsed.hostname,
+        page_path: window.location.pathname,
+        cta_slot: a.hasAttribute('data-aff') ? 'compare_cta' : 'compare_link',
+        cta_text: (a.textContent || '').trim().slice(0, 60),
+        transport_type: 'beacon'
+      });
+    } catch (e) {}
+  }
+
+  function initTracking() {
+    function onEvent(e) {
+      if (e.type === 'auxclick' && e.button !== 1) return;
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (a) trackLink(a);
+    }
+    document.addEventListener('click', onEvent, true);
+    document.addEventListener('auxclick', onEvent, true);
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initTheme();
     initMenu();
     initAff();
+    initTracking();
   });
 })();

@@ -103,11 +103,52 @@
     document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = '2026'; });
   }
 
+  /* ---------- analytics: outbound & affiliate click tracking ---------- */
+  function trackEvent(name, params) {
+    if (typeof window.gtag === 'function') {
+      try {
+        window.gtag('event', name, params || {});
+      } catch (e) {}
+    }
+  }
+
+  function initTracking() {
+    function handleLink(e) {
+      if (e.type === 'auxclick' && e.button !== 1) return;
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var rawHref = a.getAttribute('href') || '';
+      if (!/^https?:\/\//i.test(rawHref)) return;
+      var parsed;
+      try { parsed = new URL(rawHref); } catch (err) { return; }
+      if (parsed.hostname === window.location.hostname) return;
+      var rel = (a.getAttribute('rel') || '').toLowerCase();
+      var isAff = rel.indexOf('sponsored') !== -1 ||
+        /[?&](?:via|fpr|sa|ref)=/i.test(rawHref) ||
+        parsed.hostname === 'try.elevenlabs.io';
+      var toolName = a.getAttribute('data-aff') || a.getAttribute('data-tool') || parsed.hostname;
+      var ctaSlot = a.getAttribute('data-cta') || 'home_link';
+      trackEvent(isAff ? 'affiliate_click' : 'outbound_click', {
+        tool_name: toolName,
+        is_affiliate: isAff ? 'yes' : 'no',
+        link_url: rawHref,
+        link_domain: parsed.hostname,
+        page_path: window.location.pathname,
+        cta_slot: ctaSlot,
+        cta_text: (a.textContent || '').trim().slice(0, 60),
+        transport_type: 'beacon'
+      });
+    }
+    document.addEventListener('click', handleLink, true);
+    document.addEventListener('auxclick', handleLink, true);
+  }
+
   /* ---------- deep link: scroll to hash target after load ---------- */
   document.addEventListener('DOMContentLoaded', function () {
     initTheme();
     initMenu();
     initYear();
+    initTracking();
   });
 
   window.Site = {
@@ -115,6 +156,7 @@
     flash: flash,
     download: download,
     loadAff: loadAff,
-    href: href
+    href: href,
+    trackEvent: trackEvent
   };
 })();

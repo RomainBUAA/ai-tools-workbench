@@ -351,7 +351,7 @@
             '<div class="price">' + T.escapeHtml(t.pricing) + '</div>' +
             '<div class="for">' + T.escapeHtml(t.bestFor) + '</div>' +
             '<div class="comm">' + T.escapeHtml(t.commission) + '</div>' +
-            '<a class="btn sm" href="' + T.escapeHtml(url) + '" rel="' + (isAff ? 'sponsored ' : '') + 'noopener nofollow" target="_blank">' +
+            '<a class="btn sm" data-aff="' + T.escapeHtml(t.name) + '" data-cta="picks_card" href="' + T.escapeHtml(url) + '" rel="' + (isAff ? 'sponsored ' : '') + 'noopener nofollow" target="_blank">' +
               (isAff ? 'Visit site · aff →' : 'Visit official site →') + '</a>' +
           '</div>';
         }).join('') +
