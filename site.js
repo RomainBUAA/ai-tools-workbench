@@ -124,7 +124,7 @@
       if (parsed.hostname === window.location.hostname) return;
       var rel = (a.getAttribute('rel') || '').toLowerCase();
       var isAff = rel.indexOf('sponsored') !== -1 ||
-        /[?&](?:via|fpr|sa|ref)=/i.test(rawHref) ||
+        /[?&](?:via|fpr|sa|ref|aff)=/i.test(rawHref) ||
         parsed.hostname === 'try.elevenlabs.io';
       var toolName = a.getAttribute('data-aff') || a.getAttribute('data-tool') || parsed.hostname;
       var ctaSlot = a.getAttribute('data-cta') || 'home_link';

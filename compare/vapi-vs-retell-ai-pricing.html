@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vapi vs Retell AI 2026: Voice Agent Per-Minute Pricing Compared</title>
+<meta name="description" content="Vapi vs Retell AI compared on 2026 published per-minute voice agent pricing: $0.05/min orchestration + pass-through STT/LLM/TTS vs $0.055/min voice infra and $0.07-$0.31/min bundles.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tools.romain-ai.com/compare/vapi-vs-retell-ai-pricing.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Vapi vs Retell AI 2026: Voice Agent Per-Minute Pricing Compared">
+<meta property="og:description" content="Component-by-component 2026 per-minute pricing for Vapi and Retell AI voice agents, concurrency add-ons and telephony costs.">
+<meta property="og:url" content="https://tools.romain-ai.com/compare/vapi-vs-retell-ai-pricing.html">
+<meta property="og:site_name" content="AI Tools Workbench">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Vapi vs Retell AI 2026">
+<meta name="twitter:description" content="AI phone agent APIs compared on real per-minute component pricing, concurrency and telephony.">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Vapi vs Retell AI Pricing in 2026: Per-Minute Component Breakdown",
+      "description": "Direct comparison of Vapi AI and Retell AI published 2026 per-minute voice infrastructure pricing, LLM/TTS pass-through costs, telephony and concurrency fees.",
+      "url": "https://tools.romain-ai.com/compare/vapi-vs-retell-ai-pricing.html",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "author": { "@type": "Organization", "name": "AI Tools Workbench" },
+      "publisher": { "@type": "Organization", "name": "AI Tools Workbench" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Vapi cheaper than Retell AI per minute?",
+          "acceptedAnswer": { "@type": "Answer", "text": "On published base orchestration rates checked in December 2026, Vapi charges $0.05/min hosting plus pass-through provider costs (STT, LLM, TTS and telephony), while Retell AI charges $0.055/min voice infrastructure plus LLM, TTS and telephony (published all-in range $0.07-$0.31/min). In production, the LLM and voice provider you pick move the bill far more than the $0.005/min base difference." }
+        },
+        {
+          "@type": "Question",
+          "name": "What extra fees show up at scale on Vapi?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Beyond per-minute usage, Vapi publishes optional monthly packages (Core $29/mo, Pro from $999/mo), extra concurrency lines at $10/line/mo, extra organizations at $20/org/mo, and HIPAA BAA at $2,000/mo." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do both Vapi and Retell AI offer free credits to test?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. On published pricing pages checked in December 2026, Vapi includes $5 in free starter credits and Retell AI includes $10 in free starter credits, both with pay-as-you-go billing and no mandatory monthly platform fee to begin." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QDNCHPYXZ6"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag("js",new Date());
+gtag("config","G-QDNCHPYXZ6",{anonymize_ip:true,transport_type:"beacon"});
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">{ }</span><span>AI Tools Workbench</span></a>
+    <nav class="top-nav" id="top-nav" aria-label="Main">
+      <a href="../index.html#cost">Cost Calculator</a>
+      <a href="../index.html#workbench">JSON / CSV</a>
+      <a href="../index.html#compare">Comparisons</a>
+    </nav>
+    <button class="menu-btn" data-menu-toggle aria-expanded="false" aria-controls="top-nav" aria-label="Toggle menu">☰</button>
+    <button class="theme-btn" data-theme-toggle aria-label="Toggle theme">☾</button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero" style="padding:40px 0 26px">
+    <div class="wrap">
+      <span class="eyebrow">Comparison · AI Voice Agents</span>
+      <h1 style="max-width:none;font-size:clamp(26px,4vw,38px)">Vapi vs Retell AI in 2026</h1>
+      <p class="lede">Both Vapi and Retell AI charge around five cents a minute for voice orchestration — and neither sticker rate is your real invoice. Once you stack speech-to-text, LLM tokens, ElevenLabs or standard TTS, telephony and concurrency lines, here is what 1,000 and 10,000 call minutes actually look like.</p>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="notice">
+        <strong>Affiliate disclosure (FTC 16 CFR Part 255):</strong> some links on this page are affiliate links. If you sign up through them we may earn a commission at no extra cost to you. It never changes which tool we recommend or how we rank them.
+        <br><span id="aff-status" style="font-size:12.5px;color:var(--fg-faint)"></span>
+      </div>
+
+      <div class="sec-head">
+        <span class="sec-num">AT A GLANCE</span>
+        <h2>Side by side</h2>
+      </div>
+      <div class="tbl-scroll">
+        <table>
+          <caption>Published per-minute and add-on rates checked on vapi.ai/pricing and retellai.com/pricing in December 2026.</caption>
+          <thead>
+            <tr><th>Component</th><th>Vapi</th><th>Retell AI</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Base voice hosting / infra</td><td class="num">$0.05/min</td><td class="num">$0.055/min</td></tr>
+            <tr><td>Published all-in call estimate</td><td class="num">Component sum (~$0.08–$0.14+/min typical)</td><td class="num">$0.07–$0.31/min (examples: $0.105 / $0.134 / $0.198)</td></tr>
+            <tr><td>Transcriber (STT)</td><td class="num">Deepgram $0.0095–$0.0099/min (pass-through)</td><td class="num">Bundled / model-dependent</td></tr>
+            <tr><td>LLM layer</td><td class="num">OpenAI $0.0077–$0.0452/min (or BYO key)</td><td class="num">Tell-1 +$0.02/min; GPT $0.0016+/min; Claude $0.0032+/min</td></tr>
+            <tr><td>Voice (TTS)</td><td class="num">ElevenLabs $0.0146–$0.0238/min (or alternatives)</td><td class="num">Included options to premium ElevenLabs tiers</td></tr>
+            <tr><td>Telephony / WebRTC</td><td class="num">WebSockets/WebRTC free; Twilio $0.008–$0.014/min; Telnyx $0.0055/min</td><td class="num">Managed Twilio or bring-your-own-carrier (BYOT)</td></tr>
+            <tr><td>Starter credit &amp; monthly plans</td><td class="num">$5 free credit; optional Core $29/mo, Pro $999+/mo</td><td class="num">$10 free credit; pay-as-you-go (no mandatory base fee)</td></tr>
+            <tr><td>Extra concurrency</td><td class="num">$10/line/mo beyond package default</td><td class="num">Check workspace concurrency limits on pricing page</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tie-note">Per-minute LLM costs scale with conversation length and prompt size because each conversational turn re-sends prior transcript context. Use our <a href="../index.html#cost">LLM API cost calculator</a> to model long-call token growth.</p>
+
+      <div class="sec-head" style="margin-top:38px">
+        <span class="sec-num">THE REAL DECISION</span>
+        <h2>Modular developer control vs bundled presets</h2>
+      </div>
+      <p style="color:var(--fg-soft);max-width:74ch">
+        At <strong>$0.05/min</strong> vs <strong>$0.055/min</strong> base infrastructure, the half-cent gap equals only $5 per 1,000 minutes. What actually separates bills is architecture: Vapi exposes every component explicitly (pick Deepgram + Telnyx $0.0055/min + your own OpenAI/Anthropic key + ElevenLabs or cheaper TTS, with free WebRTC/WebSockets for in-app voice).
+      </p>
+      <p style="color:var(--fg-soft);max-width:74ch">
+        Retell AI packages presets ("Best value" $0.105/min, "Balanced" $0.134/min, "Most powerful" $0.198/min on its pricing calculator) alongside telephony workflows like warm transfers, IVR navigation and post-call QA so small teams can launch phone receptionists without wiring four vendor invoices separately.
+      </p>
+
+      <div class="sec-head" style="margin-top:38px">
+        <h2>Which one fits your situation</h2>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h4>Pick Vapi if…</h4>
+          <p class="for">you are an engineering team or developer building custom voice workflows, want free WebRTC/WebSocket browser voice, prefer bringing your own STT/LLM/TTS/Telnyx keys at pass-through rates, and want predictable $29/mo Core or $10/line concurrency add-ons.</p>
+          <a class="btn sm" data-aff="Vapi" href="https://vapi.ai/" rel="sponsored noopener nofollow" target="_blank">Visit Vapi →</a>
+        </div>
+        <div class="card">
+          <h4>Pick Retell AI if…</h4>
+          <p class="for">you want turnkey AI phone agents (receptionist, appointment booking, IVR, batch calling) with bundled cost calculators and $10 free starter credits so you can ship without assembling separate voice vendor contracts.</p>
+          <a class="btn sm" data-aff="Retell AI" href="https://www.retellai.com/" rel="noopener nofollow" target="_blank">Visit Retell AI →</a>
+        </div>
+      </div>
+
+      <div class="sec-head" style="margin-top:38px">
+        <h2>Related comparisons</h2>
+      </div>
+      <p style="max-width:74ch">
+        <a href="elevenlabs-vs-openai-tts.html">ElevenLabs vs OpenAI TTS</a> ·
+        <a href="best-ai-voice-generators-api-pricing.html">AI Voice API pricing</a> ·
+        <a href="makeugc-vs-heygen-pricing.html">MakeUGC vs HeyGen</a> ·
+        <a href="llm-api-pricing-2026.html">LLM API pricing 2026</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h5>Tools</h5>
+        <a href="../index.html#cost">LLM Cost Calculator</a>
+        <a href="../index.html#prompt">Prompt Diff Tester</a>
+        <a href="../index.html#workbench">JSON / CSV / Regex</a>
+      </div>
+      <div>
+        <h5>Comparisons</h5>
+        <a href="elevenlabs-vs-openai-tts.html">ElevenLabs vs OpenAI TTS</a>
+        <a href="elevenlabs-vs-murf-ai.html">ElevenLabs vs Murf AI</a>
+        <a href="makeugc-vs-heygen-pricing.html">MakeUGC vs HeyGen</a>
+        <a href="chatbase-vs-docsbot-ai-pricing.html">Chatbase vs DocsBot AI</a>
+      </div>
+    </div>
+    <p class="fine">
+      <strong>Affiliate disclosure.</strong> This site contains affiliate links; we may earn a commission on sign-ups made through them, at no extra cost to you. Rankings reflect published pricing and features, not commission size. Not affiliated with any vendor listed. All product names are trademarks of their respective owners and are shown for comparison only. Prices verified December 2026 and subject to change.
+      &copy; 2026 AI Tools Workbench.
+    </p>
+  </div>
+</footer>
+<script src="compare.js" defer></script>
+</body>
+</html>

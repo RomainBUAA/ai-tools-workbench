@@ -5,7 +5,7 @@
 Site: https://tools.romain-ai.com/
 Language: English
 Pricing currency: USD
-Last verified: 2026-11-29
+Last verified: 2026-12-10
 
 ## Tools
 
@@ -32,10 +32,16 @@ Last verified: 2026-11-29
 - [Salesforge vs Smartlead](https://tools.romain-ai.com/compare/salesforge-vs-smartlead.html): Why the subscription is the smaller half of a cold email bill: mailbox, domain and warmup provisioning are priced separately by both vendors.
 - [Systeme.io vs ClickFunnels](https://tools.romain-ai.com/compare/systeme-io-vs-clickfunnels-pricing.html): Funnel and email platforms priced from opposite ends. Systeme.io publishes a free plan (2,000 contacts) and paid tiers at $17, $47 and $97/mo; ClickFunnels publishes no free plan and starts at $97/mo (Launch, 10K contacts, 50K emails/mo), then $197 and $297/mo. Explains why the contact threshold rather than the headline price decides the bill.
 - [Chatbase vs CustomGPT.ai](https://tools.romain-ai.com/compare/chatbase-vs-customgpt-pricing.html): AI support agents metered in different units. Chatbase publishes $40/mo Hobby (700 message credits), $150/mo Basic (4,000) and $350/mo Business (15,000) with 20% off yearly; CustomGPT.ai publishes $99/mo Standard (1,000 queries, 5,000 documents per agent) and $499/mo Premium (5,000 queries) with 10% off yearly. Message credits and query credits are not equivalent units, so the allowances cannot be compared directly.
+- [Systeme.io vs Kajabi](https://tools.romain-ai.com/compare/systeme-io-vs-kajabi-pricing.html): Course and funnel platforms priced far apart. Systeme.io offers a $0 free plan (2,000 contacts) and $17/$47/$97/mo paid tiers with unlimited email sends; Kajabi starts at $179/mo Basic ($143/mo annual, 3-product cap), $249/mo Growth and $499/mo Pro.
+- [Systeme.io vs GoHighLevel](https://tools.romain-ai.com/compare/systeme-io-vs-gohighlevel-pricing.html): Flat-fee solo creator funnel stack ($0-$97/mo) versus multi-client agency CRM ($97/$297/$497/mo plus metered SMS, voice and email usage).
+- [Chatbase vs DocsBot AI](https://tools.romain-ai.com/compare/chatbase-vs-docsbot-ai-pricing.html): Nearly identical mid-tier pricing ($150 vs $149/mo) separated by DocsBot AI's large source-page limits (5k-100k pages) and modular add-ons (+$19/bot, +$29/10k pages) versus Chatbase's simpler $40-$350/mo ladder.
+- [Chatbase vs Intercom Fin](https://tools.romain-ai.com/compare/chatbase-vs-intercom-fin-pricing.html): Flat monthly subscription tiers ($40/$150/$350/mo) versus $0.99 per AI resolution plus helpdesk seat fees, with break-even math at 150, 500 and 1,500 monthly resolutions.
+- [Vapi vs Retell AI](https://tools.romain-ai.com/compare/vapi-vs-retell-ai-pricing.html): AI voice agent APIs compared on component per-minute math — Vapi's $0.05/min hosting plus pass-through STT/LLM/TTS/telephony versus Retell AI's $0.055/min voice infrastructure and $0.07-$0.31/min bundled estimates.
+- [MakeUGC vs HeyGen](https://tools.romain-ai.com/compare/makeugc-vs-heygen-pricing.html): Performance UGC ad generator (MakeUGC $59/$79/$149 monthly or $41.30/$55.30/$104.30 quarterly, $1.74-$2.75 per 10s clip) versus general AI avatar studio (HeyGen $0/$29/$49/$149/mo + $20/extra seat).
 
 ## Notes
 
 - Prices are standard on-demand list prices as published by each vendor in November 2026. Batch, provisioned-throughput and fine-tuned rates differ and are not listed here.
 - Token estimates use a character-class heuristic, not a vendor tokenizer; expect roughly 5-15% deviation from billed counts.
 - Some outbound links on comparison pages may be affiliate links, disclosed on each page and in the site footer. Commission never determines ranking or the price table.
-- The site collects no user data and has no analytics.
+- All calculator and workbench inputs stay strictly in the browser and are never transmitted; the site uses anonymized Google Analytics 4 pageview and outbound-click telemetry.

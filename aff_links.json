@@ -1,6 +1,6 @@
 {
   "_note": "Single source of truth for every outbound affiliate link. Fill in 'affiliateUrl' once and the whole site picks it up automatically. Leave affiliateUrl empty ('') to fall back to the official URL. Reload the page after editing.",
-  "_updated": "2026-11-29",
+  "_updated": "2026-12-10",
   "disclosure": {
     "short": "Affiliate links disclosure",
     "full": "Some links on this page are affiliate links. If you sign up through them we may earn a commission at no extra cost to you. We only list tools we have reviewed against public pricing and feature pages. Commissions never change the ranking order of comparisons.",
@@ -104,6 +104,30 @@
           "pricing": "Creator $39/seat/mo",
           "bestFor": "Brand-voice copy at team scale with campaign templates",
           "commission": "30% recurring - verified on official affiliate page"
+        },
+        {
+          "name": "MakeUGC",
+          "officialUrl": "https://www.makeugc.ai/",
+          "affiliateUrl": "https://www.makeugc.ai/?ref=dn3rkl7",
+          "pricing": "$1 trial; Starter $59/mo, Growth $79/mo, Pro $149/mo (quarterly discounts available)",
+          "bestFor": "AI UGC video ad production with realistic talking actors and multi-language hooks",
+          "commission": "30% recurring for every paid referral - active on Tolt partner dashboard"
+        },
+        {
+          "name": "Vapi",
+          "officialUrl": "https://vapi.ai/",
+          "affiliateUrl": "https://vapi.ai/?aff=7g2svfe",
+          "pricing": "Pay-as-you-go $0.05/min hosting + provider STT/LLM/TTS; $5 free credit; Core $29/mo optional",
+          "bestFor": "Developer-first AI voice agents with bring-your-own STT, LLM, TTS and telephony stack",
+          "commission": "15% recurring for every paid referral - active on Tolt partner dashboard"
+        },
+        {
+          "name": "Retell AI",
+          "officialUrl": "https://www.retellai.com/",
+          "affiliateUrl": "",
+          "pricing": "Pay-as-you-go $0.07-$0.31/min all-in ($0.055/min voice infra + LLM/TTS); $10 free credit",
+          "bestFor": "Production AI phone agents with bundled voice infrastructure and low-friction deployment",
+          "commission": "15% recurring for 12 months - verified on official affiliate page (Tolt application pending review)"
         }
       ]
     },
@@ -127,6 +151,14 @@
           "pricing": "Free tier; paid plans from $40/mo (verify on vendor pricing page)",
           "bestFor": "Deploying custom AI support agents trained on docs and websites",
           "commission": "15% recurring - active on Tolt partner dashboard"
+        },
+        {
+          "name": "DocsBot AI",
+          "officialUrl": "https://docsbot.ai/",
+          "affiliateUrl": "https://docsbot.ai/?ref=ta7vl9l",
+          "pricing": "Free tier; Personal $49/mo, Standard $149/mo, Business $499/mo (verify on vendor pricing page)",
+          "bestFor": "Documentation-heavy teams needing high source-page limits and modular add-ons",
+          "commission": "25% recurring for every paid referral - active on Tolt partner dashboard"
         }
       ]
     }
