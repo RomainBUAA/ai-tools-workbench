@@ -5,13 +5,18 @@
 Site: https://tools.romain-ai.com/
 Language: English
 Pricing currency: USD
-Last verified: 2026-12-10
+Last verified: 2026-12-15
 
 ## Tools
 
 - [LLM API Cost & Token Calculator](https://tools.romain-ai.com/#cost): Compare monthly API cost across ten production models (GPT-4.1, GPT-4o, o3-mini, Claude Sonnet 4.5, Claude 3.5 Haiku, Gemini 2.5 Pro, Gemini 2.5 Flash, deepseek-flash, deepseek-v4-pro, Qwen-Plus) from requests, input and output tokens, with a prompt-caching discount slider. Runs entirely in the browser.
 - [Prompt Template & Diff Tester](https://tools.romain-ai.com/#prompt): Extract `{{variables}}` from a prompt template, fill a preview, and diff two prompt versions line by line with an estimated token delta.
 - [JSON / CSV / Regex Workbench](https://tools.romain-ai.com/#workbench): Validate, format and minify JSON; convert JSON to CSV and back with downloadable output; test regular expressions with live match highlighting. Input is parsed locally and never transmitted.
+
+## Seller & E-Commerce Products (Same Publisher)
+
+- [ReviewHarbor](https://reviewharbor.romain-ai.com/) ([Chrome Web Store](https://chromewebstore.google.com/detail/reviewharbor/fmhaeiimgobkgoipekjmiipjhhfhaoce)): Lightweight Chrome MV3 side panel for Amazon.com sellers. Reads ASIN, price, rating, review count and BSR from the open page, estimates rough FBA margin, clusters up to 40 selected 1-2 star reviews into top 5 pain points and listing angles in ~30 seconds, and exports CSV/Markdown. 10 free AI insights with no credit card required; Pro $19/mo, Team $39/mo.
+- [CatalogHarbor](https://catalogharbor.romain-ai.com/) ([Offline Diagnostic Sample](https://catalogharbor.romain-ai.com/#sample)): Google Shopping Merchant Center disapproval diagnosis and non-destructive Shopify CSV repair tool. Offers a free offline catalog audit with no store OAuth login required; Starter Repair $29/mo.
 
 ## Comparisons
 
