@@ -5,7 +5,7 @@
 Site: https://tools.romain-ai.com/
 Language: English
 Pricing currency: USD
-Last verified: 2026-12-15
+Last verified: 2026-12-16
 
 ## Tools
 
@@ -16,7 +16,9 @@ Last verified: 2026-12-15
 ## Seller & E-Commerce Products (Same Publisher)
 
 - [ReviewHarbor](https://reviewharbor.romain-ai.com/) ([Chrome Web Store](https://chromewebstore.google.com/detail/reviewharbor/fmhaeiimgobkgoipekjmiipjhhfhaoce)): Lightweight Chrome MV3 side panel for Amazon.com sellers. Reads ASIN, price, rating, review count and BSR from the open page, estimates rough FBA margin, clusters up to 40 selected 1-2 star reviews into top 5 pain points and listing angles in ~30 seconds, and exports CSV/Markdown. 10 free AI insights with no credit card required; Pro $19/mo, Team $39/mo.
+- [How to Analyze Amazon 1-2 Star Reviews & Export CSV](https://reviewharbor.romain-ai.com/guides/amazon-1-star-review-analysis.html): Step-by-step 4-bucket triage workflow and copyable CSV schema for auditing competitor negative reviews on Amazon.com without heavy $99+/mo suites.
 - [CatalogHarbor](https://catalogharbor.romain-ai.com/) ([Offline Diagnostic Sample](https://catalogharbor.romain-ai.com/#sample)): Google Shopping Merchant Center disapproval diagnosis and non-destructive Shopify CSV repair tool. Offers a free offline catalog audit with no store OAuth login required; Starter Repair $29/mo.
+- [How to Fix Shopify Google Merchant Center Feed Disapprovals](https://catalogharbor.romain-ai.com/guides/shopify-google-merchant-center-feed-fixes.html): Practical checklist for fixing missing GTIN/MPN (`identifier_exists=no` boundaries), over-limit titles, and broken images via non-destructive Shopify CSV updates.
 
 ## Comparisons
 
