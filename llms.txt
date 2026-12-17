@@ -5,7 +5,7 @@
 Site: https://tools.romain-ai.com/
 Language: English
 Pricing currency: USD
-Last verified: 2026-12-16
+Last verified: 2026-12-17
 
 ## Tools
 
@@ -20,6 +20,7 @@ Last verified: 2026-12-16
 - [How to Find Amazon FBA Competitor Pain Points from Reviews](https://reviewharbor.romain-ai.com/guides/amazon-fba-competitor-review-pain-points.html): Pain-Point-to-Conversion Matrix and 4-step FBA competitor audit routine translating recurring negative reviews into bullet copy, A+ visuals, and supplier QC checks.
 - [CatalogHarbor](https://catalogharbor.romain-ai.com/) ([Offline Diagnostic Sample](https://catalogharbor.romain-ai.com/#sample)): Google Shopping Merchant Center disapproval diagnosis and non-destructive Shopify CSV repair tool. Offers a free offline catalog audit with no store OAuth login required; Starter Repair $29/mo.
 - [How to Fix Shopify Google Merchant Center Feed Disapprovals](https://catalogharbor.romain-ai.com/guides/shopify-google-merchant-center-feed-fixes.html): Practical checklist for fixing missing GTIN/MPN (`identifier_exists=no` boundaries), over-limit titles, and broken images via non-destructive Shopify CSV updates.
+- [How to Fix Invalid Shopify Compare-at Price & GMC Sale Price Issues](https://catalogharbor.romain-ai.com/guides/shopify-compare-at-price-gmc-sale-price-fixes.html): Six non-destructive CSV rules for clearing invalid `compare_at_price <= price` rows that trigger fake-discount flags and Google Merchant Center `sale_price` disapprovals without altering live selling prices or SKUs.
 
 ## Comparisons
 
