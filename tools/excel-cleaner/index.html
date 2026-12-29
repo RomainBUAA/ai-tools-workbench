@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel 清洗与公式报错排查工具｜本地离线处理 XLSX / XLS / CSV</title>
+<meta name="description" content="拖入 Excel 或 CSV，100% 免费查看全部公式报错定位与中文修复建议，自动清洗空格、日期、手机号，按主键去重并合并多表，浏览器本地离线运行。">
+<link rel="canonical" href="https://tools.romain-ai.com/tools/excel-cleaner/">
+<meta property="og:title" content="Excel 清洗与公式报错排查工具｜本地离线处理 XLSX / XLS / CSV">
+<meta property="og:description" content="完整公式报错定位报告免费看，自动清洗脏数据、去重、多表合并并导出规范 Excel。全程本地运行，文件不上传。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.romain-ai.com/tools/excel-cleaner/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Excel 清洗与公式报错排查工具",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "description": "100% 浏览器本地离线的 Excel/CSV 清洗工具：公式报错扫描与修复建议、空格日期手机号清洗、主键去重、多表按表头合并。",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+  "url": "https://tools.romain-ai.com/tools/excel-cleaner/"
+}
+</script>
+<link rel="stylesheet" href="style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QDNCHPYXZ6"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag("js",new Date());
+gtag("config","G-QDNCHPYXZ6",{anonymize_ip:true,transport_type:"beacon"});
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1><span class="badge">本地离线</span>Excel 清洗与公式报错排查</h1>
+    <p>拖入 .xlsx / .xls / .csv，先免费看完整公式报错定位与中文修复建议，再一键清洗空格、日期、手机号、重复行并合并多表。</p>
+  </header>
+
+  <section class="card">
+    <div class="dropzone" id="dropzone">
+      <strong>拖入表格文件，或点击选择文件</strong>
+      <span>支持 .xlsx / .xls / .csv，可一次拖入多个文件，多工作表会一起读取</span>
+      <input type="file" id="fileInput" multiple accept=".xlsx,.xls,.csv">
+    </div>
+    <div class="privacy">文件只在当前浏览器内解析，不会上传到任何服务器，断网也能使用。</div>
+    <div id="parseErrors" class="notice error hidden"></div>
+  </section>
+
+  <section class="card">
+    <h2>公式报错定位报告（完整免费）</h2>
+    <div class="stats">
+      <div class="stat danger"><div class="label">公式报错数量</div><div class="value" id="statErrorCount">0</div></div>
+      <div class="stat"><div class="label">涉及错误类型</div><div class="value" id="statErrorTypes" style="font-size:15px;line-height:1.8">—</div></div>
+    </div>
+    <div class="table-wrap">
+      <table id="errorTable">
+        <thead>
+          <tr>
+            <th>文件</th><th>工作表</th><th>单元格</th><th>错误类型</th><th>公式</th><th>原始值</th><th>原因（人话）</th><th>修复建议</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="notice ok hidden" id="noErrors">未发现公式报错。</div>
+  </section>
+
+  <section class="card">
+    <h2>清洗设置</h2>
+    <div class="toolbar">
+      <label class="check"><input type="checkbox" id="mergeAll" checked> 多表按表头合并（保留「来源表」列）</label>
+      <select id="sheetSelect" style="display:none"></select>
+    </div>
+    <div class="toolbar" style="align-items:flex-start">
+      <span class="muted" style="padding-top:8px">去重主键（可多选，组合成联合主键）：</span>
+      <div class="key-box" id="keyColumnBoxes"><span class="muted">导入文件后可选择</span></div>
+    </div>
+    <div class="toolbar">
+      <label class="check">重复行处理：
+        <select id="dupAction">
+          <option value="remove">删除重复行（保留第一条）</option>
+          <option value="highlight">保留重复行并高亮标出</option>
+        </select>
+      </label>
+      <button class="primary" id="btnRunClean">开始清洗并预览</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="label">清理首尾/不可见空格</div><div class="value" id="statTrimmed">0</div></div>
+      <div class="stat"><div class="label">日期统一为 YYYY-MM-DD</div><div class="value" id="statDates">0</div></div>
+      <div class="stat"><div class="label">手机号标准化</div><div class="value" id="statPhones">0</div></div>
+      <div class="stat danger"><div class="label">异常手机号</div><div class="value" id="statInvalidPhones">0</div></div>
+      <div class="stat danger"><div class="label">删除重复行</div><div class="value" id="statDupRemoved">0</div></div>
+      <div class="stat ok"><div class="label">清洗后数据行数</div><div class="value" id="statCleanRows">0</div></div>
+    </div>
+    <div id="invalidPhoneNotice" class="notice warn hidden"></div>
+    <h2 style="margin-top:18px">清洗结果预览</h2>
+    <div class="toolbar">
+      <button class="primary" id="btnExportXlsx">导出清洗结果 .xlsx</button>
+      <span class="muted" id="exportHint">免费版导出前 50 行，激活后解锁完整导出。</span>
+    </div>
+    <div class="table-wrap">
+      <table id="previewTable">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="muted" id="previewNote"></p>
+  </section>
+
+  <section class="card">
+    <h2>激活码解锁完整导出</h2>
+    <div class="unlock-row">
+      <input type="text" id="licenseInput" placeholder="输入 RM-XLS-XXXX-XXXX-XXXX">
+      <button class="primary" id="btnActivate">激活</button>
+      <button id="btnClearLicense">解除本机授权</button>
+      <span class="license-status" id="licenseStatus">当前为免费版</span>
+    </div>
+    <div class="notice warn hidden" id="unlockMessage"></div>
+    <div class="notice error hidden" id="licenseError"></div>
+    <p class="muted">激活码只保存在本机浏览器（localStorage），不联网校验；通用版 RM-ALL 也可激活本工具。</p>
+  </section>
+
+  <section class="card">
+    <h2>使用边界、常见问题与售后说明</h2>
+    <ul class="muted" style="margin:0;padding-left:18px;line-height:1.8">
+      <li><strong>支持范围</strong>：支持常规 `.xlsx`、`.xls` 与 `.csv` 表格的公式报错扫描、空格/日期/手机号清洗、联合主键去重与多表合并；<strong>不修改原文件、不处理加密锁密或含宏（VBA）脚本逻辑</strong>，建议先免费试跑并核对报错报告与前 50 行导出结果后再购买激活码。</li>
+      <li><strong>数据隐私</strong>：所有表格数据 100% 在本机浏览器离线处理，不上传云端服务器，涉密财务与业务明细可放心离线使用。</li>
+      <li><strong>常见问题</strong>：单次导入超大表格（超过 5 万行）可能受浏览器内存影响，建议按月份或部门分批导入清洗。</li>
+      <li><strong>售后兜底</strong>：如遇合规常规表格在支持范围内解析异常或误购，24 小时内通过发卡平台（面包多/爱发电）私信留言，优先定位修复或直接无扯皮全额退款。</li>
+    </ul>
+  </section>
+
+  <footer>工具在本地浏览器运行，支持离线使用。公式报错报告完全免费，导出前 50 行免费。</footer>
+</div>
+<script src="vendor/unzip.js"></script>
+<script src="vendor/excel-core.js"></script>
+<script src="vendor/license.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

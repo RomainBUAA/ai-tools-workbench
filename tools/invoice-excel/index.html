@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>发票报销汇总工具｜本地离线解析 XML / OFD / PDF 发票</title>
+<meta name="description" content="批量拖入数电发票 XML、OFD、PDF，在浏览器本地离线解析、自动去重、生成财务报销汇总表，支持导出 Excel 与 CSV，文件不上传。">
+<link rel="canonical" href="https://tools.romain-ai.com/tools/invoice-excel/">
+<meta property="og:title" content="发票报销汇总工具｜本地离线解析 XML / OFD / PDF">
+<meta property="og:description" content="批量解析数电发票 XML、OFD、PDF，自动检出重复发票，一键导出财务报销汇总表。全程本地运行，文件不出电脑。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.romain-ai.com/tools/invoice-excel/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "发票报销汇总工具",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "description": "100% 浏览器本地离线的发票解析与报销汇总工具，支持数电 XML、OFD、PDF 发票批量导入、重复检测与 Excel/CSV 导出。",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+  "url": "https://tools.romain-ai.com/tools/invoice-excel/"
+}
+</script>
+<link rel="stylesheet" href="style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QDNCHPYXZ6"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag("js",new Date());
+gtag("config","G-QDNCHPYXZ6",{anonymize_ip:true,transport_type:"beacon"});
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1><span class="badge">本地离线</span>发票报销汇总工具</h1>
+    <p>批量拖入数电发票 XML / OFD / PDF，自动识别发票号码、日期、购销双方与金额，重复发票标红提醒，一键导出财务报销表。</p>
+  </header>
+
+  <section class="card">
+    <div class="dropzone" id="dropzone">
+      <strong>拖入发票文件，或点击选择文件</strong>
+      <span>支持批量选择 .xml / .ofd / .pdf，可一次拖入多份</span>
+      <input type="file" id="fileInput" multiple accept=".xml,.ofd,.pdf">
+    </div>
+    <div class="privacy">文件只在当前浏览器内解析，不会上传到任何服务器，断网也能使用。</div>
+    <div id="parseErrors" class="notice error hidden"></div>
+  </section>
+
+  <section class="stats" id="stats">
+    <div class="stat"><div class="label">发票文件总数</div><div class="value" id="statTotal">0</div></div>
+    <div class="stat ok"><div class="label">去重后有效张数</div><div class="value" id="statUnique">0</div></div>
+    <div class="stat danger"><div class="label">重复发票</div><div class="value" id="statDup">0</div></div>
+    <div class="stat"><div class="label">去重后价税合计</div><div class="value" id="statTotalWithTax">¥0.00</div></div>
+    <div class="stat"><div class="label">全部文件价税合计</div><div class="value" id="statAllWithTax">¥0.00</div></div>
+  </section>
+
+  <section class="card">
+    <h2>报销汇总预览</h2>
+    <div class="toolbar">
+      <button class="primary" id="btnExportXlsx">导出 .xlsx</button>
+      <button id="btnExportCsv">导出 .csv</button>
+      <span class="muted" id="exportHint">免费版单次可导出前 3 份文件，激活后不限份数。</span>
+    </div>
+    <div class="toolbar">
+      <span class="muted" id="duplicateNote">重复发票会在表格中标红。</span>
+    </div>
+    <div class="table-wrap">
+      <table id="invoiceTable">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>激活码解锁完整版</h2>
+    <div class="unlock-row">
+      <input type="text" id="licenseInput" placeholder="输入 RM-INV-XXXX-XXXX-XXXX">
+      <button class="primary" id="btnActivate">激活</button>
+      <button id="btnClearLicense">解除本机授权</button>
+      <span class="license-status" id="licenseStatus">当前为免费版</span>
+    </div>
+    <div class="notice warn hidden" id="unlockMessage"></div>
+    <div class="notice error hidden" id="licenseError"></div>
+    <p class="muted">激活码只保存在本机浏览器（localStorage），不联网校验；通用版 RM-ALL 也可激活本工具。</p>
+  </section>
+
+  <section class="card">
+    <h2>使用边界、常见问题与售后说明</h2>
+    <ul class="muted" style="margin:0;padding-left:18px;line-height:1.8">
+      <li><strong>支持范围</strong>：支持国家税务总局标准数电发票 XML、OFD 及含文本层的电子 PDF 发票；<strong>不支持纯扫描件或手机拍照图片型 PDF</strong>（请先免费试跑 3 份确认识别准确再购买激活码）。</li>
+      <li><strong>数据隐私</strong>：所有文件均在您的浏览器本地内存中完成解析与导出，不上传任何服务器，断网环境下亦可正常运行。</li>
+      <li><strong>常见问题</strong>：如遇极少数加密 PDF 无法读取文本层，建议从开票方或税局平台优先下载原版 XML 或 OFD 文件导入，识别准确度最高。</li>
+      <li><strong>售后兜底</strong>：凡支持范围内的标准数电样本若出现解析异常或买错，24 小时内通过发卡平台（面包多/爱发电）私信联系，优先排查修复或直接无扯皮全额退款。</li>
+    </ul>
+  </section>
+
+  <footer>工具在本地浏览器运行，支持离线使用。金额与发票信息以原始发票文件为准。</footer>
+</div>
+<script src="vendor/unzip.js"></script>
+<script src="vendor/pdf.js"></script>
+<script src="vendor/invoice-core.js"></script>
+<script src="vendor/license.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
