@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中文高频痛点速查指南：发票转 Excel、Excel 报错、账单对账、PDF 离线｜本地离线</title>
+<meta name="description" content="14 篇中文高频痛点指南：数电发票 XML/OFD/PDF 转 Excel 与查重、Excel 公式报错与脏数据清洗、微信支付宝银行流水对账、PDF 离线合并拆分水印抽表。全程本地离线，不上传文件。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tools.romain-ai.com/guides/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="中文高频痛点速查指南｜AI Tools Workbench 离线办公">
+<meta property="og:description" content="14 篇中文高频痛点指南：数电发票 XML/OFD/PDF 转 Excel 与查重、Excel 公式报错与脏数据清洗、微信支付宝银行流水对账、PDF 离线合并拆分水印抽表。全程本地离线，不上传文件。">
+<meta property="og:url" content="https://tools.romain-ai.com/guides/index.html">
+<meta property="og:site_name" content="AI Tools Workbench">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "中文高频痛点速查指南：发票、Excel、账单、PDF 一页找齐",
+   "url": "https://tools.romain-ai.com/guides/index.html",
+   "description": "14 篇中文高频痛点指南：数电发票 XML/OFD/PDF 转 Excel 与查重、Excel 公式报错与脏数据清洗、微信支付宝银行流水对账、PDF 离线合并拆分水印抽表。全程本地离线，不上传文件。",
+   "datePublished": "2027-01-01",
+   "dateModified": "2027-01-01",
+   "author": {
+    "@type": "Organization",
+    "name": "AI Tools Workbench"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "AI Tools Workbench"
+   },
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "AI Tools Workbench",
+    "url": "https://tools.romain-ai.com/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "这些工具真的不上传文件吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "是。所有工具是纯静态前端页面，解析、去重、导出都在浏览器本地完成，可断网验证。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "14 篇指南对应哪些工具？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "发票类对应发票报销汇总工具；Excel 类对应 Excel 清洗与公式排错工具；账单类对应账单合并对账工具（合并上线）；PDF 类对应 PDF 离线工具箱（合并上线）。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "免费版有什么限制？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "发票工具预览全部可看、导出默认限前 3 份；Excel 清洗工具报错定位报告完全免费、免费版导出前 50 行。批量导出需激活码解锁，激活在本地完成、不联网校验。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+.hero h1 { line-height: 1.28; letter-spacing: -.01em; }
+.lede { color: var(--fg-soft); max-width: 72ch; }
+section.block p { color: var(--fg-soft); max-width: 76ch; line-height: 1.85; }
+section.block h2 { letter-spacing: -.01em; }
+ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+li.step { counter-increment: s; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 2px; margin-bottom: 10px; background: var(--bg-soft); }
+li.step h3 { font-size: 14.5px; margin: 0 0 6px; font-weight: 640; }
+li.step p { margin: 0 0 12px; font-size: 13.5px; }
+ul.priv { padding-left: 20px; margin: 0; }
+ul.priv li { margin-bottom: 8px; color: var(--fg-soft); font-size: 13.5px; line-height: 1.8; }
+ul.suite { padding-left: 20px; margin: 12px 0 0; }
+ul.suite li { margin-bottom: 7px; color: var(--fg-soft); font-size: 13.5px; line-height: 1.8; }
+details.faq { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; background: var(--bg-soft); }
+details.faq summary { cursor: pointer; font-size: 13.5px; font-weight: 600; }
+details.faq p { margin: 8px 0 2px; font-size: 13px; }
+table td, table th { vertical-align: top; text-align: left; line-height: 1.7; padding: 8px 10px; }
+p.rel { font-size: 13px; line-height: 2; }
+.card .for { font-size: 13px; line-height: 1.8; }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QDNCHPYXZ6"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag("js",new Date());
+gtag("config","G-QDNCHPYXZ6",{anonymize_ip:true,transport_type:"beacon"});
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">{ }</span><span>AI Tools Workbench</span></a>
+    <nav class="top-nav" id="top-nav" aria-label="主导航">
+      <a href="../index.html">首页</a>
+      <a href="index.html">中文指南</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="hero" style="padding:40px 0 26px">
+    <div class="wrap">
+      <span class="eyebrow">中文高频痛点 · 速查指南</span>
+      <h1 style="max-width:none;font-size:clamp(26px,4vw,38px)">中文高频痛点速查指南：发票、Excel、账单、PDF 一页找齐</h1>
+      <p class="lede">14 篇实操指南，覆盖报销发票转 Excel 与查重、Excel 公式报错与脏数据清洗、微信支付宝银行流水对账、PDF 合并拆分水印抽表。每篇都有根因、步骤、报错排查表与 10 秒断网试玩入口。</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="../tools/invoice-excel/index.html">发票报销汇总工具 →</a>
+        <a class="btn ghost" href="../tools/excel-cleaner/index.html">Excel 清洗与公式排错 →</a>
+      </div>
+    </div>
+  </div>
+  <section class="block">
+    <div class="wrap">
+      <div class="notice"><strong>全部离线：</strong>所有工具是纯静态前端页面，解析、去重、导出都在浏览器本地完成，文件不上传、无需注册、断网可用。</div>
+      <div class="cards">
+<div class="card"><span class="badge neutral">发票转 Excel</span><h4><a href="shudian-fapiao-xml-to-excel.html">数电发票 XML 批量转 Excel：离线汇总报销表并自动去重</a></h4><p class="for">几十张数电发票的 XML 散在各处，手工抄进 Excel 一小时只能录二十来张，还容易错位、漏掉重复票。下面这套本地流程，把「拖入文件 → 解析 → 去重 → 导出 xlsx」压缩到一分钟。</p></div>
+<div class="card"><span class="badge neutral">发票转 Excel</span><h4><a href="ofd-fapiao-batch-excel-dedup.html">OFD 发票批量转 Excel：按发票号去重、离线导出报销表</a></h4><p class="for">数电发票给了 OFD 而不是 XML？照样能本地批量解析。难点是两个：把版式文件里的字段取全，以及用发票号码把重复票标出来。下面按步骤走一遍。</p></div>
+<div class="card"><span class="badge neutral">发票转 Excel</span><h4><a href="pdf-fapiao-extract-to-excel-offline.html">PDF 电子发票抽取字段转 Excel：离线、先判文本层</a></h4><p class="for">PDF 发票能打开、能看清，就一定能解析吗？不一定。取决于它有没有文字层。下面先教你怎么一眼判断，再走本地批量抽取的流程。</p></div>
+<div class="card"><span class="badge neutral">发票转 Excel</span><h4><a href="fapiao-duplicate-check-reimbursement.html">报销发票查重：按发票号码判重的 5 步离线做法</a></h4><p class="for">同一张发票被交两次，是报销审核最常见、也最容易漏掉的错。靠肉眼比 20 位号码几乎必然漏；可靠的办法只有一个：按号码查重。</p></div>
+<div class="card"><span class="badge neutral">Excel 报错与脏数据</span><h4><a href="excel-vlookup-na-error-fix.html">Excel VLOOKUP 出现 #N/A 怎么办：三步定位与修复</a></h4><p class="for">#N/A 几乎永远是「查不到」，而不是公式语法错。下面把三个最常见原因和修补顺序说清楚。</p></div>
+<div class="card"><span class="badge neutral">Excel 报错与脏数据</span><h4><a href="excel-formula-errors-div0-ref-value.html">Excel 公式报错大全：#REF! #DIV/0! #VALUE! #NAME? 修复顺序</a></h4><p class="for">报错不分一律套 IFERROR，表面干净了，其实把该报的错也吞掉了。下面按类型排一个修复顺序，并给出离线定位的做法。</p></div>
+<div class="card"><span class="badge neutral">Excel 报错与脏数据</span><h4><a href="excel-clean-invisible-spaces-phones-dates.html">Excel 清洗不可见空格、日期、手机号：VLOOKUP 对不上的根因</a></h4><p class="for">从系统导出的表看着干净，实际处处是坑：不可见空格、乱糟糟的日期、带横杠的手机号。一份清洗流程把它们一次处理掉。</p></div>
+<div class="card"><span class="badge neutral">Excel 报错与脏数据</span><h4><a href="excel-merge-multi-sheets-dedup-offline.html">Excel 多工作表合并去重：按表头对齐、保留来源表（离线）</a></h4><p class="for">手工复制粘贴合 sheet，很容易漏一个、列一错位，合完还得去重。难点在「按表头对齐」与联合主键去重。</p></div>
+<div class="card"><span class="badge neutral">账单合并与对账</span><h4><a href="wechat-alipay-bill-merge-excel.html">微信与支付宝账单合并成 Excel：本地离线去重与分类汇总</a></h4><p class="for">两份账单格式不同、列名不同、编码也不同。手工合成要逐个对列，合完还不放心总额。下面给一个可重复的对账流程。</p></div>
+<div class="card"><span class="badge neutral">账单合并与对账</span><h4><a href="bank-statement-reconcile-dedup-excel.html">银行流水对账与去重：合并多账户流水、逐笔核对</a></h4><p class="for">同一笔扣款可能在某些银行流水里不只出现一次。不先合并去重，总额就虚高，越对越对不上。</p></div>
+<div class="card"><span class="badge neutral">账单合并与对账</span><h4><a href="finance-monthly-bill-audit-offline.html">月度财务审核离线做法：发票、账单、流水合并对账</a></h4><p class="for">月底把这些材料完整捋一遍：报销、收支、有没有重复付。材料散在多处、各份格式不同，统一成表后才好合并看。</p></div>
+<div class="card"><span class="badge neutral">PDF 离线处理</span><h4><a href="pdf-merge-split-offline-no-upload.html">PDF 合并拆分的在线工具都要上传？本地离线做法</a></h4><p class="for">合同、报价单、客户材料寄出前要合几个 PDF；一份大文件要拆页。在线工具先让你「上传」，材料就离开了电脑。这一步完全可以不走服务器。</p></div>
+<div class="card"><span class="badge neutral">PDF 离线处理</span><h4><a href="pdf-add-watermark-offline-batch.html">PDF 批量加水印（不上传、不挡签名）</a></h4><p class="for">对外发合同、身份证复印件，往往要加「仅供 XX 使用」。手打一分钟，批量几十份就不是打字能解决的。加水印是本地操作，不用上传。</p></div>
+<div class="card"><span class="badge neutral">PDF 离线处理</span><h4><a href="pdf-extract-table-to-excel-offline.html">PDF 表格抽取到 Excel：本地离线、圈选区域、核对合计</a></h4><p class="for">只给 PDF 的对账单、报价单，数据都在里面，要拿去算只能一个一个敲。下面讲清本地抽表的做法，以及为什么合计对不上。</p></div>
+      </div>
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">全家桶</span>
+        <h2>四合一离线办公全家桶（¥59 / ¥99）</h2>
+      </div>
+      <p>四款离线工具覆盖「发票 → 表格 → 账单 → PDF」的日常办公闭环。单工具免费版即可完成大部分核对，批量导出与完整功能可用通用激活码解锁（本地校验、不联网）。</p>
+      <ul class="suite">
+        <li><a href="../tools/invoice-excel/index.html">本地离线发票报销汇总工具</a>：XML / OFD / PDF 发票批量解析、按票号去重、导出报销表；免费版导出前 3 份。</li>
+        <li><a href="../tools/excel-cleaner/index.html">本地离线 Excel 清洗与公式排错工具</a>：扫描公式报错并给中文建议，清洗空格 / 日期 / 手机号、多表合并去重；报错定位免费，免费版导出前 50 行。</li>
+        <li><a href="../tools/bill-reconcile/index.html">账单合并对账工具</a>（合并上线）：微信 / 支付宝 / 银行流水多源合并去重对账。</li>
+        <li><a href="../tools/pdf-toolbox/index.html">PDF 离线工具箱</a>（合并上线）：PDF 合并拆分、批量加水印、表格抽取。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h5>指南</h5>
+        <a href="index.html">全部 14 篇中文指南</a>
+        <a href="../index.html">AI Tools Workbench 首页</a>
+      </div>
+    </div>
+    <p class="fine">本页为 AI Tools Workbench 中文指南索引，纯静态、无外部 CDN、无后端。所有工具在浏览器本地运行，文件不上传。&copy; 2027 AI Tools Workbench。</p>
+  </div>
+</footer>
+</body>
+</html>

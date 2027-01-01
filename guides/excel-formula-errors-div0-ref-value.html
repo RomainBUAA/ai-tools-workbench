@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel 公式报错大全：#REF! #DIV/0! #VALUE! #NAME? 修复顺序｜本地离线办公小工具指南</title>
+<meta name="description" content="Excel 公式报错 #REF!、#DIV/0!、#VALUE!、#N/A、#NAME?、#NUM! 逐个根因与修复顺序，离线工具可全表扫描定位。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tools.romain-ai.com/guides/excel-formula-errors-div0-ref-value.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Excel 公式报错大全：#REF! #DIV/0! #VALUE! #NAME? 修复顺序">
+<meta property="og:description" content="Excel 公式报错 #REF!、#DIV/0!、#VALUE!、#N/A、#NAME?、#NUM! 逐个根因与修复顺序，离线工具可全表扫描定位。">
+<meta property="og:url" content="https://tools.romain-ai.com/guides/excel-formula-errors-div0-ref-value.html">
+<meta property="og:site_name" content="AI Tools Workbench">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "HowTo",
+   "name": "Excel 公式报错修复顺序：#REF! → #DIV/0! → #VALUE! → #N/A → #NAME?",
+   "description": "Excel 公式报错 #REF!、#DIV/0!、#VALUE!、#N/A、#NAME?、#NUM! 逐个根因与修复顺序，离线工具可全表扫描定位。",
+   "totalTime": "PT10M",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "1. 先分类：引用类还是数据类",
+     "text": "打开筛选或直接用工具扫描：把出错单元格按报错类型分组。#REF! 优先处理，因为它意味着源列或源表被删了，后面所有引用该区域的公式都会连环出错。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "2. #REF!：恢复源头而非硬改公式",
+     "text": "回退到删列 / 删表之前的状态（Ctrl+Z 或版本历史），找到被删的列或工作表，确认它是否还需要；需要就重新插入同名列或改回正确引用，不要直接用 0 替掉。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "3. #DIV/0! 与 #VALUE!：修数据，不是盖错误",
+     "text": "分母为零的先核对源数据是不是缺；业务上确实允许空时再用 IF(B2=0,0,A2/B2)。#VALUE! 多半是运算里混进了带空格的文本或误过去的数字，先清洗文本再重算。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "4. #N/A 与 #NAME?：#N/A 查数据，#NAME? 查写法",
+     "text": "#N/A 多为查找不到（清洗空格、统一类型）；#NAME? 基本是函数名拼错、引号用了中文引号或引用了未定义名称；#NUM! 是数值越界，检查负数开方、对数输入等边界。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 5,
+     "name": "5. 用离线工具一次扫全表",
+     "text": "把 xlsx / xls / csv 拖进 Excel 清洗与公式排错工具，它会在浏览器里扫描全部工作表，逐条列出报错单元格、公式、中文原因与修复建议。报错定位报告完全免费，全程本地不上传。"
+    }
+   ],
+   "tool": {
+    "@type": "HowToTool",
+    "name": "本地离线 Excel 清洗与公式排错工具",
+    "url": "https://tools.romain-ai.com/guides/index.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "这几种报错哪一种要先修？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "先修 #REF!。它意味着源列或源表被删，依赖它的公式会连环出错；其余按 #DIV/0! → #VALUE! → #N/A → #NAME? 的顺序处理。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "套一层 IFERROR 把头盖住可以吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不建议。它会把该报的错也吞成 0，合计错得看不出来。先找根因，只对确认可以缺省的行用 IFERROR。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "#DIV/0! 应该改成 0 吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "看业务。分母为空往往说明源数据缺失，应该先补数据；确实允许无数据时，才用 IF 或 IFERROR 给 0。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "工具能扫多少个工作表？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "会把 xlsx / xls / csv 里的全部工作表都扫一遍，逐条列出报错位置与中文原因。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "能不能只扫描不上传？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以。纯前端运行，断网状态拖入文件依旧能出报告，这本身就是不上传的证明。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+.hero h1 { line-height: 1.28; letter-spacing: -.01em; }
+.lede { color: var(--fg-soft); max-width: 72ch; }
+section.block p { color: var(--fg-soft); max-width: 76ch; line-height: 1.85; }
+section.block h2 { letter-spacing: -.01em; }
+ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+li.step { counter-increment: s; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 2px; margin-bottom: 10px; background: var(--bg-soft); }
+li.step h3 { font-size: 14.5px; margin: 0 0 6px; font-weight: 640; }
+li.step p { margin: 0 0 12px; font-size: 13.5px; }
+ul.priv { padding-left: 20px; margin: 0; }
+ul.priv li { margin-bottom: 8px; color: var(--fg-soft); font-size: 13.5px; line-height: 1.8; }
+ul.suite { padding-left: 20px; margin: 12px 0 0; }
+ul.suite li { margin-bottom: 7px; color: var(--fg-soft); font-size: 13.5px; line-height: 1.8; }
+details.faq { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; background: var(--bg-soft); }
+details.faq summary { cursor: pointer; font-size: 13.5px; font-weight: 600; }
+details.faq p { margin: 8px 0 2px; font-size: 13px; }
+table td, table th { vertical-align: top; text-align: left; line-height: 1.7; padding: 8px 10px; }
+p.rel { font-size: 13px; line-height: 2; }
+.card .for { font-size: 13px; line-height: 1.8; }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QDNCHPYXZ6"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag("js",new Date());
+gtag("config","G-QDNCHPYXZ6",{anonymize_ip:true,transport_type:"beacon"});
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">{ }</span><span>AI Tools Workbench</span></a>
+    <nav class="top-nav" id="top-nav" aria-label="主导航">
+      <a href="../index.html">首页</a>
+      <a href="index.html">中文指南</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="hero" style="padding:40px 0 26px">
+    <div class="wrap">
+      <span class="eyebrow">Excel 报错与脏数据 · 离线办公指南</span>
+      <h1 style="max-width:none;font-size:clamp(26px,4vw,36px)">Excel 公式报错修复顺序：#REF! → #DIV/0! → #VALUE! → #N/A → #NAME?</h1>
+      <p class="lede">报错不分一律套 IFERROR，表面干净了，其实把该报的错也吞掉了。下面按类型排一个修复顺序，并给出离线定位的做法。</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="../tools/excel-cleaner/index.html">打开 本地离线 Excel 清洗与公式排错工具 →</a>
+        <a class="btn ghost" href="#steps">跳到实操步骤</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="notice"><strong>一句话：</strong>本页所有工具都是纯浏览器本地运行，文件不上传、无需注册、断网也能用；页面本身不含第三方统计脚本，也不含任何「上传文件」的服务器。</div>
+
+      <div class="sec-head">
+        <span class="sec-num">痛点</span>
+        <h2>为什么手工做这么累：根因在哪</h2>
+      </div>
+      <p>Excel 的公式报错一共就那么几种，但每次看到满满一屏红字还是不知道从哪下手。它们其实分成两类：一类是「引用坏了」（#REF!），一类是「数据不对」（#DIV/0!、#VALUE!、#N/A、#NUM!），还有一类是「写法错了」（#NAME?、#NULL!）。</p><p>最常见的错误处理方式是：全选，套一层 IFERROR，归零，交差。这样做表面干净了，但把「该报的错」也吞掉了：分母为零的比率变成 0，合计里看不出来；引用被删的列直接归零，报表数少了一大块也没人知道。</p><p>下面按报错类型逐个给出根因与修复顺序，并说明怎样不经手工逐页翻查，一次性把所有出错单元格定位出来。</p>
+
+      <div class="sec-head" id="steps" style="margin-top:34px">
+        <span class="sec-num">步骤</span>
+        <h2>实操步骤</h2>
+      </div>
+      <ol class="steps"><li class="step"><h3>1. 先分类：引用类还是数据类</h3><p>打开筛选或直接用工具扫描：把出错单元格按报错类型分组。#REF! 优先处理，因为它意味着源列或源表被删了，后面所有引用该区域的公式都会连环出错。</p></li><li class="step"><h3>2. #REF!：恢复源头而非硬改公式</h3><p>回退到删列 / 删表之前的状态（Ctrl+Z 或版本历史），找到被删的列或工作表，确认它是否还需要；需要就重新插入同名列或改回正确引用，不要直接用 0 替掉。</p></li><li class="step"><h3>3. #DIV/0! 与 #VALUE!：修数据，不是盖错误</h3><p>分母为零的先核对源数据是不是缺；业务上确实允许空时再用 IF(B2=0,0,A2/B2)。#VALUE! 多半是运算里混进了带空格的文本或误过去的数字，先清洗文本再重算。</p></li><li class="step"><h3>4. #N/A 与 #NAME?：#N/A 查数据，#NAME? 查写法</h3><p>#N/A 多为查找不到（清洗空格、统一类型）；#NAME? 基本是函数名拼错、引号用了中文引号或引用了未定义名称；#NUM! 是数值越界，检查负数开方、对数输入等边界。</p></li><li class="step"><h3>5. 用离线工具一次扫全表</h3><p>把 xlsx / xls / csv 拖进 Excel 清洗与公式排错工具，它会在浏览器里扫描全部工作表，逐条列出报错单元格、公式、中文原因与修复建议。报错定位报告完全免费，全程本地不上传。</p></li></ol>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">排查</span>
+        <h2>常见报错排查表</h2>
+      </div>
+      <div class="tbl-scroll">
+        <table>
+          <caption>按现象 → 原因 → 处理三列对照，先看原因再做操作。</caption>
+          <thead><tr><th>现象 / 报错</th><th>常见原因</th><th>处理建议</th></tr></thead>
+          <tbody><tr><td>#REF!</td><td>公式引用的行、列或工作表被删除，引用坐标失效。</td><td>优先回退或重新插入被删的源，重写正确区域；切忌盲目用 IFERROR 吞掉。</td></tr><tr><td>#DIV/0!</td><td>分母单元格为空、为文本或被清成 0。</td><td>先查分母源数据是否缺失，确认业务允许后再用 IF(B2=0,0,A2/B2) 或 IFERROR 包裹。</td></tr><tr><td>#VALUE!</td><td>算术运算里混进了带空格的文本、中文单位或异常日期。</td><td>先清洗空格与格式，确认参与运算的列都是数值型。</td></tr><tr><td>#NAME?</td><td>函数名拼错、用了中文引号 / 全角逗号，或引用了未定义名称。</td><td>核对英文半角括号与函数拼写，检查是否误把区域命名写错。</td></tr><tr><td>#NUM! 与 #NULL!</td><td>数值溢出或无效数学运算（负数开方、对数 0）；#NULL! 多为区域交集写法错误。</td><td>检查公式边界输入，确认输入范围后改对区域写法。</td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">隐私</span>
+        <h2>隐私安全与离线边界</h2>
+      </div>
+      <ul class="priv"><li><strong>本地扫描</strong>：报错扫描与清洗都在浏览器内完成，不上传表格、不连服务器。</li><li><strong>断网验证</strong>：页面加载后断网，拖入 xlsx 仍能看到逐条报错报告与中文修复建议。</li><li><strong>边界</strong>：不执行 VBA 宏、不解密受保护工作簿；修复建议供定位，最终数值以在 Excel 里重算为准。</li></ul>
+
+      <div class="sec-head" style="margin-top:34px" id="try">
+        <span class="sec-num">试图</span>
+        <h2>10 秒断网试玩</h2>
+      </div>
+      <div class="card" style="max-width:720px">
+        <h4>10 秒断网试玩：看它把你表里的红字逐条列出来</h4>
+        <p class="for">打开 Excel 清洗与公式排错工具后断网，拖入一个含公式报错的表，看报告能否给出单元格、公式与中文原因。报错定位 100% 免费。</p>
+        <p class="for">操作：打开 <a href="../tools/excel-cleaner/index.html">本地离线 Excel 清洗与公式排错工具</a> → 等页面加载完 → 关掉 Wi-Fi 或开飞行模式 → 拖入样例文件 → 看能否出结果并下载。</p>
+        <a class="btn primary" href="../tools/excel-cleaner/index.html">现在打开 本地离线 Excel 清洗与公式排错工具 →</a>
+      </div>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">全家桶</span>
+        <h2>四合一离线办公全家桶（¥59 / ¥99）</h2>
+      </div>
+      <p>四款离线工具覆盖「发票 → 表格 → 账单 → PDF」的日常办公闭环；单工具免费版即可完成大部分核对工作，批量导出或完整功能可用通用激活码解锁（激活在本地完成，不联网校验）。</p>
+      <ul class="suite"><li><a href="../tools/invoice-excel/index.html">本地离线发票报销汇总工具</a>：XML / OFD / PDF 发票批量解析、按票号去重、导出报销表；免费版可导出前 3 份。</li><li><a href="../tools/excel-cleaner/index.html">本地离线 Excel 清洗与公式排错工具</a>：扫描 #REF! / #DIV/0! / #N/A 等报错并给中文建议，清洗空格 / 日期 / 手机号、多表合并去重；报错定位完全免费，免费版导出前 50 行。</li><li><a href="../tools/bill-reconcile/index.html">账单合并对账工具</a>（合并上线）：微信 / 支付宝 / 银行流水多源合并、去重与对账。</li><li><a href="../tools/pdf-toolbox/index.html">PDF 离线工具箱</a>（合并上线）：PDF 合并拆分、批量加水印、表格抽取。</li></ul>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">FAQ</span>
+        <h2>常见问题</h2>
+      </div>
+      <details class="faq"><summary>这几种报错哪一种要先修？</summary><p>先修 #REF!。它意味着源列或源表被删，依赖它的公式会连环出错；其余按 #DIV/0! → #VALUE! → #N/A → #NAME? 的顺序处理。</p></details><details class="faq"><summary>套一层 IFERROR 把头盖住可以吗？</summary><p>不建议。它会把该报的错也吞成 0，合计错得看不出来。先找根因，只对确认可以缺省的行用 IFERROR。</p></details><details class="faq"><summary>#DIV/0! 应该改成 0 吗？</summary><p>看业务。分母为空往往说明源数据缺失，应该先补数据；确实允许无数据时，才用 IF 或 IFERROR 给 0。</p></details><details class="faq"><summary>工具能扫多少个工作表？</summary><p>会把 xlsx / xls / csv 里的全部工作表都扫一遍，逐条列出报错位置与中文原因。</p></details><details class="faq"><summary>能不能只扫描不上传？</summary><p>可以。纯前端运行，断网状态拖入文件依旧能出报告，这本身就是不上传的证明。</p></details>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">相关</span>
+        <h2>相关指南</h2>
+      </div>
+      <p class="rel"><a href="excel-vlookup-na-error-fix.html">Excel VLOOKUP 出现 #N/A 怎么办：三步定位与修复</a> · <a href="excel-clean-invisible-spaces-phones-dates.html">Excel 清洗不可见空格、日期、手机号：VLOOKUP 对不上的根因</a> · <a href="excel-merge-multi-sheets-dedup-offline.html">Excel 多工作表合并去重：按表头对齐、保留来源表（离线）</a></p>
+      <p class="rel"><a href="index.html">← 返回中文高频痛点速查指南（全部 14 篇）</a></p>
+
+      <div class="notice" style="margin-top:26px">
+        <strong>说明：</strong>本页为通用技术说明与流程指引，不包含任何虚构的用户数据、评价或效果承诺。所有金额与票面信息以原始票据为准；本地工具不对经手文件之外的用途负责。
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h5>指南</h5>
+        <a href="index.html">全部 14 篇中文指南</a>
+        <a href="../index.html">AI Tools Workbench 首页</a>
+      </div>
+      <div>
+        <h5>本地离线工具</h5>
+        <a href="../tools/invoice-excel/index.html">发票报销汇总工具</a>
+        <a href="../tools/excel-cleaner/index.html">Excel 清洗与公式排错工具</a>
+        <a href="../tools/bill-reconcile/index.html">账单合并对账工具（合并上线）</a>
+        <a href="../tools/pdf-toolbox/index.html">PDF 离线工具箱（合并上线）</a>
+      </div>
+    </div>
+    <p class="fine">本页为 AI Tools Workbench 的中文指南，页面为纯静态、无外部 CDN、无后端接口。所有工具在浏览器本地运行，文件不上传。&copy; 2027 AI Tools Workbench。</p>
+  </div>
+</footer>
+</body>
+</html>

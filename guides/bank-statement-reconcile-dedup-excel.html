@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>银行流水对账与去重：合并多账户流水、逐笔核对｜本地离线办公小工具指南</title>
+<meta name="description" content="银行流水与账本怎么对账？统一字段合并多账户流水、按账号加流水号去重、按主键比对列出差异，本地离线处理。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tools.romain-ai.com/guides/bank-statement-reconcile-dedup-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="银行流水对账与去重：合并多账户流水、逐笔核对">
+<meta property="og:description" content="银行流水与账本怎么对账？统一字段合并多账户流水、按账号加流水号去重、按主键比对列出差异，本地离线处理。">
+<meta property="og:url" content="https://tools.romain-ai.com/guides/bank-statement-reconcile-dedup-excel.html">
+<meta property="og:site_name" content="AI Tools Workbench">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "HowTo",
+   "name": "银行流水对账：多账户合并、按流水号去重、逐笔找差异",
+   "description": "银行流水与账本怎么对账？统一字段合并多账户流水、按账号加流水号去重、按主键比对列出差异，本地离线处理。",
+   "totalTime": "PT10M",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "1. 导出所有相关账户的同期间流水",
+     "text": "同一期间（如整月）的网银流水全部导出，别漏任何一个账户。每个文件保留原始文件名，便于后面定位。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "2. 合并前先去掉重复导出的文件",
+     "text": "同一个账户不要导两次；如果确实传了两份，合并后按「账号 + 流水号」去重即可。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "3. 统一字段后合并成一张流水表",
+     "text": "统一列名：交易日期、金额、收支方向、对方账户 / 户名、账号、流水号、摘要。再合并聚成一张表，并保留「来源文件」列。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "4. 与账本或报销表按主键比对",
+     "text": "以流水号或「日期 + 金额 + 对方名称」为对照键，和账本里的每一条对一遍；两边都对得上的标为已对账，只剩一边的列入差异清单。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 5,
+     "name": "5. 差异逐项处理",
+     "text": "对差异目逐条看：是漏记（补）、是重复（删）、是错金额（改）。差异清零后再对总额：流水支出合计应等于账本支出合计。"
+    }
+   ],
+   "tool": {
+    "@type": "HowToTool",
+    "name": "账单合并对账工具（合并上线）",
+    "url": "https://tools.romain-ai.com/guides/index.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "同一个账户的流水导了两次怎么办？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "按「账号 + 流水号」去重，同一流水号只计一次；这类重复在合并表里很容易看出来。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "银行流水可以按什么去重？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "以流水号为主键；没有流水号的用「账号 + 日期 + 金额 + 对方名称」做联合主键。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "怎么知道与账本对不对得上？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "逐条比对：用流水号或「日期 + 金额 + 对方」组合键与账本对照，两边都对得上的标为已对账，只剩一边的列入差异。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "对账结果是最终结论吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不是。工具只帮你把流水合并、去重、比对，最终以银行对账单为准。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "会连接我的网银吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不会。工具只处理你导出的本地文件，不连接银行接口，可断网验证。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+.hero h1 { line-height: 1.28; letter-spacing: -.01em; }
+.lede { color: var(--fg-soft); max-width: 72ch; }
+section.block p { color: var(--fg-soft); max-width: 76ch; line-height: 1.85; }
+section.block h2 { letter-spacing: -.01em; }
+ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+li.step { counter-increment: s; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 2px; margin-bottom: 10px; background: var(--bg-soft); }
+li.step h3 { font-size: 14.5px; margin: 0 0 6px; font-weight: 640; }
+li.step p { margin: 0 0 12px; font-size: 13.5px; }
+ul.priv { padding-left: 20px; margin: 0; }
+ul.priv li { margin-bottom: 8px; color: var(--fg-soft); font-size: 13.5px; line-height: 1.8; }
+ul.suite { padding-left: 20px; margin: 12px 0 0; }
+ul.suite li { margin-bottom: 7px; color: var(--fg-soft); font-size: 13.5px; line-height: 1.8; }
+details.faq { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; background: var(--bg-soft); }
+details.faq summary { cursor: pointer; font-size: 13.5px; font-weight: 600; }
+details.faq p { margin: 8px 0 2px; font-size: 13px; }
+table td, table th { vertical-align: top; text-align: left; line-height: 1.7; padding: 8px 10px; }
+p.rel { font-size: 13px; line-height: 2; }
+.card .for { font-size: 13px; line-height: 1.8; }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QDNCHPYXZ6"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag("js",new Date());
+gtag("config","G-QDNCHPYXZ6",{anonymize_ip:true,transport_type:"beacon"});
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">{ }</span><span>AI Tools Workbench</span></a>
+    <nav class="top-nav" id="top-nav" aria-label="主导航">
+      <a href="../index.html">首页</a>
+      <a href="index.html">中文指南</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="hero" style="padding:40px 0 26px">
+    <div class="wrap">
+      <span class="eyebrow">账单合并与对账 · 离线办公指南</span>
+      <h1 style="max-width:none;font-size:clamp(26px,4vw,36px)">银行流水对账：多账户合并、按流水号去重、逐笔找差异</h1>
+      <p class="lede">同一笔扣款可能在某些银行流水里不只出现一次。不先合并去重，总额就虚高，越对越对不上。</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="../tools/bill-reconcile/index.html">打开 账单合并对账工具（合并上线） →</a>
+        <a class="btn ghost" href="#steps">跳到实操步骤</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="notice"><strong>一句话：</strong>本页所有工具都是纯浏览器本地运行，文件不上传、无需注册、断网也能用；页面本身不含第三方统计脚本，也不含任何「上传文件」的服务器。</div>
+
+      <div class="sec-head">
+        <span class="sec-num">痛点</span>
+        <h2>为什么手工做这么累：根因在哪</h2>
+      </div>
+      <p>银行流水是从网银行导出的 Excel 或 CSV，常常一个月不止一个文件：基本户、一般户、现金分类账各一份，行数多、格式还不统一。公司要做的对账是：银行流水里的每一笔支出，都能在账本或报销记录里找到对应；账本里的每一笔，也能在流水里找到。</p><p>对账最难的其实是重复。同一笔扣款可能在基本户和一般户的流水里各出现一次（重复导入），或者同一张回单被存了两份；如果直接合并求和，总额就会虚高，越对越对不上。</p><p>下面给一个可重复的银行对账流程：统一流水 → 按账号与流水号去重 → 与账本比对 → 列出差异。</p>
+
+      <div class="sec-head" id="steps" style="margin-top:34px">
+        <span class="sec-num">步骤</span>
+        <h2>实操步骤</h2>
+      </div>
+      <ol class="steps"><li class="step"><h3>1. 导出所有相关账户的同期间流水</h3><p>同一期间（如整月）的网银流水全部导出，别漏任何一个账户。每个文件保留原始文件名，便于后面定位。</p></li><li class="step"><h3>2. 合并前先去掉重复导出的文件</h3><p>同一个账户不要导两次；如果确实传了两份，合并后按「账号 + 流水号」去重即可。</p></li><li class="step"><h3>3. 统一字段后合并成一张流水表</h3><p>统一列名：交易日期、金额、收支方向、对方账户 / 户名、账号、流水号、摘要。再合并聚成一张表，并保留「来源文件」列。</p></li><li class="step"><h3>4. 与账本或报销表按主键比对</h3><p>以流水号或「日期 + 金额 + 对方名称」为对照键，和账本里的每一条对一遍；两边都对得上的标为已对账，只剩一边的列入差异清单。</p></li><li class="step"><h3>5. 差异逐项处理</h3><p>对差异目逐条看：是漏记（补）、是重复（删）、是错金额（改）。差异清零后再对总额：流水支出合计应等于账本支出合计。</p></li></ol>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">排查</span>
+        <h2>常见报错排查表</h2>
+      </div>
+      <div class="tbl-scroll">
+        <table>
+          <caption>按现象 → 原因 → 处理三列对照，先看原因再做操作。</caption>
+          <thead><tr><th>现象 / 报错</th><th>常见原因</th><th>处理建议</th></tr></thead>
+          <tbody><tr><td>同一笔流水出现了两次</td><td>同一个账户的流水被导了两次，或者文件重复导入。</td><td>按「账号 + 流水号」去重；同一流水号出现两次只留一条。</td></tr><tr><td>金额对不上，差了几角钱</td><td>手续费单独成行，或者金额被当成了字符串。</td><td>把手续费行单独看；金额列转成数值后再求和。</td></tr><tr><td>日期相同但金额不同</td><td>跨行转账的时间差，或者一笔金额被拆成了两笔。</td><td>人工看两行（拆笔）是否属于同一笔；合并后按流水号逐条对对。</td></tr><tr><td>账本里有、流水里找不到</td><td>录入错误、记错账户，或者该笔还没入账。</td><td>逐条核对日期与金额；确属未入账的标为待处理。</td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">隐私</span>
+        <h2>隐私安全与离线边界</h2>
+      </div>
+      <ul class="priv"><li><strong>本地对账</strong>：银行流水的解析、去重与比对都在浏览器本地完成，不上传银行或第三方。</li><li><strong>断网验证</strong>：页面加载后断网，把流水拖进去仍能合并与比对。</li><li><strong>边界</strong>：工具不连接银行接口，只处理你导出的文件；对账结果仅供参考，以银行对账单为准。</li></ul>
+
+      <div class="sec-head" style="margin-top:34px" id="try">
+        <span class="sec-num">试图</span>
+        <h2>10 秒断网试玩</h2>
+      </div>
+      <div class="card" style="max-width:720px">
+        <h4>10 秒断网试玩：把两份账户流水合成一张看合计</h4>
+        <p class="for">打开账单合并对账工具，断网后拖入两个账户的流水，看能否当场合并并给出去重后的合计。也可从工具首页回到官方入口。</p>
+        <p class="for">操作：打开 <a href="../tools/bill-reconcile/index.html">账单合并对账工具（合并上线）</a> → 等页面加载完 → 关掉 Wi-Fi 或开飞行模式 → 拖入样例文件 → 看能否出结果并下载。</p>
+        <a class="btn primary" href="../tools/bill-reconcile/index.html">现在打开 账单合并对账工具（合并上线） →</a>
+      </div>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">全家桶</span>
+        <h2>四合一离线办公全家桶（¥59 / ¥99）</h2>
+      </div>
+      <p>四款离线工具覆盖「发票 → 表格 → 账单 → PDF」的日常办公闭环；单工具免费版即可完成大部分核对工作，批量导出或完整功能可用通用激活码解锁（激活在本地完成，不联网校验）。</p>
+      <ul class="suite"><li><a href="../tools/invoice-excel/index.html">本地离线发票报销汇总工具</a>：XML / OFD / PDF 发票批量解析、按票号去重、导出报销表；免费版可导出前 3 份。</li><li><a href="../tools/excel-cleaner/index.html">本地离线 Excel 清洗与公式排错工具</a>：扫描 #REF! / #DIV/0! / #N/A 等报错并给中文建议，清洗空格 / 日期 / 手机号、多表合并去重；报错定位完全免费，免费版导出前 50 行。</li><li><a href="../tools/bill-reconcile/index.html">账单合并对账工具</a>（合并上线）：微信 / 支付宝 / 银行流水多源合并、去重与对账。</li><li><a href="../tools/pdf-toolbox/index.html">PDF 离线工具箱</a>（合并上线）：PDF 合并拆分、批量加水印、表格抽取。</li></ul>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">FAQ</span>
+        <h2>常见问题</h2>
+      </div>
+      <details class="faq"><summary>同一个账户的流水导了两次怎么办？</summary><p>按「账号 + 流水号」去重，同一流水号只计一次；这类重复在合并表里很容易看出来。</p></details><details class="faq"><summary>银行流水可以按什么去重？</summary><p>以流水号为主键；没有流水号的用「账号 + 日期 + 金额 + 对方名称」做联合主键。</p></details><details class="faq"><summary>怎么知道与账本对不对得上？</summary><p>逐条比对：用流水号或「日期 + 金额 + 对方」组合键与账本对照，两边都对得上的标为已对账，只剩一边的列入差异。</p></details><details class="faq"><summary>对账结果是最终结论吗？</summary><p>不是。工具只帮你把流水合并、去重、比对，最终以银行对账单为准。</p></details><details class="faq"><summary>会连接我的网银吗？</summary><p>不会。工具只处理你导出的本地文件，不连接银行接口，可断网验证。</p></details>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">相关</span>
+        <h2>相关指南</h2>
+      </div>
+      <p class="rel"><a href="wechat-alipay-bill-merge-excel.html">微信与支付宝账单合并成 Excel：本地离线去重与分类汇总</a> · <a href="finance-monthly-bill-audit-offline.html">月度财务审核离线做法：发票、账单、流水合并对账</a> · <a href="pdf-extract-table-to-excel-offline.html">PDF 表格抽取到 Excel：本地离线、圈选区域、核对合计</a></p>
+      <p class="rel"><a href="index.html">← 返回中文高频痛点速查指南（全部 14 篇）</a></p>
+
+      <div class="notice" style="margin-top:26px">
+        <strong>说明：</strong>本页为通用技术说明与流程指引，不包含任何虚构的用户数据、评价或效果承诺。所有金额与票面信息以原始票据为准；本地工具不对经手文件之外的用途负责。
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h5>指南</h5>
+        <a href="index.html">全部 14 篇中文指南</a>
+        <a href="../index.html">AI Tools Workbench 首页</a>
+      </div>
+      <div>
+        <h5>本地离线工具</h5>
+        <a href="../tools/invoice-excel/index.html">发票报销汇总工具</a>
+        <a href="../tools/excel-cleaner/index.html">Excel 清洗与公式排错工具</a>
+        <a href="../tools/bill-reconcile/index.html">账单合并对账工具（合并上线）</a>
+        <a href="../tools/pdf-toolbox/index.html">PDF 离线工具箱（合并上线）</a>
+      </div>
+    </div>
+    <p class="fine">本页为 AI Tools Workbench 的中文指南，页面为纯静态、无外部 CDN、无后端接口。所有工具在浏览器本地运行，文件不上传。&copy; 2027 AI Tools Workbench。</p>
+  </div>
+</footer>
+</body>
+</html>

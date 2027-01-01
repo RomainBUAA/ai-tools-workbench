@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>微信 / 支付宝 / 银行账单合并对账转 Excel｜本地离线工具</title>
+<meta name="description" content="把微信支付、支付宝与银行账单 CSV/XLSX 拖入浏览器，本地离线合并、统一时间与金额、自动去重、分类汇总、标记大额与疑似重复支付，并导出规范 Excel 对账表。">
+<link rel="canonical" href="https://tools.romain-ai.com/tools/bill-reconcile/">
+<meta property="og:title" content="微信 / 支付宝 / 银行账单合并对账转 Excel｜本地离线工具">
+<meta property="og:description" content="本地离线合并微信、支付宝、银行账单，自动去重、分类汇总、标记异常并导出 4 个工作表 Excel；文件不上传。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.romain-ai.com/tools/bill-reconcile/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "账单合并对账转 Excel",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "description": "微信 / 支付宝 / 银行账单本地离线合并对账工具：自动识别表头、统一时间金额、去重、分类汇总、异常标记并导出 Excel。",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+  "url": "https://tools.romain-ai.com/tools/bill-reconcile/"
+}
+</script>
+<link rel="stylesheet" href="style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QDNCHPYXZ6"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag("js",new Date());
+gtag("config","G-QDNCHPYXZ6",{anonymize_ip:true,transport_type:"beacon"});
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1><span class="badge">本地离线</span>账单合并对账转 Excel</h1>
+    <p>拖入微信支付、支付宝、银行账单（CSV / XLSX / XLS），浏览器本地合并、统一时间与金额、跨文件去重、中文分类汇总、标记大额与疑似重复支付，一键导出 4 个工作表 Excel。</p>
+  </header>
+
+  <section class="card">
+    <div class="dropzone" id="dropzone">
+      <strong>拖入账单文件，或点击选择文件</strong>
+      <span>支持微信 / 支付宝 CSV，银行 CSV / XLSX / XLS；可一次选择多个文件，自动跳过账单说明与汇总行</span>
+      <input type="file" id="fileInput" multiple accept=".csv,.xlsx,.xls,.txt">
+    </div>
+    <div class="toolbar" style="margin-top:12px">
+      <button class="primary" id="btnLoadDemo">一键加载示例账单</button>
+      <button id="btnReconcile">重新合并对账</button>
+      <button id="btnClear">清空当前账单</button>
+      <span class="muted" id="fileSummary">尚未导入账单</span>
+    </div>
+    <div class="privacy">文件只在当前浏览器内解析，不会上传到任何服务器，断网也能使用。</div>
+    <div id="parseErrors" class="notice error hidden"></div>
+  </section>
+
+  <section class="card">
+    <h2>对账设置</h2>
+    <div class="toolbar" style="align-items:flex-start">
+      <label class="check">自定义分类关键词（每行一条，格式：分类=关键词1,关键词2）</label>
+    </div>
+    <textarea id="customRules" rows="3" placeholder="例如：&#10;差旅=云打印服务,打印&#10;办公采购=云服务"></textarea>
+    <div class="toolbar" style="margin-top:10px">
+      <label class="check">大额异常阈值（元）：
+        <input type="number" id="largeThreshold" value="5000" min="0" step="100" style="width:110px;min-width:0">
+      </label>
+      <label class="check">疑似重复支付窗口（小时）：
+        <input type="number" id="dupWindowHours" value="24" min="0" step="1" style="width:90px;min-width:0">
+      </label>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="label">原始交易笔数</div><div class="value" id="statTotal">0</div></div>
+      <div class="stat ok"><div class="label">去重后有效笔数</div><div class="value" id="statUnique">0</div></div>
+      <div class="stat danger"><div class="label">跨文件重复笔数</div><div class="value" id="statDup">0</div></div>
+      <div class="stat danger"><div class="label">大额异常笔数</div><div class="value" id="statLarge">0</div></div>
+      <div class="stat danger"><div class="label">疑似重复支付笔数</div><div class="value" id="statSusp">0</div></div>
+      <div class="stat"><div class="label">收入合计（元）</div><div class="value" id="statIncome">0.00</div></div>
+      <div class="stat"><div class="label">支出合计（元）</div><div class="value" id="statExpense">0.00</div></div>
+      <div class="stat"><div class="label">净额（元）</div><div class="value" id="statNet">0.00</div></div>
+    </div>
+    <div class="summary-grid">
+      <div>
+        <h2>分类与渠道汇总</h2>
+        <div class="table-wrap">
+          <table id="categoryTable">
+            <thead id="categoryHead"></thead>
+            <tbody id="categoryBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h2>月度收支</h2>
+        <div class="table-wrap">
+          <table id="monthlyTable">
+            <thead>
+              <tr><th>月份</th><th>笔数</th><th>收入</th><th>支出</th><th>净额</th></tr>
+            </thead>
+            <tbody id="monthlyBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>对账明细预览</h2>
+    <div class="toolbar">
+      <button class="primary" id="btnExportXlsx">导出对账结果 .xlsx（4 个工作表）</button>
+      <span class="muted" id="exportHint">免费版导出前 50 行，激活后解锁完整导出；导出含「对账明细 / 分类汇总 / 重复与异常 / 月度收支」。</span>
+    </div>
+    <div class="table-wrap">
+      <table id="previewTable">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="muted" id="previewNote">导入账单或点击「一键加载示例账单」后可查看对账预览。</p>
+  </section>
+
+  <section class="card">
+    <h2>激活码解锁完整导出</h2>
+    <div class="unlock-row">
+      <input type="text" id="licenseInput" placeholder="输入 RM-BIL-XXXX-XXXX-XXXX">
+      <button class="primary" id="btnActivate">激活</button>
+      <button id="btnClearLicense">解除本机授权</button>
+      <span class="license-status" id="licenseStatus">当前为免费版（导出前 50 行）</span>
+    </div>
+    <div class="notice warn hidden" id="unlockMessage"></div>
+    <div class="notice error hidden" id="licenseError"></div>
+    <p class="muted">激活码只保存在本机浏览器（localStorage），不联网校验；本工具专属前缀 RM-BIL，通用版 RM-ALL 同样可激活本工具；RM-INV / RM-XLS 仅用于对应单品工具。</p>
+  </section>
+
+  <section class="card pricing" id="buy">
+    <h2>购买与版本</h2>
+    <p class="price-line">4合1离线办公全家桶（¥59单机 / ¥99团队）+ 单品（¥19.9）</p>
+    <ul class="muted">
+      <li>本工具（账单合并对账转 Excel）单品：<strong>¥19.9</strong> 永久解锁完整导出（单机使用）。</li>
+      <li>4合1离线办公全家桶：包含发票整理、Excel 清洗、账单对账、PDF 工具 4 件套，<strong>¥59 单机 / ¥99 团队</strong>。</li>
+      <li>免费先试再买：免费版可查看完整对账预览，导出前 50 行；确认效果后再购买激活码。</li>
+    </ul>
+    <p>
+      <a class="buy-link" id="buyLink" href="#buy" data-placeholder="true" aria-disabled="true">占位购买锚点：即将开放自动发卡</a>
+      <span class="muted">（正式购买链接以发卡平台商品页为准，当前页面未接入支付跳转）</span>
+    </p>
+  </section>
+
+  <section class="card after-sales">
+    <h2>使用边界、常见问题与售后说明</h2>
+    <ul class="muted" style="margin:0;padding-left:18px;line-height:1.8">
+      <li><strong>支持范围</strong>：支持微信支付账单 CSV、支付宝账单 CSV（含 GBK / UTF-8）、银行账单 CSV / XLSX / XLS 的常见表头模糊识别；<strong>不修改原文件、不处理加密文件、不联网查询银行流水</strong>。非常规自定义表头、合并单元格或含宏文件建议先免费试跑并核对预览与前 50 行导出结果。</li>
+      <li><strong>对账口径</strong>：金额以「收入为正、支出为负」统一；重复交易按交易单号优先、无单号时按「时间 + 金额 + 交易对方」哈希识别；疑似重复支付按同对方、同金额、窗口内（默认 24 小时）提示，仅作风险标记，不自动删除。</li>
+      <li><strong>数据隐私</strong>：所有账单数据 100% 在本机浏览器离线处理，不上传云端服务器，断网可用。</li>
+      <li><strong>常见问题</strong>：单次导入超大账单（超过 5 万行）可能受浏览器内存影响，建议按月分批导入；银行列名差异较大时请先检查「对账明细」预览。</li>
+      <li><strong>售后边界与兜底</strong>：如遇合规常规账单在支持范围内解析异常或误购，24 小时内通过发卡平台（面包多 / 爱发电）私信留言，优先定位修复或直接无扯皮全额退款；不承诺处理非支持范围内的自定义格式或第三方系统故障。</li>
+    </ul>
+  </section>
+
+  <footer>工具在本地浏览器运行，支持离线使用。完整预览免费，导出前 50 行免费。</footer>
+</div>
+<script src="vendor/unzip.js"></script>
+<script src="vendor/bill-core.js"></script>
+<script src="vendor/license.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

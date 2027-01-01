@@ -72,8 +72,8 @@
   var SECRET = 'RM-OFFLINE-2027::invoice-excel-license::v1::9f3c7a51e2d84b06';
   var SECRET_BYTES = utf8Bytes(SECRET);
   var ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
-  var PREFIXES = ['RM-INV', 'RM-XLS', 'RM-ALL'];
-  var FREE_LIMITS = { invoice: 3, excel: 50 };
+  var PREFIXES = ['RM-INV', 'RM-XLS', 'RM-BIL', 'RM-PDF', 'RM-ALL'];
+  var FREE_LIMITS = { invoice: 3, excel: 50, bill: 50, pdf: 3 };
   var CHECK_BITS = 40;
   var SERIAL_BITS = 20;
 
@@ -81,6 +81,8 @@
     var p = String(prefix || '').toUpperCase();
     if (p === 'INV' || p === 'INVOICE') p = 'RM-INV';
     if (p === 'XLS' || p === 'EXCEL') p = 'RM-XLS';
+    if (p === 'BIL' || p === 'BILL' || p === 'BILLS') p = 'RM-BIL';
+    if (p === 'PDF' || p === 'PDFTOOLBOX') p = 'RM-PDF';
     if (p === 'ALL') p = 'RM-ALL';
     return PREFIXES.indexOf(p) >= 0 ? p : null;
   }
@@ -88,6 +90,8 @@
     var p = String(product || '').toLowerCase();
     if (p === 'invoice' || p === 'inv' || p === 'invoice-excel') return 'invoice';
     if (p === 'excel' || p === 'xls' || p === 'excel-cleaner') return 'excel';
+    if (p === 'bill' || p === 'bil' || p === 'bills' || p === 'bill-reconcile') return 'bill';
+    if (p === 'pdf' || p === 'pdf-toolbox' || p === 'pdftoolbox') return 'pdf';
     return null;
   }
   function encodeBase32(value) {
@@ -125,7 +129,7 @@
     if (typeof code !== 'string') return null;
     var s = code.trim().toUpperCase().replace(/\s+/g, '');
     var compact = s.replace(/-/g, '');
-    var m = /^RM(INV|XLS|ALL)([A-Z2-7]{12})$/.exec(compact);
+    var m = /^RM(INV|XLS|BIL|PDF|ALL)([A-Z2-7]{12})$/.exec(compact);
     if (!m) return null;
     var prefix = 'RM-' + m[1];
     var value = decodeBase32(m[2]);
@@ -142,10 +146,17 @@
     var prod = product === undefined || product === null ? null : normProduct(product);
     if (product !== undefined && product !== null) {
       if (!prod) return { valid: false, prefix: parsed.prefix, product: null, reason: 'product' };
-      var ok = parsed.prefix === 'RM-ALL' || (prod === 'invoice' && parsed.prefix === 'RM-INV') || (prod === 'excel' && parsed.prefix === 'RM-XLS');
+      var ok = parsed.prefix === 'RM-ALL' ||
+        (prod === 'invoice' && parsed.prefix === 'RM-INV') ||
+        (prod === 'excel' && parsed.prefix === 'RM-XLS') ||
+        (prod === 'bill' && parsed.prefix === 'RM-BIL') ||
+        (prod === 'pdf' && parsed.prefix === 'RM-PDF');
       if (!ok) return { valid: false, prefix: parsed.prefix, product: prod, reason: 'wrong_product' };
     }
-    var granted = parsed.prefix === 'RM-ALL' ? 'all' : parsed.prefix === 'RM-INV' ? 'invoice' : 'excel';
+    var granted = parsed.prefix === 'RM-ALL' ? 'all' :
+      parsed.prefix === 'RM-INV' ? 'invoice' :
+      parsed.prefix === 'RM-XLS' ? 'excel' :
+      parsed.prefix === 'RM-BIL' ? 'bill' : 'pdf';
     return { valid: true, prefix: parsed.prefix, product: prod, grant: granted, reason: 'ok' };
   }
   function isUnlocked(code, product) {
@@ -161,14 +172,15 @@
     var requiresUnlock = !unlocked && total > freeLimit;
     var message = '';
     if (requiresUnlock) {
-      message = prod === 'invoice'
-        ? '已处理全部 ' + total + ' 份，免费版单次导出前 3 份，输入激活码立即解锁无限批量导出'
-        : '已处理全部 ' + total + ' 行，免费版导出前 50 行，输入激活码解锁完整 .xlsx 导出';
+      if (prod === 'invoice') message = '已处理全部 ' + total + ' 份，免费版单次导出前 3 份，输入激活码立即解锁无限批量导出';
+      else if (prod === 'excel') message = '已处理全部 ' + total + ' 行，免费版导出前 50 行，输入激活码解锁完整 .xlsx 导出';
+      else if (prod === 'bill') message = '已处理全部 ' + total + ' 行，免费版导出前 50 行，输入 RM-BIL 或 RM-ALL 激活码解锁完整 .xlsx 导出';
+      else message = '已处理全部 ' + total + ' 项，免费版导出前 3 项，输入 RM-PDF 或 RM-ALL 激活码解锁完整导出';
     }
     return { product: prod, unlocked: unlocked, total: total, freeLimit: freeLimit, exportCount: exportCount, requiresUnlock: requiresUnlock, message: message };
   }
   return {
-    VERSION: '1.0.0',
+    VERSION: '1.1.0',
     CHECK_BITS: CHECK_BITS,
     SERIAL_BITS: SERIAL_BITS,
     FREE_LIMITS: FREE_LIMITS,

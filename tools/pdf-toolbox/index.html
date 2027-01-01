@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF 批量合并 / 拆分 / 加水印 / 提取表格工具｜本地离线零上传</title>
+<meta name="description" content="PDF 离线工具箱：批量合并、按页码拆分、中文斜向半透明水印、文本型 PDF 表格提取导出 Excel/CSV。100% 浏览器本地运行，不上传文件，断网可用。">
+<link rel="canonical" href="https://tools.romain-ai.com/tools/pdf-toolbox/">
+<meta property="og:title" content="PDF 批量合并 / 拆分 / 加水印 / 提取表格工具｜本地离线零上传">
+<meta property="og:description" content="4 合 1 PDF 离线工具箱：合并、拆分打包 ZIP、中文水印不乱码、文本层表格提取导出 .xlsx/.csv。纯本地零上传，断网可用。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.romain-ai.com/tools/pdf-toolbox/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PDF 本地批量合并 / 拆分 / 加水印 / 提取表格工具",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "description": "100% 浏览器本地离线的 PDF 工具箱：批量合并、按页码范围拆分并打包 ZIP、中文斜向半透明水印、文本型 PDF 表格提取导出 .xlsx/.csv。",
+  "offers": { "@type": "Offer", "price": "19.9", "priceCurrency": "CNY" },
+  "url": "https://tools.romain-ai.com/tools/pdf-toolbox/"
+}
+</script>
+<link rel="stylesheet" href="style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QDNCHPYXZ6"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag("js",new Date());
+gtag("config","G-QDNCHPYXZ6",{anonymize_ip:true,transport_type:"beacon"});
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1><span class="badge">本地离线</span>PDF 批量合并 / 拆分 / 加水印 / 提表工具箱</h1>
+    <p>拖入 PDF 即可在浏览器内完成合并、拆分、中文水印与文本表格提取；文件不上传、断网可用，预览全部免费。</p>
+    <div class="toolbar" style="margin-top:12px">
+      <button id="btnLoadSamples" class="soft">一键加载示例 PDF（2 份合同/报销表样本）</button>
+      <span class="muted">4 项功能完整预览免费；免费导出限单次 ≤2 文件或 ≤3 页，提表限前 30 行。</span>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="merge">1. 批量合并</button>
+      <button class="tab" data-tab="split">2. 按页拆分</button>
+      <button class="tab" data-tab="watermark">3. 加水印</button>
+      <button class="tab" data-tab="table">4. 表格提取</button>
+    </div>
+
+    <div class="panel active" id="panel-merge">
+      <h2>批量合并 PDF</h2>
+      <div class="dropzone" id="mergeDrop">
+        <strong>拖入多个 PDF，或点击选择文件</strong>
+        <span>可拖拽列表项或用上下按钮调整合并顺序；全程本地处理</span>
+        <input type="file" id="mergeInput" multiple accept=".pdf,application/pdf">
+      </div>
+      <div class="privacy">文件只在当前浏览器内解析，不会上传到任何服务器，断网也能使用。</div>
+      <ul class="file-list" id="mergeList"></ul>
+      <div class="toolbar">
+        <button class="primary" id="btnMerge">合并并预览</button>
+        <button id="btnMergeExport">导出合并 PDF</button>
+        <span class="muted" id="mergeHint">请先添加至少 2 份 PDF。</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="label">已选文件</div><div class="value" id="mergeFileCount">0</div></div>
+        <div class="stat"><div class="label">合并后总页数</div><div class="value" id="mergePageCount">0</div></div>
+      </div>
+      <div id="mergeNotice" class="notice hidden"></div>
+      <iframe class="preview" id="mergePreview" title="合并预览"></iframe>
+    </div>
+
+    <div class="panel" id="panel-split">
+      <h2>按页码范围拆分 PDF</h2>
+      <div class="dropzone" id="splitDrop">
+        <strong>拖入 1 份 PDF，或点击选择文件</strong>
+        <span>支持页码范围或多份 ZIP 打包</span>
+        <input type="file" id="splitInput" accept=".pdf,application/pdf">
+      </div>
+      <div class="toolbar">
+        <label>页码范围：<input type="text" id="splitRanges" placeholder="1-2, 4, 6-8"></label>
+        <label>或每 N 页：<input type="number" id="splitEvery" min="1" max="500" placeholder="例如 2" style="width:90px"></label>
+        <button class="primary" id="btnSplit">拆分并预览</button>
+        <button id="btnSplitExport">导出拆分 ZIP</button>
+      </div>
+      <div class="muted" id="splitFileInfo">尚未选择 PDF。</div>
+      <div id="splitNotice" class="notice hidden"></div>
+      <div class="stats">
+        <div class="stat"><div class="label">原文件页数</div><div class="value" id="splitTotalPages">0</div></div>
+        <div class="stat"><div class="label">拆分份数</div><div class="value" id="splitPartCount">0</div></div>
+      </div>
+      <ul class="part-list" id="splitParts"></ul>
+      <iframe class="preview" id="splitPreview" title="拆分预览"></iframe>
+    </div>
+
+    <div class="panel" id="panel-watermark">
+      <h2>批量加斜向半透明文字水印</h2>
+      <div class="dropzone" id="wmDrop">
+        <strong>拖入 1 份 PDF，或点击选择文件</strong>
+        <span>中文/英文水印均使用本地字体栅格化，零外链字体、不断网乱码</span>
+        <input type="file" id="wmInput" accept=".pdf,application/pdf">
+      </div>
+      <div class="toolbar">
+        <label>水印文字：<input type="text" id="wmText" value="仅供内部使用" maxlength="40"></label>
+        <label>透明度：<input type="number" id="wmOpacity" min="0.02" max="1" step="0.02" value="0.16" style="width:80px"></label>
+        <label>字号：<input type="number" id="wmSize" min="8" max="120" value="32" style="width:76px"></label>
+        <label>角度：<input type="number" id="wmAngle" min="-180" max="180" value="32" style="width:76px"></label>
+        <label>平铺密度：<input type="number" id="wmDensity" min="1" max="6" value="3" style="width:70px"></label>
+        <button class="primary" id="btnWatermark">生成水印并预览</button>
+        <button id="btnWmExport">导出水印 PDF</button>
+      </div>
+      <div class="muted" id="wmFileInfo">尚未选择 PDF。</div>
+      <div id="wmNotice" class="notice hidden"></div>
+      <div class="stats">
+        <div class="stat"><div class="label">原文件页数</div><div class="value" id="wmPageCount">0</div></div>
+        <div class="stat"><div class="label">水印方式</div><div class="value" id="wmMode" style="font-size:16px">本地 Canvas 透明图层</div></div>
+      </div>
+      <iframe class="preview" id="wmPreview" title="水印预览"></iframe>
+    </div>
+
+    <div class="panel" id="panel-table">
+      <h2>文本型 PDF 表格 / 明细提取</h2>
+      <div class="dropzone" id="tableDrop">
+        <strong>拖入 1 份文本型 PDF，或点击选择文件</strong>
+        <span>仅支持带文本层的 PDF，不支持扫描图片型 PDF（无文本层）</span>
+        <input type="file" id="tableInput" accept=".pdf,application/pdf">
+      </div>
+      <div class="toolbar">
+        <button class="primary" id="btnExtract">提取表格并预览</button>
+        <button id="btnExportCsv">导出 CSV</button>
+        <button id="btnExportXlsx">导出 .xlsx</button>
+        <span class="muted" id="tableHint">免费版预览完整表格，导出限前 30 行数据。</span>
+      </div>
+      <div class="muted" id="tableFileInfo">尚未选择 PDF。</div>
+      <div id="tableNotice" class="notice hidden"></div>
+      <div class="stats">
+        <div class="stat"><div class="label">检测页数</div><div class="value" id="tablePages">0</div></div>
+        <div class="stat"><div class="label">数据行数</div><div class="value" id="tableDataRows">0</div></div>
+        <div class="stat"><div class="label">列数</div><div class="value" id="tableCols">0</div></div>
+        <div class="stat"><div class="label">文本层</div><div class="value" id="tableTextLayer" style="font-size:16px">—</div></div>
+      </div>
+      <div class="table-wrap">
+        <table id="tablePreview"><thead></thead><tbody></tbody></table>
+      </div>
+      <p class="muted">边界说明：只提取 PDF 文本层中的文字与坐标，<strong>不支持纯扫描图片型 PDF</strong>；复杂合并单元格按坐标近似分列，建议预览核对后再导出。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>激活码解锁永久完整导出</h2>
+    <div class="unlock-row">
+      <input type="text" id="licenseInput" placeholder="输入 RM-PDF-XXXX-XXXX-XXXX 或 RM-ALL-XXXX-XXXX-XXXX">
+      <button class="primary" id="btnActivate">激活</button>
+      <button id="btnClearLicense">解除本机授权</button>
+      <span class="license-status" id="licenseStatus">当前为免费版</span>
+    </div>
+    <div class="notice warn hidden" id="unlockMessage"></div>
+    <div class="notice error hidden" id="licenseError"></div>
+    <p class="muted">激活码只保存在本机浏览器（localStorage），不联网校验；输入 RM-PDF 或 RM-ALL 离线激活码永久解锁。免费版仍可完整预览 4 项功能全部内容。</p>
+  </section>
+
+  <section class="card">
+    <h2>价格与售后说明</h2>
+    <div class="price-grid">
+      <div class="price-card featured">
+        <h3>4合1离线办公全家桶</h3>
+        <div class="price">¥59 <span>单机</span> / ¥99 <span>团队</span></div>
+        <p class="muted">PDF 工具箱 + 发票/Excel/对账等本地离线工具合集，一次激活长期使用，纯本地零上传。</p>
+      </div>
+      <div class="price-card">
+        <h3>PDF 工具箱单品</h3>
+        <div class="price">¥19.9</div>
+        <p class="muted">仅 PDF 批量合并 / 拆分 / 加水印 / 提取表格，适合个人单次或轻度办公。</p>
+      </div>
+    </div>
+    <div class="after-sales"><strong>售后兜底</strong>：纯本地零上传 + 文本层提表边界 + 24h不满意全退</div>
+    <p class="muted" style="margin:8px 0 0">4合1离线办公全家桶（¥59单机/¥99团队）+ 单品 ¥19.9</p>
+    <ul class="muted" style="margin:12px 0 0;padding-left:18px;line-height:1.8">
+      <li><strong>纯本地零上传</strong>：所有 PDF 只在当前浏览器内存处理，不上传云端服务器，断网可离线使用。</li>
+      <li><strong>文本层提表边界</strong>：表格提取仅针对文本型 PDF；纯扫描图片型 PDF 无文本层，本工具不提供 OCR，页面会明确提示。</li>
+      <li><strong>24h不满意全退</strong>：购买后 24 小时内如遇支持范围内的常规文本型 PDF 解析异常或误购，通过发卡平台私信留言，优先定位修复或直接全额退款。</li>
+      <li><strong>大文件提示</strong>：超大 PDF 或数百页合并受浏览器内存影响，建议分批处理；加密 PDF 需先解除密码。</li>
+    </ul>
+  </section>
+
+  <footer>工具在本地浏览器运行，支持离线使用。4 项功能完整预览免费；免费导出限单次 ≤2 文件或 ≤3 页，提表限前 30 行。</footer>
+</div>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="vendor/pdf-core.js"></script>
+<script src="vendor/license.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

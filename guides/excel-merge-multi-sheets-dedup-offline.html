@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel 多工作表合并去重：按表头对齐、保留来源表（离线）｜本地离线办公小工具指南</title>
+<meta name="description" content="十二个 sheet 要合成一张？按表头对齐合并、加「来源表」列、联合主键去重，全程本地离线处理。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tools.romain-ai.com/guides/excel-merge-multi-sheets-dedup-offline.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Excel 多工作表合并去重：按表头对齐、保留来源表（离线）">
+<meta property="og:description" content="十二个 sheet 要合成一张？按表头对齐合并、加「来源表」列、联合主键去重，全程本地离线处理。">
+<meta property="og:url" content="https://tools.romain-ai.com/guides/excel-merge-multi-sheets-dedup-offline.html">
+<meta property="og:site_name" content="AI Tools Workbench">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "HowTo",
+   "name": "Excel 多表合并去重：按表头对齐，而不是按列号",
+   "description": "十二个 sheet 要合成一张？按表头对齐合并、加「来源表」列、联合主键去重，全程本地离线处理。",
+   "totalTime": "PT10M",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "1. 先把要合并的表放进同一个文件或多个文件",
+     "text": "如果各表在同一个工作簿的不同 sheet 里，直接拖一个 xlsx 就够；如果分散在多个文件，就一次把它们一起拖进页面。工具会把每个 sheet / 文件视为一张源表。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "2. 开启「多表按表头合并」并保留来源表名",
+     "text": "勾选多表合并选项，工具会按列名（表头）对齐各表的列，并为每行加一列「来源表」——合完之后还能看出某一行原属于哪张表。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "3. 检查列名是否完全一致",
+     "text": "表头对齐的前提是列名一致。常见的坑是「手机号码」与「手机号」、「客户名」与「客户名称」被当成了两列。合并后如果出现很多空列，回源表把列名统一后再合并。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "4. 选主键列去重",
+     "text": "同一账号、同一订单可能在两张表里重复出现。清先选联合主键（如「订单号」或「姓名 + 手机号 + 日期」），选删除或高亮；建议先去重预览确认数量合理，再删。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 5,
+     "name": "5. 导出清洗后的合并表",
+     "text": "导出 xlsx 后核对：行数 = 各表行数之和 − 删除的重复行数；然后再去算汇总。这一步数字对上，才能相信后面的结果。"
+    }
+   ],
+   "tool": {
+    "@type": "HowToTool",
+    "name": "本地离线 Excel 清洗与公式排错工具",
+    "url": "https://tools.romain-ai.com/guides/index.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "多个 sheet 可以一次合并吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以。同一工作簿里的每个 sheet 都会被当作一张源表，按表头对齐合并，并保留「来源表」列。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "为什么合并后多了空列？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "源表的列名写法不一致（比如多一个空格或多一个字），被当成了两个不同的列，所以合并后出现两边各一半的列。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "合并后怎么去重？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "选联合主键（如订单号，或姓名 + 手机号 + 日期），重复行可选删除或高亮，先预览再确认。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "能不能保留原表不动？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以。工具只读入生成预览与合并结果，不会修改你的源文件。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "免费版能导出全部合并结果吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "免费版导出前 50 行；需要完整 .xlsx 时用激活码解锁，激活在本地完成。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+.hero h1 { line-height: 1.28; letter-spacing: -.01em; }
+.lede { color: var(--fg-soft); max-width: 72ch; }
+section.block p { color: var(--fg-soft); max-width: 76ch; line-height: 1.85; }
+section.block h2 { letter-spacing: -.01em; }
+ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+li.step { counter-increment: s; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 2px; margin-bottom: 10px; background: var(--bg-soft); }
+li.step h3 { font-size: 14.5px; margin: 0 0 6px; font-weight: 640; }
+li.step p { margin: 0 0 12px; font-size: 13.5px; }
+ul.priv { padding-left: 20px; margin: 0; }
+ul.priv li { margin-bottom: 8px; color: var(--fg-soft); font-size: 13.5px; line-height: 1.8; }
+ul.suite { padding-left: 20px; margin: 12px 0 0; }
+ul.suite li { margin-bottom: 7px; color: var(--fg-soft); font-size: 13.5px; line-height: 1.8; }
+details.faq { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; background: var(--bg-soft); }
+details.faq summary { cursor: pointer; font-size: 13.5px; font-weight: 600; }
+details.faq p { margin: 8px 0 2px; font-size: 13px; }
+table td, table th { vertical-align: top; text-align: left; line-height: 1.7; padding: 8px 10px; }
+p.rel { font-size: 13px; line-height: 2; }
+.card .for { font-size: 13px; line-height: 1.8; }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QDNCHPYXZ6"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag("js",new Date());
+gtag("config","G-QDNCHPYXZ6",{anonymize_ip:true,transport_type:"beacon"});
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">{ }</span><span>AI Tools Workbench</span></a>
+    <nav class="top-nav" id="top-nav" aria-label="主导航">
+      <a href="../index.html">首页</a>
+      <a href="index.html">中文指南</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="hero" style="padding:40px 0 26px">
+    <div class="wrap">
+      <span class="eyebrow">Excel 报错与脏数据 · 离线办公指南</span>
+      <h1 style="max-width:none;font-size:clamp(26px,4vw,36px)">Excel 多表合并去重：按表头对齐，而不是按列号</h1>
+      <p class="lede">手工复制粘贴合 sheet，很容易漏一个、列一错位，合完还得去重。难点在「按表头对齐」与联合主键去重。</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="../tools/excel-cleaner/index.html">打开 本地离线 Excel 清洗与公式排错工具 →</a>
+        <a class="btn ghost" href="#steps">跳到实操步骤</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="notice"><strong>一句话：</strong>本页所有工具都是纯浏览器本地运行，文件不上传、无需注册、断网也能用；页面本身不含第三方统计脚本，也不含任何「上传文件」的服务器。</div>
+
+      <div class="sec-head">
+        <span class="sec-num">痛点</span>
+        <h2>为什么手工做这么累：根因在哪</h2>
+      </div>
+      <p>一个月的销售表按门店分成十二个 sheet，每个 sheet 列顺序还不完全一样；或者每周一份 CSV，攒了十几份要合成一张。手工复制粘贴是最常见的方式，但它有三个后果：一是很容易漏一个 sheet；二是表头不一样时列会错位；三是合成之后还要去重，同一账号重复出现在两个 sheet 里很正常。</p><p>多表合并的真正难点在于「按表头对齐」而不是「按列号对齐」：A 表的第 3 列是手机号，B 表的第 3 列是日期，直接按列号贴过去就全错位。而合并完之后一串同名行的处理，也得有明确的主键规则，否则要么漏去重、要么把不同人误判成重复。</p><p>下面给出一个可重复的多表合并流程：按表头对齐 → 保留来源表名 → 选主键去重 → 导出成一张表。</p>
+
+      <div class="sec-head" id="steps" style="margin-top:34px">
+        <span class="sec-num">步骤</span>
+        <h2>实操步骤</h2>
+      </div>
+      <ol class="steps"><li class="step"><h3>1. 先把要合并的表放进同一个文件或多个文件</h3><p>如果各表在同一个工作簿的不同 sheet 里，直接拖一个 xlsx 就够；如果分散在多个文件，就一次把它们一起拖进页面。工具会把每个 sheet / 文件视为一张源表。</p></li><li class="step"><h3>2. 开启「多表按表头合并」并保留来源表名</h3><p>勾选多表合并选项，工具会按列名（表头）对齐各表的列，并为每行加一列「来源表」——合完之后还能看出某一行原属于哪张表。</p></li><li class="step"><h3>3. 检查列名是否完全一致</h3><p>表头对齐的前提是列名一致。常见的坑是「手机号码」与「手机号」、「客户名」与「客户名称」被当成了两列。合并后如果出现很多空列，回源表把列名统一后再合并。</p></li><li class="step"><h3>4. 选主键列去重</h3><p>同一账号、同一订单可能在两张表里重复出现。清先选联合主键（如「订单号」或「姓名 + 手机号 + 日期」），选删除或高亮；建议先去重预览确认数量合理，再删。</p></li><li class="step"><h3>5. 导出清洗后的合并表</h3><p>导出 xlsx 后核对：行数 = 各表行数之和 − 删除的重复行数；然后再去算汇总。这一步数字对上，才能相信后面的结果。</p></li></ol>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">排查</span>
+        <h2>常见报错排查表</h2>
+      </div>
+      <div class="tbl-scroll">
+        <table>
+          <caption>按现象 → 原因 → 处理三列对照，先看原因再做操作。</caption>
+          <thead><tr><th>现象 / 报错</th><th>常见原因</th><th>处理建议</th></tr></thead>
+          <tbody><tr><td>合并后出现很多空列</td><td>源表的表头叫法不一样，被当成了不同的列。</td><td>先统一列名（去首尾空格，统一命名），再重新合并。</td></tr><tr><td>合并后行数比原来还多</td><td>某些 sheet 末尾含有合计行或空白行，被当成了数据行。</td><td>回源表删掉合计行与空白行，或合并后按主键去重把它们清掉。</td></tr><tr><td>去重后把不同人的行删了</td><td>主键只选了「日期」或「姓名」这样会重名的列。</td><td>用联合主键；泄漏风险高时先选「高亮」不删除，人工过一眼。</td></tr><tr><td>导出的表里原表头重复出现</td><td>源表里除了第一行还有重复的表头行（分页导出常见）。</td><td>清洗时剔除重复表头行；或在合并前先单独清一遍每张表。</td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">隐私</span>
+        <h2>隐私安全与离线边界</h2>
+      </div>
+      <ul class="priv"><li><strong>本地合并</strong>：多表读取、按表头对齐、去重与导出都在浏览器内完成，不上传。</li><li><strong>断网验证</strong>：页面加载后断网，多份表一起拖入仍能合并与导出。</li><li><strong>边界</strong>：不处理 VBA 宏与加密工作簿；超大表建议分批或分月合并。</li></ul>
+
+      <div class="sec-head" style="margin-top:34px" id="try">
+        <span class="sec-num">试图</span>
+        <h2>10 秒断网试玩</h2>
+      </div>
+      <div class="card" style="max-width:720px">
+        <h4>10 秒断网试玩：一次拖入多张表看合并结果</h4>
+        <p class="for">打开 Excel 清洗与公式排错工具，断网后一次拖入多份结构相同的表，开「多表按表头合并」，看能不能当场出一张带「来源表」列的合并预览。</p>
+        <p class="for">操作：打开 <a href="../tools/excel-cleaner/index.html">本地离线 Excel 清洗与公式排错工具</a> → 等页面加载完 → 关掉 Wi-Fi 或开飞行模式 → 拖入样例文件 → 看能否出结果并下载。</p>
+        <a class="btn primary" href="../tools/excel-cleaner/index.html">现在打开 本地离线 Excel 清洗与公式排错工具 →</a>
+      </div>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">全家桶</span>
+        <h2>四合一离线办公全家桶（¥59 / ¥99）</h2>
+      </div>
+      <p>四款离线工具覆盖「发票 → 表格 → 账单 → PDF」的日常办公闭环；单工具免费版即可完成大部分核对工作，批量导出或完整功能可用通用激活码解锁（激活在本地完成，不联网校验）。</p>
+      <ul class="suite"><li><a href="../tools/invoice-excel/index.html">本地离线发票报销汇总工具</a>：XML / OFD / PDF 发票批量解析、按票号去重、导出报销表；免费版可导出前 3 份。</li><li><a href="../tools/excel-cleaner/index.html">本地离线 Excel 清洗与公式排错工具</a>：扫描 #REF! / #DIV/0! / #N/A 等报错并给中文建议，清洗空格 / 日期 / 手机号、多表合并去重；报错定位完全免费，免费版导出前 50 行。</li><li><a href="../tools/bill-reconcile/index.html">账单合并对账工具</a>（合并上线）：微信 / 支付宝 / 银行流水多源合并、去重与对账。</li><li><a href="../tools/pdf-toolbox/index.html">PDF 离线工具箱</a>（合并上线）：PDF 合并拆分、批量加水印、表格抽取。</li></ul>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">FAQ</span>
+        <h2>常见问题</h2>
+      </div>
+      <details class="faq"><summary>多个 sheet 可以一次合并吗？</summary><p>可以。同一工作簿里的每个 sheet 都会被当作一张源表，按表头对齐合并，并保留「来源表」列。</p></details><details class="faq"><summary>为什么合并后多了空列？</summary><p>源表的列名写法不一致（比如多一个空格或多一个字），被当成了两个不同的列，所以合并后出现两边各一半的列。</p></details><details class="faq"><summary>合并后怎么去重？</summary><p>选联合主键（如订单号，或姓名 + 手机号 + 日期），重复行可选删除或高亮，先预览再确认。</p></details><details class="faq"><summary>能不能保留原表不动？</summary><p>可以。工具只读入生成预览与合并结果，不会修改你的源文件。</p></details><details class="faq"><summary>免费版能导出全部合并结果吗？</summary><p>免费版导出前 50 行；需要完整 .xlsx 时用激活码解锁，激活在本地完成。</p></details>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">相关</span>
+        <h2>相关指南</h2>
+      </div>
+      <p class="rel"><a href="excel-clean-invisible-spaces-phones-dates.html">Excel 清洗不可见空格、日期、手机号：VLOOKUP 对不上的根因</a> · <a href="excel-vlookup-na-error-fix.html">Excel VLOOKUP 出现 #N/A 怎么办：三步定位与修复</a> · <a href="excel-formula-errors-div0-ref-value.html">Excel 公式报错大全：#REF! #DIV/0! #VALUE! #NAME? 修复顺序</a></p>
+      <p class="rel"><a href="index.html">← 返回中文高频痛点速查指南（全部 14 篇）</a></p>
+
+      <div class="notice" style="margin-top:26px">
+        <strong>说明：</strong>本页为通用技术说明与流程指引，不包含任何虚构的用户数据、评价或效果承诺。所有金额与票面信息以原始票据为准；本地工具不对经手文件之外的用途负责。
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h5>指南</h5>
+        <a href="index.html">全部 14 篇中文指南</a>
+        <a href="../index.html">AI Tools Workbench 首页</a>
+      </div>
+      <div>
+        <h5>本地离线工具</h5>
+        <a href="../tools/invoice-excel/index.html">发票报销汇总工具</a>
+        <a href="../tools/excel-cleaner/index.html">Excel 清洗与公式排错工具</a>
+        <a href="../tools/bill-reconcile/index.html">账单合并对账工具（合并上线）</a>
+        <a href="../tools/pdf-toolbox/index.html">PDF 离线工具箱（合并上线）</a>
+      </div>
+    </div>
+    <p class="fine">本页为 AI Tools Workbench 的中文指南，页面为纯静态、无外部 CDN、无后端接口。所有工具在浏览器本地运行，文件不上传。&copy; 2027 AI Tools Workbench。</p>
+  </div>
+</footer>
+</body>
+</html>

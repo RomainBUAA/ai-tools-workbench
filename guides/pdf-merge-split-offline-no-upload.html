@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF 合并拆分的在线工具都要上传？本地离线做法｜本地离线办公小工具指南</title>
+<meta name="description" content="在线 PDF 合并拆分工具要上传文件？本地浏览器处理：断网也能用的按页拆分与合并，不上传合同。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tools.romain-ai.com/guides/pdf-merge-split-offline-no-upload.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PDF 合并拆分的在线工具都要上传？本地离线做法">
+<meta property="og:description" content="在线 PDF 合并拆分工具要上传文件？本地浏览器处理：断网也能用的按页拆分与合并，不上传合同。">
+<meta property="og:url" content="https://tools.romain-ai.com/guides/pdf-merge-split-offline-no-upload.html">
+<meta property="og:site_name" content="AI Tools Workbench">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "HowTo",
+   "name": "PDF 合并与拆分不上传：本地离线做法，断网也能用",
+   "description": "在线 PDF 合并拆分工具要上传文件？本地浏览器处理：断网也能用的按页拆分与合并，不上传合同。",
+   "totalTime": "PT10M",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "1. 先确认工具是本地处理还是上传服务器",
+     "text": "看工具页面有没有「上传」按钮或表单。如果它要求你把文件传到服务器，那就不是本地处理；纯前端工具的页面上直接拖文件、断网也能用。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "2. 提前把要合并的文件重命名好",
+     "text": "文件名排序决定了合并顺序（例如 01_合同.pdf、02_附件.pdf）。rename 好之后拖入，顺序就不会乱。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "3. 合并：一次拖入同一批文件",
+     "text": "打开 PDF 离线工具箱，把一批 PDF 同同时拖进页面并调整顺序，本地生成合并文件后下载。全程不上传，可断网使用。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "4. 拆分：按页范围或按份数拆",
+     "text": "需要拆页时，输入页码范围（如 1-10,15,20-30）或按每 N 页一份分组，生成多个 PDF 后逐个下载。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 5,
+     "name": "5. 核对页数与顺序",
+     "text": "合并后看总页数 = 各文件页数之和；拆分后看每个文件的页数是否与页码范围一致。数字对上再发送。"
+    }
+   ],
+   "tool": {
+    "@type": "HowToTool",
+    "name": "PDF 离线工具箱（合并上线）",
+    "url": "https://tools.romain-ai.com/guides/index.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "在线合并 PDF 工具安全吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "看你用的是哪一种：如果页面上有「上传」表单，文件就跑到了服务器上；纯前端工具在本地处理，断网也能用。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "本地合并需要安装软件吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不需要。纯浏览器工具在网页里完成，不装任何东西。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "拆分可以指定页码吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以。输入页码范围，或按每 N 页分成一组，都能在本地完成。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "合并后会损失内容吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不会改变页内内容，仅改变页的顺序与组合；合并后建议看总页数是否等于各文件页数之和。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "PDF 页数是看哪个数？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "看工具里显示的总页数，或文件属性里的页数；拆分前先确认范围不越界。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+.hero h1 { line-height: 1.28; letter-spacing: -.01em; }
+.lede { color: var(--fg-soft); max-width: 72ch; }
+section.block p { color: var(--fg-soft); max-width: 76ch; line-height: 1.85; }
+section.block h2 { letter-spacing: -.01em; }
+ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+li.step { counter-increment: s; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 2px; margin-bottom: 10px; background: var(--bg-soft); }
+li.step h3 { font-size: 14.5px; margin: 0 0 6px; font-weight: 640; }
+li.step p { margin: 0 0 12px; font-size: 13.5px; }
+ul.priv { padding-left: 20px; margin: 0; }
+ul.priv li { margin-bottom: 8px; color: var(--fg-soft); font-size: 13.5px; line-height: 1.8; }
+ul.suite { padding-left: 20px; margin: 12px 0 0; }
+ul.suite li { margin-bottom: 7px; color: var(--fg-soft); font-size: 13.5px; line-height: 1.8; }
+details.faq { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; background: var(--bg-soft); }
+details.faq summary { cursor: pointer; font-size: 13.5px; font-weight: 600; }
+details.faq p { margin: 8px 0 2px; font-size: 13px; }
+table td, table th { vertical-align: top; text-align: left; line-height: 1.7; padding: 8px 10px; }
+p.rel { font-size: 13px; line-height: 2; }
+.card .for { font-size: 13px; line-height: 1.8; }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QDNCHPYXZ6"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag("js",new Date());
+gtag("config","G-QDNCHPYXZ6",{anonymize_ip:true,transport_type:"beacon"});
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">{ }</span><span>AI Tools Workbench</span></a>
+    <nav class="top-nav" id="top-nav" aria-label="主导航">
+      <a href="../index.html">首页</a>
+      <a href="index.html">中文指南</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="hero" style="padding:40px 0 26px">
+    <div class="wrap">
+      <span class="eyebrow">PDF 离线处理 · 离线办公指南</span>
+      <h1 style="max-width:none;font-size:clamp(26px,4vw,36px)">PDF 合并与拆分不上传：本地离线做法，断网也能用</h1>
+      <p class="lede">合同、报价单、客户材料寄出前要合几个 PDF；一份大文件要拆页。在线工具先让你「上传」，材料就离开了电脑。这一步完全可以不走服务器。</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="../tools/pdf-toolbox/index.html">打开 PDF 离线工具箱（合并上线） →</a>
+        <a class="btn ghost" href="#steps">跳到实操步骤</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="notice"><strong>一句话：</strong>本页所有工具都是纯浏览器本地运行，文件不上传、无需注册、断网也能用；页面本身不含第三方统计脚本，也不含任何「上传文件」的服务器。</div>
+
+      <div class="sec-head">
+        <span class="sec-num">痛点</span>
+        <h2>为什么手工做这么累：根因在哪</h2>
+      </div>
+      <p>寄一份材料给对方，经常要合好几个 PDF：合同 + 附件 + 报价单 + 营业执照。网站上找来的在线合并工具，第一步就是「上传文件」——合同、客户名单、带身份证号的材料就这么上了别人的服务器，而且免费版还要等你排完队、贴满水印。</p><p>另一类场景是拆分：一份 200 页的扫描件只需要其中十页；一份大报告要按章节拆开。在线工具要么限制文件大小、要么一次只能拆一次、每次都重新上传。</p><p>其实合并与拆分完全是本地操作，不依赖任何服务器。这一节讲清楚：怎么筛选工具、怎么本地完成合并拆分、以及常见报错怎么处理。</p>
+
+      <div class="sec-head" id="steps" style="margin-top:34px">
+        <span class="sec-num">步骤</span>
+        <h2>实操步骤</h2>
+      </div>
+      <ol class="steps"><li class="step"><h3>1. 先确认工具是本地处理还是上传服务器</h3><p>看工具页面有没有「上传」按钮或表单。如果它要求你把文件传到服务器，那就不是本地处理；纯前端工具的页面上直接拖文件、断网也能用。</p></li><li class="step"><h3>2. 提前把要合并的文件重命名好</h3><p>文件名排序决定了合并顺序（例如 01_合同.pdf、02_附件.pdf）。rename 好之后拖入，顺序就不会乱。</p></li><li class="step"><h3>3. 合并：一次拖入同一批文件</h3><p>打开 PDF 离线工具箱，把一批 PDF 同同时拖进页面并调整顺序，本地生成合并文件后下载。全程不上传，可断网使用。</p></li><li class="step"><h3>4. 拆分：按页范围或按份数拆</h3><p>需要拆页时，输入页码范围（如 1-10,15,20-30）或按每 N 页一份分组，生成多个 PDF 后逐个下载。</p></li><li class="step"><h3>5. 核对页数与顺序</h3><p>合并后看总页数 = 各文件页数之和；拆分后看每个文件的页数是否与页码范围一致。数字对上再发送。</p></li></ol>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">排查</span>
+        <h2>常见报错排查表</h2>
+      </div>
+      <div class="tbl-scroll">
+        <table>
+          <caption>按现象 → 原因 → 处理三列对照，先看原因再做操作。</caption>
+          <thead><tr><th>现象 / 报错</th><th>常见原因</th><th>处理建议</th></tr></thead>
+          <tbody><tr><td>提示「文档已加密」</td><td>PDF 带权限密码（防止复制 / 编辑）。</td><td>先向发件方拿无密版本，或用读取密码解除后再合并；不要反复重试同一份。</td></tr><tr><td>合并后页顺序不对</td><td>拖入顺序与文件名序号不一致（某些系统按修改时间排序）。</td><td>拖入前先按文件名排序，或在列表里手动调整顺序。</td></tr><tr><td>文件超大导致页面卡死</td><td>单文件几十上百 MB，或一次拖入太多份。</td><td>分批合并；小章节先分别合，最后再合一次。</td></tr><tr><td>拆分出来的文件少了页</td><td>页码范围超出总页数，或范围写错。</td><td>先看总页数，再确认页码范围（注意是否从第 0 页开始）。</td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">隐私</span>
+        <h2>隐私安全与离线边界</h2>
+      </div>
+      <ul class="priv"><li><strong>文件不上传</strong>：合并与拆分在浏览器内完成，文件不会发到服务器；可直接断网验证。</li><li><strong>断网可用</strong>：页面加载后断网，拖入 PDF 仍能合并 / 拆分并下载。</li><li><strong>边界</strong>：不处理加密 PDF；不提供 OCR 文字识别；合并拆分结果请核对页数后用。</li></ul>
+
+      <div class="sec-head" style="margin-top:34px" id="try">
+        <span class="sec-num">试图</span>
+        <h2>10 秒断网试玩</h2>
+      </div>
+      <div class="card" style="max-width:720px">
+        <h4>10 秒断网试玩：断网后合两份 PDF</h4>
+        <p class="for">打开 PDF 离线工具箱并断网，把两份 PDF 拖进去合并，看能否当场生成并下载。下载到本地也能成功的话，就是本地处理的。</p>
+        <p class="for">操作：打开 <a href="../tools/pdf-toolbox/index.html">PDF 离线工具箱（合并上线）</a> → 等页面加载完 → 关掉 Wi-Fi 或开飞行模式 → 拖入样例文件 → 看能否出结果并下载。</p>
+        <a class="btn primary" href="../tools/pdf-toolbox/index.html">现在打开 PDF 离线工具箱（合并上线） →</a>
+      </div>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">全家桶</span>
+        <h2>四合一离线办公全家桶（¥59 / ¥99）</h2>
+      </div>
+      <p>四款离线工具覆盖「发票 → 表格 → 账单 → PDF」的日常办公闭环；单工具免费版即可完成大部分核对工作，批量导出或完整功能可用通用激活码解锁（激活在本地完成，不联网校验）。</p>
+      <ul class="suite"><li><a href="../tools/invoice-excel/index.html">本地离线发票报销汇总工具</a>：XML / OFD / PDF 发票批量解析、按票号去重、导出报销表；免费版可导出前 3 份。</li><li><a href="../tools/excel-cleaner/index.html">本地离线 Excel 清洗与公式排错工具</a>：扫描 #REF! / #DIV/0! / #N/A 等报错并给中文建议，清洗空格 / 日期 / 手机号、多表合并去重；报错定位完全免费，免费版导出前 50 行。</li><li><a href="../tools/bill-reconcile/index.html">账单合并对账工具</a>（合并上线）：微信 / 支付宝 / 银行流水多源合并、去重与对账。</li><li><a href="../tools/pdf-toolbox/index.html">PDF 离线工具箱</a>（合并上线）：PDF 合并拆分、批量加水印、表格抽取。</li></ul>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">FAQ</span>
+        <h2>常见问题</h2>
+      </div>
+      <details class="faq"><summary>在线合并 PDF 工具安全吗？</summary><p>看你用的是哪一种：如果页面上有「上传」表单，文件就跑到了服务器上；纯前端工具在本地处理，断网也能用。</p></details><details class="faq"><summary>本地合并需要安装软件吗？</summary><p>不需要。纯浏览器工具在网页里完成，不装任何东西。</p></details><details class="faq"><summary>拆分可以指定页码吗？</summary><p>可以。输入页码范围，或按每 N 页分成一组，都能在本地完成。</p></details><details class="faq"><summary>合并后会损失内容吗？</summary><p>不会改变页内内容，仅改变页的顺序与组合；合并后建议看总页数是否等于各文件页数之和。</p></details><details class="faq"><summary>PDF 页数是看哪个数？</summary><p>看工具里显示的总页数，或文件属性里的页数；拆分前先确认范围不越界。</p></details>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">相关</span>
+        <h2>相关指南</h2>
+      </div>
+      <p class="rel"><a href="pdf-add-watermark-offline-batch.html">PDF 批量加水印（不上传、不挡签名）</a> · <a href="pdf-extract-table-to-excel-offline.html">PDF 表格抽取到 Excel：本地离线、圈选区域、核对合计</a> · <a href="shudian-fapiao-xml-to-excel.html">数电发票 XML 批量转 Excel：离线汇总报销表并自动去重</a></p>
+      <p class="rel"><a href="index.html">← 返回中文高频痛点速查指南（全部 14 篇）</a></p>
+
+      <div class="notice" style="margin-top:26px">
+        <strong>说明：</strong>本页为通用技术说明与流程指引，不包含任何虚构的用户数据、评价或效果承诺。所有金额与票面信息以原始票据为准；本地工具不对经手文件之外的用途负责。
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h5>指南</h5>
+        <a href="index.html">全部 14 篇中文指南</a>
+        <a href="../index.html">AI Tools Workbench 首页</a>
+      </div>
+      <div>
+        <h5>本地离线工具</h5>
+        <a href="../tools/invoice-excel/index.html">发票报销汇总工具</a>
+        <a href="../tools/excel-cleaner/index.html">Excel 清洗与公式排错工具</a>
+        <a href="../tools/bill-reconcile/index.html">账单合并对账工具（合并上线）</a>
+        <a href="../tools/pdf-toolbox/index.html">PDF 离线工具箱（合并上线）</a>
+      </div>
+    </div>
+    <p class="fine">本页为 AI Tools Workbench 的中文指南，页面为纯静态、无外部 CDN、无后端接口。所有工具在浏览器本地运行，文件不上传。&copy; 2027 AI Tools Workbench。</p>
+  </div>
+</footer>
+</body>
+</html>

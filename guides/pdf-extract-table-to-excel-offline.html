@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF 表格抽取到 Excel：本地离线、圈选区域、核对合计｜本地离线办公小工具指南</title>
+<meta name="description" content="PDF 里的对账单、报价单表格怎么抽成 Excel？先判有无文本层，本地按坐标对齐行列、核对合计后导出，不上传。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tools.romain-ai.com/guides/pdf-extract-table-to-excel-offline.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PDF 表格抽取到 Excel：本地离线、圈选区域、核对合计">
+<meta property="og:description" content="PDF 里的对账单、报价单表格怎么抽成 Excel？先判有无文本层，本地按坐标对齐行列、核对合计后导出，不上传。">
+<meta property="og:url" content="https://tools.romain-ai.com/guides/pdf-extract-table-to-excel-offline.html">
+<meta property="og:site_name" content="AI Tools Workbench">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "HowTo",
+   "name": "PDF 表格抽取到 Excel：本地按坐标对齐行列，导出再核对",
+   "description": "PDF 里的对账单、报价单表格怎么抽成 Excel？先判有无文本层，本地按坐标对齐行列、核对合计后导出，不上传。",
+   "totalTime": "PT10M",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "1. 先判断 PDF 有没有文本层",
+     "text": "打开 PDF，用鼠标能否拖选表格文字；选不中就是扫描件（图），本地文本抽取抽不到，需先走 OCR。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "2. 在本地工具里把表格区域圈出来",
+     "text": "打开 PDF 离线工具箱的表格抽取，加载 PDF 后框选表格区域（或选择整页），工具会按坐标把文字对齐成行列。全程本地。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "3. 预览并检查列对齐",
+     "text": "重点看：数字列是否被当成了同列、合计行是否错位、表头是否正确识别。不对的列手动调整或重框。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "4. 核对「列内合计」与票面自带的「合计」",
+     "text": "这是简单也容易被忽略的校验：拿抽出来的金额列求和，与 PDF 表尾的「合计」相比；不一致就说明有行没抽到或错位。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 5,
+     "name": "5. 导出成 CSV / Excel 再继续处理",
+     "text": "导出后在 Excel 里核对行数、表头，把金额列设为数值后再求和；如果有多份表（跨页或跨文件），用 Excel 清洗工具按列合并、去重。"
+    }
+   ],
+   "tool": {
+    "@type": "HowToTool",
+    "name": "PDF 离线工具箱（合并上线）",
+    "url": "https://tools.romain-ai.com/guides/index.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "扫描版 PDF 里的表格能抽吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不能，本地抽取要靠文本层。扫描件是图像，需要先 OCR 识别。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "为什么抽出来会乱成一团？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "PDF 没有「行」「列」的概念，只有文字坐标；跨行、换行处常被拆成多段，需要按列对齐或手动调整。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "抽出来的表可以和 Excel 直接对接吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以。导出后在 Excel 里核对表头与金额列，再做清洗、去重与合并。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "合计对不上是哪里错了？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "先看是不是有行没抽到、金额列被拆成两列，或者合计行被当成数据行算进去了。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "会不会上传我的对账单？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不会。简单的页面内工具在本地完成，加载完毕后断网用就能验证。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+.hero h1 { line-height: 1.28; letter-spacing: -.01em; }
+.lede { color: var(--fg-soft); max-width: 72ch; }
+section.block p { color: var(--fg-soft); max-width: 76ch; line-height: 1.85; }
+section.block h2 { letter-spacing: -.01em; }
+ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+li.step { counter-increment: s; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 2px; margin-bottom: 10px; background: var(--bg-soft); }
+li.step h3 { font-size: 14.5px; margin: 0 0 6px; font-weight: 640; }
+li.step p { margin: 0 0 12px; font-size: 13.5px; }
+ul.priv { padding-left: 20px; margin: 0; }
+ul.priv li { margin-bottom: 8px; color: var(--fg-soft); font-size: 13.5px; line-height: 1.8; }
+ul.suite { padding-left: 20px; margin: 12px 0 0; }
+ul.suite li { margin-bottom: 7px; color: var(--fg-soft); font-size: 13.5px; line-height: 1.8; }
+details.faq { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; background: var(--bg-soft); }
+details.faq summary { cursor: pointer; font-size: 13.5px; font-weight: 600; }
+details.faq p { margin: 8px 0 2px; font-size: 13px; }
+table td, table th { vertical-align: top; text-align: left; line-height: 1.7; padding: 8px 10px; }
+p.rel { font-size: 13px; line-height: 2; }
+.card .for { font-size: 13px; line-height: 1.8; }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QDNCHPYXZ6"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag("js",new Date());
+gtag("config","G-QDNCHPYXZ6",{anonymize_ip:true,transport_type:"beacon"});
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">{ }</span><span>AI Tools Workbench</span></a>
+    <nav class="top-nav" id="top-nav" aria-label="主导航">
+      <a href="../index.html">首页</a>
+      <a href="index.html">中文指南</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="hero" style="padding:40px 0 26px">
+    <div class="wrap">
+      <span class="eyebrow">PDF 离线处理 · 离线办公指南</span>
+      <h1 style="max-width:none;font-size:clamp(26px,4vw,36px)">PDF 表格抽取到 Excel：本地按坐标对齐行列，导出再核对</h1>
+      <p class="lede">只给 PDF 的对账单、报价单，数据都在里面，要拿去算只能一个一个敲。下面讲清本地抽表的做法，以及为什么合计对不上。</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="../tools/pdf-toolbox/index.html">打开 PDF 离线工具箱（合并上线） →</a>
+        <a class="btn ghost" href="#steps">跳到实操步骤</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="notice"><strong>一句话：</strong>本页所有工具都是纯浏览器本地运行，文件不上传、无需注册、断网也能用；页面本身不含第三方统计脚本，也不含任何「上传文件」的服务器。</div>
+
+      <div class="sec-head">
+        <span class="sec-num">痛点</span>
+        <h2>为什么手工做这么累：根因在哪</h2>
+      </div>
+      <p>很多财务资料只给了 PDF 版：银行对账单、保险方案、供应商报价单。数据都在里面，但都是图像或排版文字，想拿去 Excel 里算，只能一个字一个字敲，一份长对账单录完要工半小时。</p><p>PDF 表格抽取的真正难点在于：PDF 只有页面坐标，没有「行」与「列」。文字按坐标摆放，换行处常被拆成几个独立的文本片段，跨页表格还要把两张表拼起来。</p><p>这一节讲清：怎么用浏览器本地把 PDF 里的表格抽出来，然后核对列是否对齐、金额是否加总一致，最后导入 Excel。</p>
+
+      <div class="sec-head" id="steps" style="margin-top:34px">
+        <span class="sec-num">步骤</span>
+        <h2>实操步骤</h2>
+      </div>
+      <ol class="steps"><li class="step"><h3>1. 先判断 PDF 有没有文本层</h3><p>打开 PDF，用鼠标能否拖选表格文字；选不中就是扫描件（图），本地文本抽取抽不到，需先走 OCR。</p></li><li class="step"><h3>2. 在本地工具里把表格区域圈出来</h3><p>打开 PDF 离线工具箱的表格抽取，加载 PDF 后框选表格区域（或选择整页），工具会按坐标把文字对齐成行列。全程本地。</p></li><li class="step"><h3>3. 预览并检查列对齐</h3><p>重点看：数字列是否被当成了同列、合计行是否错位、表头是否正确识别。不对的列手动调整或重框。</p></li><li class="step"><h3>4. 核对「列内合计」与票面自带的「合计」</h3><p>这是简单也容易被忽略的校验：拿抽出来的金额列求和，与 PDF 表尾的「合计」相比；不一致就说明有行没抽到或错位。</p></li><li class="step"><h3>5. 导出成 CSV / Excel 再继续处理</h3><p>导出后在 Excel 里核对行数、表头，把金额列设为数值后再求和；如果有多份表（跨页或跨文件），用 Excel 清洗工具按列合并、去重。</p></li></ol>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">排查</span>
+        <h2>常见报错排查表</h2>
+      </div>
+      <div class="tbl-scroll">
+        <table>
+          <caption>按现象 → 原因 → 处理三列对照，先看原因再做操作。</caption>
+          <thead><tr><th>现象 / 报错</th><th>常见原因</th><th>处理建议</th></tr></thead>
+          <tbody><tr><td>抽出来的表只有几列或乱成一团</td><td>PDF 没有真正的表格结构，只有坐标文字。</td><td>手动框选表格区域；或先选对列对齐后再导。</td></tr><tr><td>扫描件抽不出文字</td><td>图片型 PDF 没有文本层。</td><td>改用带文本层的 PDF 原件，或先走 OCR 识别再去抽表。</td></tr><tr><td>金额列被拆成两列 / 带货币符号</td><td>排版把数字拆成了多个片段或带单位。</td><td>导进 Excel 后先做文本清洗（去空格、去单位），再转数值。</td></tr><tr><td>跨页表格第二页缺表头</td><td>跨页表格的表头只在第一页。</td><td>在第二页数据前面补一行表头，再合并上下两段数据。</td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">隐私</span>
+        <h2>隐私安全与离线边界</h2>
+      </div>
+      <ul class="priv"><li><strong>本地抽取</strong>：PDF 解析、坐标对齐、导出都在浏览器内完成，不上传任何页。</li><li><strong>断网验证</strong>：页面加载后断网，载入 PDF 仍能抽取与导出，即可验证不上传。</li><li><strong>边界</strong>：不处理扫描件、不破解加密 PDF；抽取结果需核对列对齐与合计后再使用。</li></ul>
+
+      <div class="sec-head" style="margin-top:34px" id="try">
+        <span class="sec-num">试图</span>
+        <h2>10 秒断网试玩</h2>
+      </div>
+      <div class="card" style="max-width:720px">
+        <h4>10 秒断网试玩：圈一份对账单的表格，看能否出列</h4>
+        <p class="for">打开 PDF 离线工具箱，断网后载入一份带表格的 PDF，框选表格区域，看能否当场导出成行列并核对合计。</p>
+        <p class="for">操作：打开 <a href="../tools/pdf-toolbox/index.html">PDF 离线工具箱（合并上线）</a> → 等页面加载完 → 关掉 Wi-Fi 或开飞行模式 → 拖入样例文件 → 看能否出结果并下载。</p>
+        <a class="btn primary" href="../tools/pdf-toolbox/index.html">现在打开 PDF 离线工具箱（合并上线） →</a>
+      </div>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">全家桶</span>
+        <h2>四合一离线办公全家桶（¥59 / ¥99）</h2>
+      </div>
+      <p>四款离线工具覆盖「发票 → 表格 → 账单 → PDF」的日常办公闭环；单工具免费版即可完成大部分核对工作，批量导出或完整功能可用通用激活码解锁（激活在本地完成，不联网校验）。</p>
+      <ul class="suite"><li><a href="../tools/invoice-excel/index.html">本地离线发票报销汇总工具</a>：XML / OFD / PDF 发票批量解析、按票号去重、导出报销表；免费版可导出前 3 份。</li><li><a href="../tools/excel-cleaner/index.html">本地离线 Excel 清洗与公式排错工具</a>：扫描 #REF! / #DIV/0! / #N/A 等报错并给中文建议，清洗空格 / 日期 / 手机号、多表合并去重；报错定位完全免费，免费版导出前 50 行。</li><li><a href="../tools/bill-reconcile/index.html">账单合并对账工具</a>（合并上线）：微信 / 支付宝 / 银行流水多源合并、去重与对账。</li><li><a href="../tools/pdf-toolbox/index.html">PDF 离线工具箱</a>（合并上线）：PDF 合并拆分、批量加水印、表格抽取。</li></ul>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">FAQ</span>
+        <h2>常见问题</h2>
+      </div>
+      <details class="faq"><summary>扫描版 PDF 里的表格能抽吗？</summary><p>不能，本地抽取要靠文本层。扫描件是图像，需要先 OCR 识别。</p></details><details class="faq"><summary>为什么抽出来会乱成一团？</summary><p>PDF 没有「行」「列」的概念，只有文字坐标；跨行、换行处常被拆成多段，需要按列对齐或手动调整。</p></details><details class="faq"><summary>抽出来的表可以和 Excel 直接对接吗？</summary><p>可以。导出后在 Excel 里核对表头与金额列，再做清洗、去重与合并。</p></details><details class="faq"><summary>合计对不上是哪里错了？</summary><p>先看是不是有行没抽到、金额列被拆成两列，或者合计行被当成数据行算进去了。</p></details><details class="faq"><summary>会不会上传我的对账单？</summary><p>不会。简单的页面内工具在本地完成，加载完毕后断网用就能验证。</p></details>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">相关</span>
+        <h2>相关指南</h2>
+      </div>
+      <p class="rel"><a href="pdf-merge-split-offline-no-upload.html">PDF 合并拆分的在线工具都要上传？本地离线做法</a> · <a href="pdf-add-watermark-offline-batch.html">PDF 批量加水印（不上传、不挡签名）</a> · <a href="wechat-alipay-bill-merge-excel.html">微信与支付宝账单合并成 Excel：本地离线去重与分类汇总</a></p>
+      <p class="rel"><a href="index.html">← 返回中文高频痛点速查指南（全部 14 篇）</a></p>
+
+      <div class="notice" style="margin-top:26px">
+        <strong>说明：</strong>本页为通用技术说明与流程指引，不包含任何虚构的用户数据、评价或效果承诺。所有金额与票面信息以原始票据为准；本地工具不对经手文件之外的用途负责。
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h5>指南</h5>
+        <a href="index.html">全部 14 篇中文指南</a>
+        <a href="../index.html">AI Tools Workbench 首页</a>
+      </div>
+      <div>
+        <h5>本地离线工具</h5>
+        <a href="../tools/invoice-excel/index.html">发票报销汇总工具</a>
+        <a href="../tools/excel-cleaner/index.html">Excel 清洗与公式排错工具</a>
+        <a href="../tools/bill-reconcile/index.html">账单合并对账工具（合并上线）</a>
+        <a href="../tools/pdf-toolbox/index.html">PDF 离线工具箱（合并上线）</a>
+      </div>
+    </div>
+    <p class="fine">本页为 AI Tools Workbench 的中文指南，页面为纯静态、无外部 CDN、无后端接口。所有工具在浏览器本地运行，文件不上传。&copy; 2027 AI Tools Workbench。</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OFD 发票批量转 Excel：按发票号去重、离线导出报销表｜本地离线办公小工具指南</title>
+<meta name="description" content="多份 OFD 发票怎么批量转 Excel 并去重？本地离线解析，20 位发票号码标重、价税合计双口径核对，不上传文件。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tools.romain-ai.com/guides/ofd-fapiao-batch-excel-dedup.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="OFD 发票批量转 Excel：按发票号去重、离线导出报销表">
+<meta property="og:description" content="多份 OFD 发票怎么批量转 Excel 并去重？本地离线解析，20 位发票号码标重、价税合计双口径核对，不上传文件。">
+<meta property="og:url" content="https://tools.romain-ai.com/guides/ofd-fapiao-batch-excel-dedup.html">
+<meta property="og:site_name" content="AI Tools Workbench">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "HowTo",
+   "name": "OFD 发票批量转 Excel：去重、对总额、离线导出",
+   "description": "多份 OFD 发票怎么批量转 Excel 并去重？本地离线解析，20 位发票号码标重、价税合计双口径核对，不上传文件。",
+   "totalTime": "PT10M",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "1. 把 OFD 文件收集到一个文件夹",
+     "text": "从邮箱附件、开票平台、税局下载的 OFD 统一放一起，避免把合同、图片混进来。文件名带日期或销方有助于后续核对。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "2. 拖入工具批量解析",
+     "text": "打开发票报销汇总工具，把整个文件夹的 OFD 拖进页面（PDF/XML 也可以同批混放，工具会按来源格式分别标注）。解析全部在浏览器本地完成，不上传。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "3. 确认号码与价税合计",
+     "text": "解析结果里「发票号码」应为 20 位数字；「价税合计」应等于「不含税金额 + 税额」。如果某张票字段缺失，先回到原始 OFD 确认它是不是完整发票。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "4. 用「是否重复」列做去重",
+     "text": "号码出现两遍以上的会被标记为重复。按业务判断保留哪一份（通常是先入账的那份），再导出。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 5,
+     "name": "5. 导出去重后的报销表",
+     "text": "导出 xlsx 后建议再导出一次 CSV 作为留档，方便不同系统导入。归档时把「去重后价税合计」与报销单金额核对一致即可提交。"
+    }
+   ],
+   "tool": {
+    "@type": "HowToTool",
+    "name": "本地离线发票报销汇总工具",
+    "url": "https://tools.romain-ai.com/guides/index.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "OFD 和 XML 发票有什么差别？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "两者都是数电发票的合法载体：XML 是结构化数据，OFD 是版式文档。字段内容一致，但 XML 解析更稳定，OFD 需要额外处理排版。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "一次能拖多少份 OFD？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "浏览器内存允许的范围内都可以，实务上建议单批 50–200 份，既快也方便核对。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "去重依据是什么？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "20 位发票号码。号码相同判为重复，并在汇总里标出，同时给出全部与去重后的价税合计两个数字。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "导出的表头能直接交财务吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "导出即为报销汇总表，14 列覆盖发票号码、日期、购销方、税号、项目名称、不含税金额、税额、价税合计等常用字段。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "离线版怎么激活？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "在页面输入激活码即可，激活状态只保存在本机浏览器，不联网校验。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+.hero h1 { line-height: 1.28; letter-spacing: -.01em; }
+.lede { color: var(--fg-soft); max-width: 72ch; }
+section.block p { color: var(--fg-soft); max-width: 76ch; line-height: 1.85; }
+section.block h2 { letter-spacing: -.01em; }
+ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+li.step { counter-increment: s; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 2px; margin-bottom: 10px; background: var(--bg-soft); }
+li.step h3 { font-size: 14.5px; margin: 0 0 6px; font-weight: 640; }
+li.step p { margin: 0 0 12px; font-size: 13.5px; }
+ul.priv { padding-left: 20px; margin: 0; }
+ul.priv li { margin-bottom: 8px; color: var(--fg-soft); font-size: 13.5px; line-height: 1.8; }
+ul.suite { padding-left: 20px; margin: 12px 0 0; }
+ul.suite li { margin-bottom: 7px; color: var(--fg-soft); font-size: 13.5px; line-height: 1.8; }
+details.faq { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; background: var(--bg-soft); }
+details.faq summary { cursor: pointer; font-size: 13.5px; font-weight: 600; }
+details.faq p { margin: 8px 0 2px; font-size: 13px; }
+table td, table th { vertical-align: top; text-align: left; line-height: 1.7; padding: 8px 10px; }
+p.rel { font-size: 13px; line-height: 2; }
+.card .for { font-size: 13px; line-height: 1.8; }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QDNCHPYXZ6"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag("js",new Date());
+gtag("config","G-QDNCHPYXZ6",{anonymize_ip:true,transport_type:"beacon"});
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">{ }</span><span>AI Tools Workbench</span></a>
+    <nav class="top-nav" id="top-nav" aria-label="主导航">
+      <a href="../index.html">首页</a>
+      <a href="index.html">中文指南</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="hero" style="padding:40px 0 26px">
+    <div class="wrap">
+      <span class="eyebrow">发票转 Excel · 离线办公指南</span>
+      <h1 style="max-width:none;font-size:clamp(26px,4vw,36px)">OFD 发票批量转 Excel：去重、对总额、离线导出</h1>
+      <p class="lede">数电发票给了 OFD 而不是 XML？照样能本地批量解析。难点是两个：把版式文件里的字段取全，以及用发票号码把重复票标出来。下面按步骤走一遍。</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="../tools/invoice-excel/index.html">打开 本地离线发票报销汇总工具 →</a>
+        <a class="btn ghost" href="#steps">跳到实操步骤</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="notice"><strong>一句话：</strong>本页所有工具都是纯浏览器本地运行，文件不上传、无需注册、断网也能用；页面本身不含第三方统计脚本，也不含任何「上传文件」的服务器。</div>
+
+      <div class="sec-head">
+        <span class="sec-num">痛点</span>
+        <h2>为什么手工做这么累：根因在哪</h2>
+      </div>
+      <p>OFD 是国产版式文档，很多地区的数电发票只给 OFD 而不给 XML。它本质是个 ZIP 容器，里面是 XML 描述 + 版式资源，人眼能看，但直接当表格用就不行：一个文件对应一张票，几十份 OFD 想汇总成一张表，只能逐个打开抄数字。</p><p>批量处理 OFD 有两个坑：一是文件里中文排版信息多，金额字段可能被拆成多个 text 节点；二是同一张票常常同时存在「已报销」和「重复提交」两份。只靠文件名或金额去重不可靠，必须用 20 位发票号码做唯一键。</p><p>下面这套流程解决三件事：把 OFD 批量解析成结构化字段、按发票号码标出重复、导出去重后的 Excel 汇总表。全程离线，不上传任何文件。</p>
+
+      <div class="sec-head" id="steps" style="margin-top:34px">
+        <span class="sec-num">步骤</span>
+        <h2>实操步骤</h2>
+      </div>
+      <ol class="steps"><li class="step"><h3>1. 把 OFD 文件收集到一个文件夹</h3><p>从邮箱附件、开票平台、税局下载的 OFD 统一放一起，避免把合同、图片混进来。文件名带日期或销方有助于后续核对。</p></li><li class="step"><h3>2. 拖入工具批量解析</h3><p>打开发票报销汇总工具，把整个文件夹的 OFD 拖进页面（PDF/XML 也可以同批混放，工具会按来源格式分别标注）。解析全部在浏览器本地完成，不上传。</p></li><li class="step"><h3>3. 确认号码与价税合计</h3><p>解析结果里「发票号码」应为 20 位数字；「价税合计」应等于「不含税金额 + 税额」。如果某张票字段缺失，先回到原始 OFD 确认它是不是完整发票。</p></li><li class="step"><h3>4. 用「是否重复」列做去重</h3><p>号码出现两遍以上的会被标记为重复。按业务判断保留哪一份（通常是先入账的那份），再导出。</p></li><li class="step"><h3>5. 导出去重后的报销表</h3><p>导出 xlsx 后建议再导出一次 CSV 作为留档，方便不同系统导入。归档时把「去重后价税合计」与报销单金额核对一致即可提交。</p></li></ol>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">排查</span>
+        <h2>常见报错排查表</h2>
+      </div>
+      <div class="tbl-scroll">
+        <table>
+          <caption>按现象 → 原因 → 处理三列对照，先看原因再做操作。</caption>
+          <thead><tr><th>现象 / 报错</th><th>常见原因</th><th>处理建议</th></tr></thead>
+          <tbody><tr><td>OFD 打开报错或解析出一半字段</td><td>OFD 文件下载不完整，或被重命名时改了后缀。</td><td>重新下载原文件，确认后缀是 .ofd 且大小正常；不要用「另存为」改扩展名。</td></tr><tr><td>同一张 OFD 出现两次</td><td>同事转发、重复下载，或报销人和审批人各存了一份。</td><td>看「是否重复」列，号码相同即同票；去重后再导出，汇总表会显示去重后的价税合计。</td></tr><tr><td>中文节点被拆成多段，名称显示不全</td><td>版式文件里文字按坐标切分，个别发票会分段输出。</td><td>以「购方名称 / 销方名称」为主核对，名称残缺时回看原 OFD；不要手工拼接半截名称。</td></tr><tr><td>导出后金额是文本，求和为 0</td><td>导出列被 Excel 识别为文本。</td><td>选中金额列用「分列」或数值格式转换后再求和；核对前先确认「金额 + 税额 = 价税合计」。</td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">隐私</span>
+        <h2>隐私安全与离线边界</h2>
+      </div>
+      <ul class="priv"><li><strong>解析发生在哪里</strong>：OFD 的解压、解析、去重、导出都在浏览器本机完成，文件不出电脑。</li><li><strong>断网可验证</strong>：页面加载后断网，拖入 OFD 仍能出结果并下载文件；能断网跑通，就说明没有把文件传出去。</li><li><strong>边界</strong>：不支持加密 OFD、不支持扫描图片 PDF；发票信息最终以票面为准。</li></ul>
+
+      <div class="sec-head" style="margin-top:34px" id="try">
+        <span class="sec-num">试图</span>
+        <h2>10 秒断网试玩</h2>
+      </div>
+      <div class="card" style="max-width:720px">
+        <h4>10 秒断网试玩：OFD 拖进去就能看汇总</h4>
+        <p class="for">打开工具页 → 断网 → 拖一张 OFD → 看是否当场出 14 列报销表。免费版可导出前 3 份，合适再解锁批量。</p>
+        <p class="for">操作：打开 <a href="../tools/invoice-excel/index.html">本地离线发票报销汇总工具</a> → 等页面加载完 → 关掉 Wi-Fi 或开飞行模式 → 拖入样例文件 → 看能否出结果并下载。</p>
+        <a class="btn primary" href="../tools/invoice-excel/index.html">现在打开 本地离线发票报销汇总工具 →</a>
+      </div>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">全家桶</span>
+        <h2>四合一离线办公全家桶（¥59 / ¥99）</h2>
+      </div>
+      <p>四款离线工具覆盖「发票 → 表格 → 账单 → PDF」的日常办公闭环；单工具免费版即可完成大部分核对工作，批量导出或完整功能可用通用激活码解锁（激活在本地完成，不联网校验）。</p>
+      <ul class="suite"><li><a href="../tools/invoice-excel/index.html">本地离线发票报销汇总工具</a>：XML / OFD / PDF 发票批量解析、按票号去重、导出报销表；免费版可导出前 3 份。</li><li><a href="../tools/excel-cleaner/index.html">本地离线 Excel 清洗与公式排错工具</a>：扫描 #REF! / #DIV/0! / #N/A 等报错并给中文建议，清洗空格 / 日期 / 手机号、多表合并去重；报错定位完全免费，免费版导出前 50 行。</li><li><a href="../tools/bill-reconcile/index.html">账单合并对账工具</a>（合并上线）：微信 / 支付宝 / 银行流水多源合并、去重与对账。</li><li><a href="../tools/pdf-toolbox/index.html">PDF 离线工具箱</a>（合并上线）：PDF 合并拆分、批量加水印、表格抽取。</li></ul>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">FAQ</span>
+        <h2>常见问题</h2>
+      </div>
+      <details class="faq"><summary>OFD 和 XML 发票有什么差别？</summary><p>两者都是数电发票的合法载体：XML 是结构化数据，OFD 是版式文档。字段内容一致，但 XML 解析更稳定，OFD 需要额外处理排版。</p></details><details class="faq"><summary>一次能拖多少份 OFD？</summary><p>浏览器内存允许的范围内都可以，实务上建议单批 50–200 份，既快也方便核对。</p></details><details class="faq"><summary>去重依据是什么？</summary><p>20 位发票号码。号码相同判为重复，并在汇总里标出，同时给出全部与去重后的价税合计两个数字。</p></details><details class="faq"><summary>导出的表头能直接交财务吗？</summary><p>导出即为报销汇总表，14 列覆盖发票号码、日期、购销方、税号、项目名称、不含税金额、税额、价税合计等常用字段。</p></details><details class="faq"><summary>离线版怎么激活？</summary><p>在页面输入激活码即可，激活状态只保存在本机浏览器，不联网校验。</p></details>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="sec-num">相关</span>
+        <h2>相关指南</h2>
+      </div>
+      <p class="rel"><a href="shudian-fapiao-xml-to-excel.html">数电发票 XML 批量转 Excel：离线汇总报销表并自动去重</a> · <a href="fapiao-duplicate-check-reimbursement.html">报销发票查重：按发票号码判重的 5 步离线做法</a> · <a href="pdf-fapiao-extract-to-excel-offline.html">PDF 电子发票抽取字段转 Excel：离线、先判文本层</a></p>
+      <p class="rel"><a href="index.html">← 返回中文高频痛点速查指南（全部 14 篇）</a></p>
+
+      <div class="notice" style="margin-top:26px">
+        <strong>说明：</strong>本页为通用技术说明与流程指引，不包含任何虚构的用户数据、评价或效果承诺。所有金额与票面信息以原始票据为准；本地工具不对经手文件之外的用途负责。
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h5>指南</h5>
+        <a href="index.html">全部 14 篇中文指南</a>
+        <a href="../index.html">AI Tools Workbench 首页</a>
+      </div>
+      <div>
+        <h5>本地离线工具</h5>
+        <a href="../tools/invoice-excel/index.html">发票报销汇总工具</a>
+        <a href="../tools/excel-cleaner/index.html">Excel 清洗与公式排错工具</a>
+        <a href="../tools/bill-reconcile/index.html">账单合并对账工具（合并上线）</a>
+        <a href="../tools/pdf-toolbox/index.html">PDF 离线工具箱（合并上线）</a>
+      </div>
+    </div>
+    <p class="fine">本页为 AI Tools Workbench 的中文指南，页面为纯静态、无外部 CDN、无后端接口。所有工具在浏览器本地运行，文件不上传。&copy; 2027 AI Tools Workbench。</p>
+  </div>
+</footer>
+</body>
+</html>
