@@ -3,11 +3,37 @@
 > Free, browser-only developer tools plus independent comparisons of AI SaaS pricing. Everything runs client-side: no sign-up, no uploads, no backend. Prices are published vendor list prices, verified November 2026, and comparisons state no benchmarks we did not measure.
 
 Site: https://tools.romain-ai.com/
-Language: English
-Pricing currency: USD
-Last verified: 2026-12-17
+Language: English & Simplified Chinese (zh-CN)
+Pricing currency: USD / CNY
+Last verified: 2027-01-01
 
-## Tools
+## Local-First Chinese Office Tools Suite (Browser-Only, Zero Uploads)
+
+- [数电发票 XML/OFD/PDF 批量转 Excel 工具（本地离线）](https://tools.romain-ai.com/tools/invoice-excel/): 100% client-side Chinese digital invoice (数电发票 XML, OFD, PDF) parser that deduplicates by 20-digit invoice number, verifies tax-included totals, and exports a 14-column reimbursement Excel (.xlsx) with zero server uploads.
+- [Excel 公式报错扫描与脏数据清洗工具（本地离线）](https://tools.romain-ai.com/tools/excel-cleaner/): 100% client-side Excel analyzer and cleaner that scans #N/A, #REF!, #DIV/0!, #VALUE!, #NAME?, #NUM! errors, strips invisible spaces/NBSP/zero-width characters, normalizes phone numbers and dates, and merges multi-sheet workbooks offline.
+- [微信/支付宝/银行流水账单合并对账转 Excel 工具（本地离线）](https://tools.romain-ai.com/tools/bill-reconcile/): 100% client-side multi-channel Chinese bill merger and reconciliation tool for WeChat Pay, Alipay, and bank statement CSV/XLSX files with transaction-ID deduplication, category rollups, and discrepancy detection.
+- [PDF 本地批量合并/拆分/加中文水印/提取表格工具（本地离线）](https://tools.romain-ai.com/tools/pdf-toolbox/): 100% client-side PDF toolbox supporting offline merge, page-range split, batch Chinese watermark placement without covering signatures, and text-layer table extraction to Excel/CSV.
+- [Public Documentation Repository (GitHub)](https://github.com/RomainBUAA/romain-local-office-tools): Public overview, privacy architecture (zero uploads, works offline), and quick-start links for the 4-in-1 local office tools suite.
+
+## Chinese High-Intent Troubleshooting Guides (zh-CN)
+
+- [中文高频办公痛点速查指南总目录](https://tools.romain-ai.com/guides/index.html): Index of 14 practical offline workflows covering Chinese e-invoices, Excel formula errors and data cleaning, WeChat/Alipay/bank bill reconciliation, and offline PDF processing.
+- [数电发票 XML 批量转 Excel 与去重指南](https://tools.romain-ai.com/guides/shudian-fapiao-xml-to-excel.html)
+- [OFD 发票批量转 Excel 并按发票号去重指南](https://tools.romain-ai.com/guides/ofd-fapiao-batch-excel-dedup.html)
+- [PDF 电子发票离线抽取字段转 Excel 指南](https://tools.romain-ai.com/guides/pdf-fapiao-extract-to-excel-offline.html)
+- [报销发票查重：按 20 位发票号判重 5 步离线做法](https://tools.romain-ai.com/guides/fapiao-duplicate-check-reimbursement.html)
+- [Excel VLOOKUP 出现 #N/A 三步定位与修复指南](https://tools.romain-ai.com/guides/excel-vlookup-na-error-fix.html)
+- [Excel 公式报错大全（#REF! #DIV/0! #VALUE! #NAME?）修复顺序](https://tools.romain-ai.com/guides/excel-formula-errors-div0-ref-value.html)
+- [Excel 清洗不可见空格、日期、手机号离线全流程](https://tools.romain-ai.com/guides/excel-clean-invisible-spaces-phones-dates.html)
+- [Excel 多工作表按表头对齐合并去重离线指南](https://tools.romain-ai.com/guides/excel-merge-multi-sheets-dedup-offline.html)
+- [微信与支付宝账单合并成 Excel 去重汇总指南](https://tools.romain-ai.com/guides/wechat-alipay-bill-merge-excel.html)
+- [银行流水对账与去重合并多账户流水指南](https://tools.romain-ai.com/guides/bank-statement-reconcile-dedup-excel.html)
+- [月度财务审核离线做法：发票、账单、流水合并对账](https://tools.romain-ai.com/guides/finance-monthly-bill-audit-offline.html)
+- [PDF 离线合并拆分不上传文件的浏览器本地做法](https://tools.romain-ai.com/guides/pdf-merge-split-offline-no-upload.html)
+- [PDF 批量加水印不上传不挡签名指南](https://tools.romain-ai.com/guides/pdf-add-watermark-offline-batch.html)
+- [PDF 表格抽取到 Excel 本地离线对齐核对指南](https://tools.romain-ai.com/guides/pdf-extract-table-to-excel-offline.html)
+
+## Developer Tools
 
 - [LLM API Cost & Token Calculator](https://tools.romain-ai.com/#cost): Compare monthly API cost across ten production models (GPT-4.1, GPT-4o, o3-mini, Claude Sonnet 4.5, Claude 3.5 Haiku, Gemini 2.5 Pro, Gemini 2.5 Flash, deepseek-flash, deepseek-v4-pro, Qwen-Plus) from requests, input and output tokens, with a prompt-caching discount slider. Runs entirely in the browser.
 - [Prompt Template & Diff Tester](https://tools.romain-ai.com/#prompt): Extract `{{variables}}` from a prompt template, fill a preview, and diff two prompt versions line by line with an estimated token delta.
